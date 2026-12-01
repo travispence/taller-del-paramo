@@ -1,4 +1,4 @@
-import * as THREE from '/vendor/three/three.module.js';
+import * as THREE from '../../../vendor/three/three.module.js';
 import { readModel } from './read-model.js';
 import { makeWater } from './preview-water.js';
 

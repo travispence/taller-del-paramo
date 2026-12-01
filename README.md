@@ -8,6 +8,8 @@ A local field-art studio for the plants, wildlife and landscapes of the Ecuadori
   <img src="examples/plants/oreocallis-racemes/master.svg" width="190" alt="Oreocallis flowering branch">
 </p>
 
+[Explore the plant models and animated Andean teal on GitHub Pages](https://travispence.github.io/taller-del-paramo/).
+
 ## Open the studio
 
 With Node.js 22 or newer installed, run these commands in the checkout.

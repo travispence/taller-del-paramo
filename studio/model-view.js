@@ -8,7 +8,7 @@ let three;
 let view;
 
 async function loadThree() {
-  three ??= import('/vendor/three/three.module.js');
+  three ??= import('../vendor/three/three.module.js');
   return three;
 }
 

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Model collection · Taller del Páramo</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: auto; max-width: 68rem; padding: 1rem clamp(1rem,4vw,3rem); color: #263b30; background: #faf9f3; font: 1rem/1.5 system-ui,sans-serif }
+    header,footer,form { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem }
+    header,footer { justify-content: space-between; padding-block: 1rem }
+    header { border-bottom: 1px solid #bfc7ba }
+    header strong,h1 { font-family: Georgia,serif }
+    header strong { font-size: 1.35rem }
+    a { color: #305940; text-underline-offset: .2em }
+    h1 { margin: 1.25rem 0 .6rem; font-size: clamp(2rem,5vw,3.4rem); font-weight: 500; line-height: 1.12 }
+    select,button { max-width: 100%; min-height: 48px; font: inherit; padding: .4rem .8rem; border: 1px solid #7e8b7b; border-radius: .4rem }
+    select { background: white; color: inherit }
+    button { background: #304f3b; color: white; cursor: pointer }
+    figure { margin: 1rem 0 0; background: #eeefe6; border-radius: .6rem; overflow: hidden }
+    canvas,img { display: block; width: 100%; height: clamp(20rem,57svh,38rem); object-fit: contain }
+    canvas { touch-action: none; cursor: grab }
+    canvas:focus-visible { outline-offset: -4px }
+    [hidden] { display: none }
+    figcaption { padding: .6rem 1rem; font-size: .9rem }
+    @media (max-width: 32rem) { label { width: 100% } select { flex: 1; min-width: 0 } }
+  </style>
+</head>
+<body>
+  <header><strong>Taller del Páramo</strong><a href="examples/wildlife/andean-teal/">Animated Andean teal →</a></header>
+  <main>
+    <h1>Plant models</h1>
+    <form method="get" action="./">
+      <label for="plant">Plant specimen</label>
+      <select id="plant" name="plant"></select>
+      <button>View plant</button>
+    </form>
+    <figure>
+      <canvas id="model" tabindex="0" aria-describedby="status"></canvas>
+      <img id="illustration" hidden alt="">
+      <figcaption id="status" role="status">Loading specimen…</figcaption>
+    </figure>
+  </main>
+  <footer><a id="download" download>Download GLB</a><a href="https://github.com/travispence/taller-del-paramo/blob/main/CREDITS.md">Collection credits</a></footer>
+  <script type="module">
+    import { examples } from './examples/catalog.js';
+    import { showModel } from './studio/model-view.js';
+
+    const plants = examples.filter(asset => asset.collection === 'plants' && asset.model);
+    const requested = new URL(location.href).searchParams.get('plant');
+    const plant = plants.find(asset => asset.id === requested)
+      ?? plants.find(asset => asset.id === 'puya-clava-herculis') ?? plants[0];
+    const picker = document.querySelector('#plant');
+    for (const asset of plants) picker.add(new Option(asset.name, asset.id));
+    picker.value = plant.id;
+    document.title = plant.name + ' · Taller del Páramo';
+    const canvas = document.querySelector('#model');
+    const status = document.querySelector('#status');
+    const url = '.' + plant.model;
+    canvas.setAttribute('aria-label', plant.name + ' in 3D');
+    document.querySelector('#download').href = url;
+    try {
+      await showModel(canvas, url);
+      status.textContent = 'Drag or use the arrow keys to rotate. Use + and − to zoom.';
+    } catch {
+      canvas.hidden = true;
+      const illustration = document.querySelector('#illustration');
+      illustration.src = '.' + plant.url;
+      illustration.alt = plant.name;
+      illustration.hidden = false;
+      status.textContent = 'The 3D view could not open. Showing the botanical illustration.';
+    }
+  </script>
+</body>
+</html>

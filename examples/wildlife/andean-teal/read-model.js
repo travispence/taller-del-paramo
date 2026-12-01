@@ -1,4 +1,4 @@
-import * as THREE from '/vendor/three/three.module.js';
+import * as THREE from '../../../vendor/three/three.module.js';
 
 // Read the self-contained attributes and tracks emitted by build-model.py.
 export function readModel(buffer) {
