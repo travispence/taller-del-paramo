@@ -67,12 +67,20 @@ function describe(record, mesh) {
 
 function renderForm(record) {
   const form = byId('growth-form');
-  form.replaceChildren(...PLANT_PARAMS[asset.growth].map(({ key, label, min, max, step }) => {
+  form.replaceChildren(...PLANT_PARAMS[asset.growth].map(({ key, label, min, max, step, choices }) => {
     const row = document.createElement('div');
     row.className = key === 'seed' ? 'growth-row growth-seed' : 'growth-row';
     const name = document.createElement('label');
     name.htmlFor = `growth-${key}`;
     name.textContent = label;
+    if (choices) {
+      const select = Object.assign(document.createElement('select'), { id: 'growth-' + key, name: key });
+      choices.forEach((choice, i) => select.add(new Option(choice, String(i))));
+      select.value = String(record.settings[key]);
+      select.style.gridColumn = '1 / -1';
+      row.append(name, select);
+      return row;
+    }
     const number = Object.assign(document.createElement('input'), { type: 'number', min, max, step, value: record.settings[key], id: `growth-${key}`, name: key });
     if (key === 'seed') {
       row.append(name, number);

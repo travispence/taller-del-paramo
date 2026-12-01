@@ -8,6 +8,8 @@ Jfbeltranr photographed *Tranvía de Cuenca 05*. The bundled reference is resize
 
 The botanical models draw on *Flora del páramo del Cajas* (Minga et al., 2016), *Plantas nativas de los ecosistemas del Azuay* (2021) and the branching and phyllotaxis methods in Prusinkiewicz and Lindenmayer’s *The Algorithmic Beauty of Plants*. Several models are identified only to genus. [Flora del páramo del Cajas](https://www.missouribotanicalgarden.org/Portals/0/staff/PDFs/ulloa/FloraParamoCajas_Libro.pdf)
 
+The Gynoxys field shrub variants distinguish the two species described in *Flora del páramo del Cajas*, pp. 35 and 142, supplemented by [Herbario Azuay 11361](https://herbario.uazuay.edu.ec/muestras/gynoxys-miniphylla-11361), [5309](https://herbario.uazuay.edu.ec/muestras/gynoxys-miniphylla-5309), and [10582](https://herbario.uazuay.edu.ec/muestras/gynoxys-miniphylla-10582). Crown forms and colors are visual approximations from owner-supplied field photographs (December 1, 2026); the photographed individuals are not identified to species with certainty. Photographs are not bundled.
+
 The teal’s model notes credit the plumage and motion references. Its viewer links to Ian Davies’s Cajas field recording on xeno-canto. [Andean teal credits](examples/wildlife/andean-teal/README.md#references-and-audio-credit)
 
 ## Cajas terrain and lakes
