@@ -36,6 +36,8 @@ export const LSYSTEM_PLANTS = [
     desc: 'A rosette of spiny-toothed bright green leaves with short stalks carrying domed blue-grey flower heads ringed by stars of silvery bracts, grown as a 3-D L-system.'},
   {id: 'gynoxys-corymbs', model: 'gynoxys', title: 'Gynoxys corymbs',
     desc: 'A young shrub with opposite branching, leaves dark green above and whitish beneath, and flat-topped corymbs of yellow radiate heads, grown as a 3-D L-system.'},
+  {id: 'gynoxys-miniphylla', model: 'gynoxysMiniphylla', title: 'Tucshi hembra (Gynoxys cf. miniphylla)',
+    desc: 'A provisional small-leaved Gynoxys study from Cajas: dark woody stems, silvery olive terminal foliage and yellow flower clusters, grown as a 3-D L-system.'},
   {id: 'gentianella-cerastioides', model: 'cerastioides', title: 'Gentianella cerastioides',
     desc: 'A small cushion of low decussate rosettes, each carrying one open five-lobed lavender flower with a pale throat, grown as a 3-D L-system.'},
   {id: 'polylepis-3d', model: 'polylepis', title: 'Polylepis (3-D)',

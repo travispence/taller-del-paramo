@@ -126,6 +126,17 @@ export const PLANT_PARAMS = {
     param('leafPairs', 'Leaf pairs per segment', 3, 1, 6, 1),
     param('heads', 'Heads per corymb', 9, 3, 18, 1),
   ],
+  gynoxysMiniphylla: [
+    param('seed', 'Seed', 8127, 0, 99999, 1),
+    param('trunks', 'Basal stems', 6, 2, 9, 1),
+    param('order', 'Branching orders', 3, 1, 3, 1),
+    param('segment', 'Shoot length (m)', 0.30, 0.15, 0.65, 0.01),
+    param('spread', 'Branch spread (degrees)', 30, 12, 48, 1),
+    param('leafPairs', 'Leaf pairs per terminal shoot', 10, 3, 15, 1),
+    param('leafLength', 'Leaf length (m)', 0.012, 0.005, 0.015, 0.001),
+    param('heads', 'Heads per cluster', 6, 2, 9, 1),
+    param('flowering', 'Flowering coverage', 0.75, 0, 1, 0.05),
+  ],
   cerastioides: [
     param('seed', 'Seed', 1515, 0, 99999, 1),
     param('plants', 'Plants in the cushion', 7, 1, 20, 1),
@@ -827,6 +838,76 @@ function gynoxys(options) {
   return interpret(word, {surfaces, rng, width: 0.02, colour: c.stem, e: 0.05, tropism: [0, 1, 0], sides: 5});
 }
 
+// Gynoxys cf. miniphylla (tucshi hembra): provisional photo-based ID.
+// Long exposed woody axes with short, tightly leafy terminal shoots.
+function gynoxysMiniphylla(options) {
+  const o = plantSettings('gynoxysMiniphylla', options);
+  const c = {leaf: hex('#414d3c'), pale: hex('#a3aaa0'), stem: hex('#493f36'),
+    ray: hex('#e9b918'), disc: hex('#d18e0b'), bud: hex('#bdb16a')};
+  const rng = random(o.seed);
+  const productions = {
+    B: () => Array.from({length: o.trunks}, (_, k) => [
+      m('['), m('/', k * 137.5 + lerp(-25, 25, rng())),
+      m('&', lerp(4, o.spread, rng())), m('!', 0.013),
+      m('X', o.order), m(']')]).flat(),
+    X: ([n]) => {
+      const terminal = n === 0;
+      const count = terminal ? o.leafPairs : 3;
+      const length = o.segment * (terminal ? 0.35 : n === o.order ? 1.65 : 0.85) * lerp(0.72, 1.28, rng());
+      const out = [];
+      for (let i = 0; i < count; i++) {
+        out.push(m('F', length / count, terminal ? 0.0015 : 0.0025 + n * 0.002));
+        if (terminal || (n < o.order && rng() < 0.35)) {
+          for (const side of [0, 180]) out.push(m('['), m('/', side), m('&', lerp(28, 62, rng())),
+            m('$'), m('~', 'leaf'), m(']'));
+        }
+        out.push(m('/', 90 + lerp(-12, 12, rng())));
+      }
+      if (terminal) {
+        if (rng() < o.flowering) out.push(m('~', 'corymb'));
+        return out;
+      }
+      for (const side of [0, 180]) out.push(m('['), m('/', side + lerp(-24, 24, rng())),
+        m('&', o.spread * lerp(0.65, 1.35, rng())), m('X', n - 1), m(']'));
+      if (rng() < 0.68) out.push(m('X', n - 1));
+      return out;
+    }
+  };
+  const surfaces = {
+    leaf(mesh, frame, _, rng) {
+      const l = o.leafLength * lerp(0.72, 1, rng());
+      const green = mix(c.leaf, c.pale, lerp(0.02, 0.45, rng()));
+      blade(mesh, frame, {length: l, width: v => l * 0.32 * Math.sin(Math.PI * v) ** 0.8 + 0.0002,
+        bend: -0.25, keel: 0.6, nu: 2, nv: 2,
+        colour: s => s === 1 ? mix(green, c.pale, 0.65) : green});
+    },
+    corymb(mesh, frame, _, rng) {
+      for (let k = 0; k < o.heads; k++) {
+        const out = Math.sqrt(k / o.heads), angle = 58 * out;
+        const stalk = orient(frame, [['/', k * 137.5 + lerp(-12, 12, rng())], ['&', angle]]);
+        const length = (0.006 + 0.016 * out) * lerp(0.8, 1.2, rng());
+        blade(mesh, stalk, {length, width: () => 0.00045, nu: 1, nv: 1, colour: () => c.stem});
+        const head = orient(stalk, [['f', length], ['^', angle * 0.72]]);
+        const bud = rng() < 0.13;
+        const radiate = !bud && rng() < 0.86;
+        const ray = mix(c.ray, c.disc, rng() * 0.25);
+        if (radiate) for (let j = 0; j < 5; j++) {
+          blade(mesh, orient(head, [['/', j * 72], ['&', lerp(70, 88, rng())]]),
+            {length: lerp(0.003, 0.0045, rng()), width: v => 0.0009 * Math.sin(Math.PI * v) + 0.00015,
+              bend: 0.12, nu: 1, nv: 2, colour: () => ray});
+        }
+        patch(mesh, head, 5, 2, (u, v) => ({
+          p: [Math.cos(u * 2 * Math.PI) * 0.0025 * Math.sin(Math.PI * v), v * 0.0035,
+            Math.sin(u * 2 * Math.PI) * 0.0025 * Math.sin(Math.PI * v)],
+          c: bud ? c.bud : mix(c.disc, c.ray, v * 0.5)
+        }));
+      }
+    }
+  };
+  return interpret(derive([m('B')], productions, o.order + 2, rng),
+    {surfaces, rng, width: 0.013, colour: c.stem, e: 0.035, tropism: [0, 1, 0], sides: 5});
+}
+
 // Gentianella cerastioides. Small herbs to 5 cm, alone or in small cushions;
 // opposite lanceolate leaves to 15 mm crowded at the base; calyx a short tube with
 // five long triangular lobes; corolla to 20 mm with five lobes (Minga et al. 2016,
@@ -1020,7 +1101,7 @@ function hyssopifolia(options) {
   return interpret(word, {surfaces, rng, width: 0.0018, colour: mix(c.leaf, c.red, 0.2), e: 0.06, tropism: [0, 1, 0], sides: 4});
 }
 
-export const PLANT_MODELS = {puya, chuquiraga, lupinus, gentianella, pinguicula, orthrosanthus, berberis, epidendrum, gaultheria, brachyotum, pedicularis, eryngium, gynoxys, cerastioides, polylepis, oreocallis, valeriana, hyssopifolia};
+export const PLANT_MODELS = {puya, chuquiraga, lupinus, gentianella, pinguicula, orthrosanthus, berberis, epidendrum, gaultheria, brachyotum, pedicularis, eryngium, gynoxys, gynoxysMiniphylla, cerastioides, polylepis, oreocallis, valeriana, hyssopifolia};
 
 // Grow one plant: growPlant('lupinus', {seed: 12, shoots: 8}) returns its mesh.
 export const growPlant = (model, options = {}) => PLANT_MODELS[model](options);

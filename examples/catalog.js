@@ -90,6 +90,7 @@ const plants = [
   ["pedicularis-incurva", "Pedicularis incurva", "3-D L-system, spiral bract spike", "pedicularis"],
   ["eryngium-humile", "Eryngium humile", "3-D L-system, rosette and bract stars", "eryngium"],
   ["gynoxys-corymbs", "Gynoxys corymbs", "3-D L-system, opposite branching, corymbs", "gynoxys"],
+  ["gynoxys-miniphylla", "Tucshi hembra (Gynoxys cf. miniphylla)", "3-D L-system, small silvery leaves and yellow corymbs; provisional ID", "gynoxysMiniphylla"],
   ["gentianella-cerastioides", "Gentianella cerastioides", "3-D L-system, open lavender flowers", "cerastioides"],
   ["polylepis-3d", "Polylepis (3-D)", "3-D L-system, twisted red-barked tree", "polylepis"],
   ["oreocallis-racemes", "Oreocallis racemes", "3-D L-system, terminal racemes", "oreocallis"],
