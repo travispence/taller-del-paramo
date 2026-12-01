@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plant growth studio · Taller del Páramo</title>
+  <style>
+    * { box-sizing: border-box }
+    body { max-width: 76rem; margin: auto; padding: 1rem clamp(1rem,4vw,3rem); color: #263b30; background: #faf9f3; font: 1rem/1.5 system-ui,sans-serif }
+    a { color: #305940 }
+    h1,h2 { font-family: Georgia,serif; line-height: 1.15 }
+    h1 { font-size: clamp(2rem,4vw,3.5rem); margin: .5em 0 }
+    .workspace { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(18rem,1fr); gap: 1.4rem; align-items: start; margin-top: 1rem }
+    figure { margin: 0; background: #eeefe6; border-radius: .6rem }
+    canvas { display: block; width: 100%; height: clamp(19rem,55svh,38rem); touch-action: none; cursor: grab }
+    figcaption { padding: .75rem 1rem }
+    select,button,input { font: inherit; max-width: 100%; color: inherit }
+    select,button,input[type=number] { padding: .4rem; border: 1px solid #7e8b7b; border-radius: .35rem; background: white }
+    button,select { min-height: 44px }
+    button { cursor: pointer }
+    button:disabled { opacity: .55 }
+    .growth-row { display: grid; grid-template-columns: 1fr 5.5rem; align-items: center; gap: .15rem .75rem; margin-bottom: .55rem }
+    .growth-row label { grid-column: 1 / -1 }
+    .growth-row input { min-width: 0; accent-color: #305940 }
+    .growth-seed label { grid-column: 1 }
+    section h2 { margin-top: 0 }
+    article { max-width: 72ch; margin-block: 2rem }
+    @media(max-width: 48rem) { .workspace { grid-template-columns: 1fr } canvas { height: 40svh } }
+  </style>
+</head>
+<body>
+  <header><a href="./">← Taller del Páramo collection</a></header>
+  <main>
+    <h1>Plant growth studio</h1>
+    <form action="./plant-studio.html">
+      <label for="plant">Plant model</label>
+      <select id="plant" name="plant"></select>
+      <button>Open</button>
+    </form>
+    <div class="workspace">
+      <figure><canvas id="model" tabindex="0" aria-describedby="help"></canvas>
+        <figcaption id="help">Drag or use the arrow keys to rotate. Use + and − to zoom.</figcaption>
+      </figure>
+      <section id="growth-section" hidden>
+        <h2>Growth parameters</h2>
+        <p id="growth-stats"></p>
+        <form id="growth-form"></form>
+        <button type="button" id="growth-shuffle">New seed</button>
+        <button type="button" id="growth-reset">Defaults</button>
+        <button type="button" id="growth-save" disabled>Save in browser</button>
+        <p id="growth-state" role="status"></p>
+      </section>
+    </div>
+    <p id="error" role="alert"></p>
+    <article id="algorithm">
+      <h2>How the plants grow</h2>
+      <p>Each species has a small set of growth rules called an L-system. It starts with a symbol representing a bud or shoot. On each pass, the generator replaces active symbols with instructions for the next stage. A shoot can produce a stem segment, a leaf and another shoot that continues growing.</p>
+      <h3>Spirals and forks</h3>
+      <p>In <a href="?plant=puya-clava-herculis">Puya</a>, each new rosette leaf turns 137.5° around the stem. The spike uses the same turn for its bracts. Keep the bract count fixed and increase <strong>Bract spacing</strong> to stretch the spike vertically.</p>
+      <p>In <a href="?plant=polylepis-3d">Polylepis</a>, each branch bends through three short segments, then forks into two or three smaller branches. Increase the branching depth to repeat that rule another generation. The tips carry tufts of three-leaflet leaves.</p>
+      <h3>From instructions to a model</h3>
+      <p>A 3D cursor called a turtle follows the instructions. It advances to draw a stem, turns to orient a leaf, and remembers its position at a fork so it can return and grow the next branch. Curved leaf and flower surfaces are divided into colored triangles. The studio displays that mesh, and the botanical SVG projects its faces onto a flat page, drawing the farthest first.</p>
+      <p>The seed fixes the sequence of random choices. Keep it fixed to compare a single parameter, or choose <strong>New seed</strong> to see another individual with the same settings.</p>
+      <p><a href="https://github.com/travispence/taller-del-paramo/blob/main/scripts/plant_lsystem3d_plants.mjs">Species rules</a> · <a href="https://github.com/travispence/taller-del-paramo/blob/main/scripts/plant_lsystem3d.mjs">3D turtle and mesh generator</a></p>
+    </article>
+  </main>
+  <script type="module" src="./plant-studio.js"></script>
+</body>
+</html>

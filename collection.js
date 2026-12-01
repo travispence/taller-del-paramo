@@ -51,6 +51,9 @@ async function artwork() {
 
 try {
   if (asset.model) {
+    const edit = document.querySelector('#edit');
+    edit.href = './plant-studio.html?plant=' + encodeURIComponent(asset.id);
+    edit.hidden = false;
     canvas.hidden = false;
     canvas.setAttribute('aria-label', asset.name + ' in 3D');
     download.href = '.' + asset.model;

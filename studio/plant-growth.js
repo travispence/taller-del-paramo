@@ -3,13 +3,31 @@
 // page with scripts/plant_lsystem3d_plants.mjs and shows it in the 3D view. Save
 // sends the settings to the server, which rewrites the plant's params.json,
 // master.svg and model.glb (scripts/build-lsystem-plants.mjs).
-import { PLANT_PARAMS, growPlant, plantSettings } from '/scripts/plant_lsystem3d_plants.mjs';
+import { PLANT_PARAMS, growPlant, plantSettings } from '../scripts/plant_lsystem3d_plants.mjs';
 
 const byId = id => document.getElementById(id);
 const plants = new Map(); // asset id → { saved, settings, mesh, ready }
 let asset = null;
 let timer = 0;
-let hooks = { preview() {}, async saved() {} };
+let hooks = {
+  preview() {},
+  async saved() {},
+  async loadSettings(target) {
+    try {
+      const response = await fetch(`/api/plants/${encodeURIComponent(target.id)}`);
+      return response.ok ? (await response.json()).settings : {};
+    } catch {
+      return {};
+    }
+  },
+  async saveSettings(target, settings) {
+    const response = await fetch(`/api/plants/${encodeURIComponent(target.id)}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ settings }),
+    });
+    if (!response.ok) throw new Error(await response.text());
+    return (await response.json()).settings;
+  },
+};
 
 const same = (a, b) => Object.keys(a).every(key => a[key] === b[key]);
 const isDefault = (model, settings) => PLANT_PARAMS[model].every(({ key, value }) => settings[key] === value);
@@ -17,13 +35,10 @@ const isDefault = (model, settings) => PLANT_PARAMS[model].every(({ key, value }
 function entry(target) {
   if (!plants.has(target.id)) {
     const record = { saved: null, settings: null, mesh: null };
-    record.ready = fetch(`/api/plants/${encodeURIComponent(target.id)}`)
-      .then(response => response.ok ? response.json() : { settings: {} })
-      .catch(() => ({ settings: {} }))
-      .then(({ settings }) => {
-        record.saved = plantSettings(target.growth, settings);
-        record.settings ??= { ...record.saved };
-      });
+    record.ready = hooks.loadSettings(target).then(settings => {
+      record.saved = plantSettings(target.growth, settings);
+      record.settings ??= { ...record.saved };
+    });
     plants.set(target.id, record);
   }
   return plants.get(target.id);
@@ -121,11 +136,7 @@ export function setupGrowth(callbacks) {
     button.disabled = true;
     byId('growth-state').textContent = 'Saving…';
     try {
-      const response = await fetch(`/api/plants/${encodeURIComponent(target.id)}`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ settings: record.settings }),
-      });
-      if (!response.ok) throw new Error(await response.text());
-      const { settings } = await response.json();
+      const settings = await hooks.saveSettings(target, record.settings);
       record.saved = settings;
       record.settings = { ...settings };
       await hooks.saved(target);
