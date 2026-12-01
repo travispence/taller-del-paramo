@@ -24,52 +24,38 @@
     [hidden] { display: none }
     figcaption { padding: .6rem 1rem; font-size: .9rem }
     @media (max-width: 32rem) { label { width: 100% } select { flex: 1; min-width: 0 } }
+    nav { display: flex; flex-wrap: wrap; gap: .45rem 1.15rem }
+    nav [aria-current] { font-weight: 700; text-decoration-thickness: 3px }
+    figcaption button { margin-inline-start: .75rem }
   </style>
 </head>
 <body>
-  <header><strong>Taller del Páramo</strong><a href="examples/wildlife/andean-teal/">Animated Andean teal →</a></header>
+  <header>
+    <strong>Taller del Páramo</strong>
+    <nav aria-label="Collection">
+      <a href="?group=plants">Plants</a>
+      <a href="?group=insects">Insects</a>
+      <a href="?group=landscapes">Landscapes</a>
+      <a href="?group=studies">Built environment</a>
+      <a href="examples/wildlife/andean-teal/">Andean teal</a>
+    </nav>
+  </header>
   <main>
-    <h1>Plant models</h1>
+    <h1>Plants</h1>
     <form method="get" action="./">
-      <label for="plant">Plant specimen</label>
-      <select id="plant" name="plant"></select>
-      <button>View plant</button>
+      <label for="item">Specimen or scene</label>
+      <select id="item" name="item"></select>
+      <button>Open</button>
     </form>
     <figure>
-      <canvas id="model" tabindex="0" aria-describedby="status"></canvas>
+      <canvas id="model" tabindex="0" aria-describedby="status" hidden></canvas>
       <img id="illustration" hidden alt="">
-      <figcaption id="status" role="status">Loading specimen…</figcaption>
+      <figcaption><span id="status" role="status">Loading…</span>
+        <button type="button" id="replay" hidden>Replay</button>
+      </figcaption>
     </figure>
   </main>
-  <footer><a id="download" download>Download GLB</a><a href="https://github.com/travispence/taller-del-paramo/blob/main/CREDITS.md">Collection credits</a></footer>
-  <script type="module">
-    import { examples } from './examples/catalog.js';
-    import { showModel } from './studio/model-view.js';
-
-    const plants = examples.filter(asset => asset.collection === 'plants' && asset.model);
-    const requested = new URL(location.href).searchParams.get('plant');
-    const plant = plants.find(asset => asset.id === requested)
-      ?? plants.find(asset => asset.id === 'puya-clava-herculis') ?? plants[0];
-    const picker = document.querySelector('#plant');
-    for (const asset of plants) picker.add(new Option(asset.name, asset.id));
-    picker.value = plant.id;
-    document.title = plant.name + ' · Taller del Páramo';
-    const canvas = document.querySelector('#model');
-    const status = document.querySelector('#status');
-    const url = '.' + plant.model;
-    canvas.setAttribute('aria-label', plant.name + ' in 3D');
-    document.querySelector('#download').href = url;
-    try {
-      await showModel(canvas, url);
-      status.textContent = 'Drag or use the arrow keys to rotate. Use + and − to zoom.';
-    } catch {
-      canvas.hidden = true;
-      const illustration = document.querySelector('#illustration');
-      illustration.src = '.' + plant.url;
-      illustration.alt = plant.name;
-      illustration.hidden = false;
-      status.textContent = 'The 3D view could not open. Showing the botanical illustration.';
-    }
-  </script>
+  <footer><a id="download" download hidden>Download SVG</a><a href="https://github.com/travispence/taller-del-paramo/blob/main/CREDITS.md">Collection credits</a></footer>
+  <script type="module" src="./collection.js"></script>
 </body>
 </html>
