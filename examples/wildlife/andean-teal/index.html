@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andean teal · Taller del Páramo</title>
+  <link rel="stylesheet" href="../../../studio/styles.css">
+  <link rel="stylesheet" href="./preview.css">
+  <script type="module" src="./preview.js"></script>
+</head>
+<body>
+  <main class="specimen">
+    <a class="studio-return" href="/">← Taller del Páramo</a>
+    <figure class="viewer" aria-labelledby="species">
+      <figcaption>
+        <h1 id="species">Andean Teal</h1>
+        <p><i>Anas andium</i> <span aria-hidden="true">·</span> Cerceta andina</p>
+      </figcaption>
+      <canvas id="model" aria-label="Andean teal 3D model" aria-describedby="view-help" tabindex="0" hidden>
+        Adult Andean teal with a slate bill, speckled brown plumage, and folded wings.
+      </canvas>
+      <p id="status" role="status">Loading 3D model…</p>
+      <div class="view-actions" id="view-actions" hidden>
+        <p id="view-help">Drag to rotate<span class="keyboard-help">. Arrow keys rotate, + / − zoom.</span></p>
+        <button class="button secondary" id="reset" type="button">Reset view</button>
+      </div>
+    </figure>
+    <div class="motion-controls" id="motion-controls" role="group" aria-label="Animation playback" hidden>
+      <button class="button secondary" type="button" data-motion="Swim" aria-pressed="true">Swim</button>
+      <button class="button primary" type="button" data-motion="Takeoff" aria-pressed="false">Take off</button>
+      <button class="button secondary" type="button" data-motion="Flight" aria-pressed="false">Flight loop</button>
+      <button class="button secondary" id="pause" type="button">Pause</button>
+      <p class="visually-hidden" id="motion-status" role="status"></p>
+    </div>
+    <section class="recording" aria-labelledby="recording">
+      <div>
+        <h2 id="recording">Recorded call</h2>
+        <p>Ian Davies · Cajas National Park</p>
+        <p class="credit"><a href="https://xeno-canto.org/76269">Listen on xeno-canto (XC76269)</a> ·
+          <a href="https://creativecommons.org/licenses/by-nc-nd/2.5/">CC BY-NC-ND 2.5</a></p>
+      </div>
+      <a class="button secondary" href="./andean-teal.glb" download>Download GLB</a>
+    </section>
+  </main>
+</body>
+</html>

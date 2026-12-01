@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 563" role="img" aria-labelledby="title description">
+  <title id="title">Ravine cascade flow study</title>
+  <desc id="description">Water drops from an upper rock shelf, bends into a narrow second fall, and ripples outward in its pool.</desc>
+  <style>
+    @keyframes fall { to { stroke-dashoffset: -68; } }
+    @keyframes ring {
+      from { transform: scale(.48,.65); opacity: .78; }
+      to { transform: scale(1.46,1.23); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .foam { animation: fall .97s linear 4; }
+      .lower-foam { animation: fall .79s linear 5; }
+      .ring { transform-origin: 0 0; animation: ring 1.34s ease-out 3; }
+      .later { animation-delay: .35s; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="water-tones" x2=".16" y2="1">
+      <stop stop-color="#a8ceba"/><stop offset=".36" stop-color="#d8e6ca"/><stop offset=".72" stop-color="#6eaaa4"/><stop offset="1" stop-color="#dbe9d2"/>
+    </linearGradient>
+    <linearGradient id="pool-tones" x2="0" y2="1">
+      <stop stop-color="#25474a"/><stop offset=".52" stop-color="#40605a"/><stop offset="1" stop-color="#183f41"/>
+    </linearGradient>
+    <pattern id="rock-grain" width="71" height="38" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)">
+      <path d="M3 4h17m4 0h4m12 9h18M4 19h28m7 0h8m7 13h11M10 33h15" fill="none" stroke="#ced0a0" stroke-width=".82" stroke-linecap="round" opacity=".28"/>
+      <path d="M15 9h24m9 14h21M2 28h8m18-3h17" fill="none" stroke="#243b35" stroke-width="1.1" opacity=".65"/>
+    </pattern>
+    <path id="rock-mass" d="M0 0h1000v563H0Z"/>
+    <clipPath id="ravine-frame"><use href="#rock-mass"/></clipPath>
+    <path id="upper-cascade" d="M573 92q12-10 28 3 12 8 13 38l14 30 18 8-42 9-35-11 21-17q0-18-7-38Z"/>
+    <path id="lower-cascade" d="M515 214q-23 31-28 61l-7 30-9 34q-5 18-6 33l-11 43-16 49 31 12q-44 25-105 7l25-17 19-45 18-39q17-43 19-70l5-21q10-31 32-57 18-19 33-20Z"/>
+    <clipPath id="water-edges"><use href="#upper-cascade"/><use href="#lower-cascade"/></clipPath>
+    <g id="fern">
+      <path d="M0 0q1-74-40-128" fill="none" stroke="#a2b07b" stroke-width="1.8"/>
+      <path d="M-2-15q-17-23-44-20 24 16 44 20Zm-2-13q20-22 42-20-11 15-42 20Zm-4-16q-11-33-45-32 17 17 45 32Zm-3-11q18-29 39-29-5 19-39 29Zm-3-12q-17-30-45-33 16 20 45 33Zm-5-14q12-22 27-24-7 16-27 24Zm-4-12q-13-22-34-29 11 17 34 29Zm-7-13q3-16 13-22 0 12-13 22Z" fill="currentColor"/>
+    </g>
+    <g id="broad-leaf">
+      <path d="M0 0q2-28-12-42l-11 12-8-10-8 6-8-19 7-17-7-11 21-10 3-15 20 4 14-19 12 20 21-3-2 18 18 12-13 13 3 19-16 4-10 18L9-34 0 0Z" fill="currentColor"/>
+      <path d="M0-4q15-33 8-78m2 25-31-18m28 20 25-23m-21 38-28-17m28 25 23-13" fill="none" stroke="#ced5a4" stroke-opacity=".51" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <g id="ravine" aria-label="Rock strata">
+    <use href="#rock-mass" fill="#45584d"/>
+    <path d="M316 0h367l-46 61 62 30-94 115-160 49-67-86Z" fill="#5f6a58"/>
+    <path d="M340 59q61-19 128-5l112 32-29 62-165 18-25-34Z" fill="#8c8b72"/>
+    <path d="M352 68q58-19 112-7l114 28-9 13-96-9-104 9Z" fill="#aaa48a"/>
+    <path d="M383 139l21-41 134-1 28 7 16 33 22 32-71 39-110 28-40-20Z" fill="#3b4942"/>
+    <path d="M613 102 662 65l105 9 26 67-36 108-110 131-114 104-97-35 30-107 13-70 30-56 87-45Z" fill="#6d7560"/>
+    <path d="M1000 0v563H526l-21-55 107-57 36-89 22-153 101-104Z" fill="#384e44"/>
+    <path d="M0 0h323l60 82 33 68q14 52-4 100l-40 86-98 128L0 500Z" fill="#59674e"/>
+    <path d="M0 81 96 49l61 20 61-34 90 29 59 76 40 94-47 122-166 99L0 485Z" fill="#74805b"/>
+    <path d="M0 318 79 293l76 27 62-54 57 21 65-10 43-33 39 16-30 67-49 84-89 14-26 52L0 547Z" fill="#576350"/>
+    <path d="M275 408q49-48 120-65l49-41 22 26-18 48-12 69 32 27-65 21-81-28-51-22Z" fill="#293f3e"/>
+    <path d="M295 418 341 387l49-7 43-30-16 39-38 21-30 43-43 18-16-30Z" fill="#53605a"/>
+    <path d="M488 310l21-47 49-58 99-90 28 1-25 83-70 67-24 45 8 59-22 23-63 17-23-24Z" fill="#7f8168"/>
+    <path d="M562 387 595 361l-6 64-58 45-44-26 19-24Z" fill="#314b45"/>
+    <path d="M430 223l34-22 41 5 40-33 23 16-57 35-60 26Z" fill="#ada68a"/>
+    <path d="M0 496 50 451l73-19 43-32 64-3 27 38 42 20v37l85 43 17 28H0Z" fill="#8c8c72"/>
+    <path d="M0 504l90-16 52-40 98-33-31 34 16 11-76 34 108-19 44 23 87 65H0Z" fill="#a5a287"/>
+    <path d="M493 560q18-74 73-101l72-53 78 21 85-1 78-68 121-28v233H493Z" fill="#4d6550"/>
+    <use href="#rock-mass" fill="url(#rock-grain)" opacity=".52"/>
+    <path d="m13 484 86-23 20-13 51-9 51-27m-95 84 91-20 46-19m-12 52 54-12m62-276 41-21m-24 153 22-72 40-59m-163-89 51-25 36 4 47-13 69 19m38 100 47-60 76-53m-70 189 20-43 53-43m-137 268 36-76 62-24" fill="none" stroke="#d1c5a0" stroke-width="2.1" opacity=".44"/>
+  </g>
+  <g id="water" aria-label="Water silhouettes and still highlights">
+    <path d="M310 478q94 16 161-14 17 6 46 3-19 30-23 95H383q-3-26-39-38Z" fill="url(#pool-tones)"/>
+    <path d="M573 171q34 13 64-4l-32 22-57 5-29 17-43 1q44-23 97-41Z" fill="#456969"/>
+    <use href="#upper-cascade" fill="url(#water-tones)"/>
+    <use href="#lower-cascade" fill="url(#water-tones)"/>
+    <path d="M589 97q11 17 13 48l6 20m-101 53q-35 38-41 86-7 37-24 85-12 43-31 73m63-157q-6 42-17 73-7 62-25 89" fill="none" stroke="#e4eacf" stroke-width="2.3" stroke-linecap="round" opacity=".77"/>
+    <path d="M327 498q45 12 93 5m-52 14q42 9 83 4m-46 20q29 3 57 0m3-62 29-7" fill="none" stroke="#9ab8a9" stroke-width="1.5" stroke-linecap="round" opacity=".64"/>
+  </g>
+  <g id="foam-travel" aria-label="Traveling foam strokes" clip-path="url(#water-edges)" fill="none" stroke="#f3f2d4" stroke-linecap="round">
+    <path class="foam" d="M579 85q15 30 17 52 1 26 29 32" stroke-width="2.6" stroke-dasharray="10 13 7 5 12 21" stroke-dashoffset="-6"/>
+    <path class="foam" d="M593 90q19 15 18 41 0 19 13 36" stroke-width="2" stroke-dasharray="9 11 8 16 14 10" stroke-dashoffset="-31" opacity=".82"/>
+    <path class="lower-foam" d="M520 211q-46 36-51 89-4 37-24 91-11 39-31 77l-31 18" stroke-width="3.1" stroke-dasharray="13 12 7 17 9 10" stroke-dashoffset="-5" opacity=".87"/>
+    <path class="lower-foam" d="M515 215q-38 47-41 86-12 45-19 88l-18 58-16 22-23 15" stroke-width="2.7" stroke-dasharray="10 8 18 13 5 14" stroke-dashoffset="-34"/>
+    <path class="lower-foam" d="M497 224q-29 30-40 78-5 63-22 94l-28 56-21 17-25 6" stroke-width="2" stroke-dasharray="8 17 5 7 12 19" stroke-dashoffset="-21" opacity=".60"/>
+  </g>
+  <g id="ripples" aria-label="Expanding pool ripples" transform="translate(426 490)" fill="none" stroke="#d2e0c8">
+    <ellipse class="ring" rx="42" ry="8" stroke-width="1.6" opacity=".66"/>
+    <ellipse class="ring later" rx="49" ry="11" stroke-width="1.3" opacity=".43"/>
+    <path d="M-29 0q26 8 54-1m-39-6q20 2 36 0" stroke-width="1.25" opacity=".65"/>
+  </g>
+  <g id="understory" aria-label="Ferns and broad leaves" clip-path="url(#ravine-frame)">
+    <use href="#fern" transform="translate(101 417) rotate(18) scale(.70)" color="#89986b"/>
+    <use href="#fern" transform="translate(157 377) rotate(-21) scale(.47)" color="#b2bc7e"/>
+    <use href="#fern" transform="translate(265 343) rotate(14) scale(.57)" color="#90a775"/>
+    <use href="#fern" transform="translate(314 223) scale(.53)" color="#a8ad7c"/>
+    <use href="#fern" transform="translate(349 299) rotate(-14) scale(.61)" color="#a5ad74"/>
+    <use href="#broad-leaf" transform="translate(764 196) rotate(31) scale(.78)" color="#a8b68c"/>
+    <use href="#broad-leaf" transform="translate(809 259) rotate(-14) scale(.99)" color="#809775"/>
+    <use href="#broad-leaf" transform="translate(875 300) rotate(15) scale(1.24)" color="#91a987"/>
+    <use href="#broad-leaf" transform="translate(954 163) rotate(34) scale(1.08)" color="#869879"/>
+    <use href="#broad-leaf" transform="translate(667 520) rotate(-37) scale(.89)" color="#9fb08b"/>
+    <use href="#broad-leaf" transform="translate(764 508) rotate(19) scale(.75)" color="#82a179"/>
+    <use href="#broad-leaf" transform="translate(893 468) rotate(32) scale(.98)" color="#769567"/>
+    <use href="#fern" transform="translate(823 493) rotate(-30) scale(1.03)" color="#8fa576"/>
+    <use href="#fern" transform="translate(883 501) rotate(12) scale(.71)" color="#b3bd78"/>
+    <use href="#fern" transform="translate(940 548) rotate(-25) scale(1.08)" color="#7f9d71"/>
+    <use href="#fern" transform="translate(965 432) rotate(21) scale(.90)" color="#b8c78c"/>
+  </g>
+</svg>

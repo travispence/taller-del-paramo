@@ -1,0 +1,20 @@
+{
+  "name": "taller-del-paramo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node scripts/check.mjs",
+    "svg": "node scripts/svg-tool.mjs"
+  },
+  "dependencies": {
+    "@visioncortex/vtracer": "1.0.0-alpha.4",
+    "svgo": "4.1.0",
+    "three": "0.180.0"
+  },
+  "description": "A field-art studio for the plants, wildlife and landscapes of the Ecuadorian páramo."
+}

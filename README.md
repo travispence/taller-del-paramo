@@ -1,0 +1,43 @@
+# Taller del Páramo
+
+A local field-art studio for the plants, wildlife and landscapes of the Ecuadorian páramo. Grow a Puya, compare its silhouette with a field photograph, or watch how an Andean teal folds its wings as it settles on the water.
+
+<p>
+  <img src="examples/plants/puya-clava-herculis/master.svg" width="190" alt="Woolly Puya in flower">
+  <img src="examples/plants/polylepis-3d/master.svg" width="190" alt="Twisted Polylepis tree">
+  <img src="examples/plants/oreocallis-racemes/master.svg" width="190" alt="Oreocallis flowering branch">
+</p>
+
+## Open the studio
+
+With Node.js 22 or newer installed, run these commands in the checkout.
+
+```sh
+npm ci
+npm start
+```
+
+Open the [studio](http://127.0.0.1:8788/). The first specimen is a woolly *Puya clava-herculis* photographed near Estrellascocha. Choose **Compare** to see the drawing and photograph side by side. Open **3D** to turn the plant, or change **Plant growth** in the Inspector to regrow it. **Save** writes its SVG and GLB back to the checkout.
+
+The [Andean teal viewer](http://127.0.0.1:8788/examples/wildlife/andean-teal/) has swim, takeoff and flight previews and a downloadable animated GLB. Its model notes cover the four animation clips, scale and coordinate axes. [Model notes](examples/wildlife/andean-teal/README.md)
+
+## Work with the collection
+
+- **Plants.** The library holds 95 botanical illustrations and variants, including 18 plants that also grow in 3D. Each modeled plant has a portable `master.svg` and `model.glb`. [Plant files](examples/plants/)
+- **Insects.** Fifteen editable clips cover antenna movements, walks and wing motion. Search for *Ututo*, *moth* or *beetle* to open a clip on its own.
+- **Landscapes.** Open *Wind over Lagunas*, *Ravine after rain* or *Cajas lake shores*. Change the seed to generate another view. The URL keeps the seed so you can return to the same composition.
+- **Your artwork.** Open an SVG or create a draft with **+**. Attach a reference to compare, overlay or trace it. **Export** saves the editable SVG, an optimized SVG or a PNG. Browser drafts stay in the browser profile where you made them.
+
+## Source and exports
+
+The editor lives in `studio/`, the catalog and ready-to-use artwork in `examples/`, and the generators in `scripts/`. You can use the SVGs and models without starting the editor. The Cajas Expedition flora builder reads the generator modules and plant folders from this checkout. The game keeps its own runtime and copy of its selected assets. [Cajas Expedition](https://github.com/travispence/cajas-expedition)
+
+```sh
+npm run check
+node scripts/build-lsystem-plants.mjs puya
+node tools/render-seeds.mjs shore 230
+```
+
+The plant command regenerates the Puya in place from its saved settings. The landscape command writes a standalone SVG and contact sheet to `out/`. Set `TALLER_PORT` to run the studio on another loopback port.
+
+Photo credits, terrain sources and third-party terms are listed in [Credits](CREDITS.md).

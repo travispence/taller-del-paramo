@@ -1,0 +1,24 @@
+# Andean teal
+
+Standalone 3D asset for an adult Andean teal (*Anas andium*, cerceta andina). The GLB has articulated feet, a skinned neck, folding wings, and four materials. It is about 42 cm from tail to bill, with **+Y up**, **+X forward**, and **Y = 0** at the waterline.
+
+Run `npm ci` and `npm start` at the repository root and open the [Andean teal viewer](http://127.0.0.1:8788/examples/wildlife/andean-teal/). Choose **Take off** to see the teal climb and leave the scene, or **Flight loop** to inspect the wingbeat from any angle. To regenerate the model, run `python3 examples/wildlife/andean-teal/build-model.py` with NumPy installed.
+
+## GLB animation clips
+
+| Clip | Playback | Root motion |
+| --- | --- | --- |
+| `Swim` | 2.16 s loop. Alternating strokes, webbing folds on recovery, slight head turns and body bob. | Small cyclic changes. Apply travel separately. |
+| `Takeoff` | 1.32 s one-shot. The bird dips, pushes off the water, extends the wings, and climbs. | +0.58 m forward and +0.28 m up on the `Bird` joint. |
+| `Flight` | 1.04 s loop. Repeating flaps with extended neck and tucked feet. | Small cyclic changes. Keep takeoff’s terminal offset if chaining the clips and apply travel separately. |
+| `Landing` | 1.25 s one-shot. The bird flares, extends its feet, then folds its wings and settles into the first swimming pose. | Apply the approach, deceleration and waterline in the game. |
+
+An animated wing morph target opens each set of folded feathers. Importers need both skinning and morph animation. The preview adds the water surface, wake and onward flight path.
+
+Use `--game-detail` for the close-range mesh, `--flock-detail` for larger flocks, or `--canvas-detail` for the software renderer.
+
+## References and audio credit
+
+- Field photographs informed the swimming posture and proportions. A Cajas photo by Frank Dietze, helped establish the dark head, spotted breast, and buff-edged folded wing feathers. The plumage was authored as vertex colours. [Reference observation](https://www.inaturalist.org/observations/257496582)
+- The water push and leg recovery are artist approximations informed by mallard takeoff and webbed-foot studies. [Aquatic takeoff](https://pubmed.ncbi.nlm.nih.gov/32587070/) · [Webbed-foot hydrodynamics](https://www.nature.com/articles/s41598-023-42784-w)
+- Ian Davies recorded the call at Cajas National Park, Azuay, Ecuador on December 30, 2010. Listen to the original on xeno-canto. [XC76269 recording](https://xeno-canto.org/76269) · [Audio license](https://creativecommons.org/licenses/by-nc-nd/2.5/)

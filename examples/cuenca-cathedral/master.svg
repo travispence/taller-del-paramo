@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 563" role="img" aria-labelledby="title description">
+  <title id="title">Catedral Nueva, Cuenca</title>
+  <desc id="description">The blue domes and brick arches of Cuenca's New Cathedral seen from below a nearby tiled roof.</desc>
+  <defs>
+    <linearGradient id="stone" x1="0" x2=".94" y1=".21" y2="1">
+      <stop stop-color="#d4a886"/><stop offset=".55" stop-color="#b58063"/><stop offset="1" stop-color="#825844"/>
+    </linearGradient>
+    <linearGradient id="blue-tiles" x1=".1" y1=".2" x2=".93" y2=".86">
+      <stop stop-color="#a4c0d2"/><stop offset=".46" stop-color="#6398c3"/><stop offset="1" stop-color="#345a87"/>
+    </linearGradient>
+    <linearGradient id="sky-wash" x2=".86" y2="1">
+      <stop stop-color="#8daaba"/><stop offset=".61" stop-color="#b7c9cd"/><stop offset="1" stop-color="#eae0cc"/>
+    </linearGradient>
+    <pattern id="brick-joints" width="30" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+      <path d="M0 0H30M0 6h30M8 0v6m15 0v6" fill="none" stroke="#f0c49f" stroke-opacity=".38" stroke-width=".65"/>
+      <path d="M2 3h5m7 6h7m4-7h2" stroke="#754f42" stroke-opacity=".30" stroke-width="1"/>
+    </pattern>
+    <pattern id="clay-tiles" width="18" height="13" patternUnits="userSpaceOnUse" patternTransform="matrix(1 -.11 -.29 1 0 0)">
+      <path fill="#965c46" d="M0 0h18v13H0Z"/>
+      <path d="M0 12Q4 4 10 5q6 0 8 7M0 5Q4 0 10 0q5 0 8 5" fill="none" stroke="#683f35" stroke-width="1.15"/>
+      <path d="M3 11q5-4 10-1" fill="none" stroke="#d09167" stroke-width="1"/>
+    </pattern>
+    <pattern id="dome-tiles" width="8" height="7" patternUnits="userSpaceOnUse">
+      <path d="M0 0h8m-8 3.5h8M2 0v3.5m4 0V7" fill="none" stroke="#f3e9d9" stroke-opacity=".25" stroke-width=".38"/>
+    </pattern>
+    <path id="lantern-opening" d="M0 28V11a6 6 0 0 1 12 0v17Z"/>
+    <g id="dome">
+      <path d="M-59 25q0-10 1-18 49-16 118 0v25q-67-15-119 0Z" fill="#b9b5a1" stroke="#6e655b" stroke-width="1.3"/>
+      <path d="M-57 27Q0 9 58 25" fill="none" stroke="#efdebc" stroke-width="4"/>
+      <path d="M-57 14Q0-6 58 12" fill="none" stroke="#775a4d" stroke-width="4"/>
+      <path d="M-57 6Q-51-22-37-36-22-55 0-56q15-1 31 11Q52-29 59 5 0-12-57 6Z" fill="url(#blue-tiles)"/>
+      <path d="M-57 6Q-51-22-37-36-22-55 0-56q15-1 31 11Q52-29 59 5 0-12-57 6Z" fill="url(#dome-tiles)"/>
+      <path d="M-49 2q13-48 43-56M-27-4q5-46 24-52m5-1q11 16 13 50m-8-47q31 15 43 53" fill="none" stroke="#e4dac2" stroke-width="2.4"/>
+      <path d="M-56 5Q2-15 59 4" fill="none" stroke="#edf0dc" stroke-width="3.1"/>
+      <path d="M-13-55v-24q12-6 26 0v24Z" fill="#b7b3a1" stroke="#6f746d" stroke-width="1.2"/>
+      <path d="M-15-79q1-10 15-12 14 3 15 12Z" fill="#45698c" stroke="#b7b3a1" stroke-width="2"/>
+      <path d="M-13-74h26M-12-58q12-3 24 0" stroke="#e6dbc2" stroke-width="1.6"/>
+      <path d="M-1-89v-12m-4 4h8" stroke="#626964" stroke-width="1.15" stroke-linecap="round"/>
+      <use href="#lantern-opening" transform="translate(-9 -79) scale(.37 .69)" fill="#454b47"/>
+      <use href="#lantern-opening" transform="translate(-2 -81) scale(.39 .74)" fill="#3f4a49"/>
+      <use href="#lantern-opening" transform="translate(6 -79) scale(.34 .67)" fill="#47504d"/>
+    </g>
+    <g id="lancet">
+      <path d="M-10 38V-7q0-10 10-17 10 7 10 17v45Z" fill="#403936" stroke="#4f392e" stroke-width="3"/>
+      <path d="M0-19v56m-9-18H9M-9 1H9" stroke="#786a61" stroke-width="1.35"/>
+      <path d="M-9 16v19M-9-8q0-8 9-13" stroke="#d7a680" stroke-width=".9" fill="none"/>
+    </g>
+    <g id="pier">
+      <path d="M0 130V39l4-3V12l12-4 10 4v22l5 4v92Z" fill="url(#stone)" stroke="#725143" stroke-width="1"/>
+      <path d="M3 111h25M3 79h25M6 67h19M3 47h25M7 33h16M0 128h32" fill="none" stroke="#f0b989" stroke-opacity=".69" stroke-width="2"/>
+      <path d="M8 75v-11q8-9 16-1v12ZM8 113q8-8 16 0v6H8Z" fill="none" stroke="#795745" stroke-width="1.5"/>
+      <path d="M8 27V14l8-12 9 11v13Z" fill="#a4785d" stroke="#795443" stroke-width="1"/>
+      <path d="M6 15 16 0l11 14" fill="none" stroke="#625048" stroke-width="1.4"/>
+      <path d="M16 4v21m-4 2V14m8 0v13" stroke="#dbab85" stroke-width="1"/>
+    </g>
+    <path id="main-wall" d="M91 341 104 281q68-44 126-36l49-31 113 58 87-11 90-29 134-35q108-22 221 31l36 137 17 119-802 65Z"/>
+    <clipPath id="masonry-bounds"><use href="#main-wall"/></clipPath>
+    <g id="rose-petal">
+      <ellipse cy="-14" rx="4.4" ry="7.9" fill="#647777" stroke="#e3b78c" stroke-width=".8"/>
+    </g>
+  </defs>
+  <g id="sky" aria-label="Sky">
+    <path d="M0 0h1000v563H0Z" fill="url(#sky-wash)"/>
+    <path d="M26 19q112-28 188 9 72 8 141-9 85-30 175-2 13 12-17 24-93 6-177 30-90 16-149 1-73-6-132 16Z" fill="#e4e5d7" opacity=".64"/>
+    <path d="M655 2q107 24 167 8 87-30 178-5v66q-54-8-116 11-79 16-140-1-48 11-96 4 47-15 23-28l-71-19Z" fill="#ebecdf" opacity=".72"/>
+    <path d="M715 104q106-34 172-8 57-19 113 2v31q-63-4-115 25-57-19-121 14Z" fill="#f6edda" opacity=".57"/>
+  </g>
+  <g id="domes" aria-label="Blue domes and lanterns">
+    <use href="#dome" transform="translate(205 240) rotate(-8) scale(.44)"/>
+    <use href="#dome" transform="translate(509 251) rotate(-9) scale(.49)"/>
+    <use href="#dome" transform="translate(657 174) rotate(-9) scale(1.42)"/>
+    <use href="#dome" transform="translate(385 228) rotate(8) scale(1.29)"/>
+    <path d="M573 225q75-55 161-41l23 39-23 43-168 26Z" fill="#a8a28d" stroke="#6f6458" stroke-width="2"/>
+    <path d="M570 228q65-68 166-46" fill="none" stroke="#efdfbe" stroke-width="4.5"/>
+    <ellipse cx="625" cy="213" rx="11" ry="13" transform="rotate(-15 625 213)" fill="#3e504e" stroke="#a47c65" stroke-width="5"/>
+    <ellipse cx="703" cy="199" rx="10" ry="14" transform="rotate(-15 703 199)" fill="#40504d" stroke="#a47c65" stroke-width="4"/>
+    <path d="M309 251q52-29 141 3l22 24-37 26-138-23Z" fill="#bca28e" stroke="#795d4f" stroke-width="2"/>
+    <path d="M309 249q78-30 147 12" stroke="#f0d2a8" stroke-width="3" fill="none"/>
+  </g>
+  <g id="masonry" aria-label="Brick and carved stone">
+    <use href="#main-wall" fill="url(#stone)" stroke="#725143" stroke-width="2"/>
+    <path d="M704 208q133-47 219 22l39 144-229 17-35-93Z" fill="#af7b5f"/>
+    <rect x="89" y="192" width="901" height="370" clip-path="url(#masonry-bounds)" fill="url(#brick-joints)"/>
+    <path d="M107 280q78-73 137-18l34-26 117 48 67-5q75-52 133-72m110 8q125-40 223 15" fill="none" stroke="#725045" stroke-width="9"/>
+    <path d="M101 282q70-75 144-19l34-32 121 47 58-5q71-54 137-73m106 9q117-36 223 15" fill="none" stroke="#e3b38b" stroke-width="3.5"/>
+    <path d="M115 371q27-121 91-116 38 4 58 88M231 437q53-131 101-119 32 3 66 63M400 418q35-139 133-148 73-7 110 76" fill="none" stroke="#6f4738" stroke-width="16"/>
+    <path d="M114 367q25-128 91-119 40 3 60 81M232 431q54-127 102-119 37 4 65 64M399 412q44-145 135-149 76-1 108 78" fill="none" stroke="#d5a783" stroke-width="6"/>
+    <path d="M124 367q20-108 77-109 42 0 57 81M243 434q48-119 91-111 30 0 61 57M407 419q46-142 128-143 63 0 99 68" fill="none" stroke="#e0b18a" stroke-width="3.5"/>
+    <path d="M177 456 414 418l299-38 242-20m-768 110 305-42 232-36 237-20m-770 117 306-45 234-32 231-17" fill="none" stroke="#744b3b" stroke-width="5.2"/>
+    <path d="M171 450 416 412l294-40 245-20m-769 114 309-42 227-35 236-22" fill="none" stroke="#e0ac84" stroke-width="2.8"/>
+    <path d="M730 221q126-35 188 14m-187-8q124-31 190 16m-175 37 3 68m93-90v90" fill="none" stroke="#d5a383" stroke-width="2"/>
+    <path d="M719 361 952 328l7 24-230 35Z" fill="#92604a" stroke="#67463a" stroke-width="1.5"/>
+    <path d="m726 369 16 11 12-14 14 10 13-15 16 9 13-14 15 10 13-15 16 10 13-13 15 9 12-13 14 9 12-13 14 10 11-13 12 8" stroke="#d0a07a" stroke-width="2" fill="none"/>
+  </g>
+  <g id="fenestration" aria-label="Rose window and lancet windows">
+    <path d="M139 382v-42q13-40 45-56 20 1 31 42l-5 60Z" fill="#483c38" stroke="#7e5543" stroke-width="8"/>
+    <g transform="translate(179 332) skewY(-15) scale(.83 1.03)">
+      <circle r="30" fill="#695853" stroke="#c18a67" stroke-width="3"/>
+      <use href="#rose-petal"/><use href="#rose-petal" transform="rotate(45)"/><use href="#rose-petal" transform="rotate(90)"/>
+      <use href="#rose-petal" transform="rotate(135)"/><use href="#rose-petal" transform="rotate(180)"/>
+      <use href="#rose-petal" transform="rotate(225)"/><use href="#rose-petal" transform="rotate(270)"/><use href="#rose-petal" transform="rotate(315)"/>
+      <circle r="5" fill="#c59975"/><circle r="25" fill="none" stroke="#e0b18a" stroke-width="1.3"/>
+    </g>
+    <use href="#lancet" transform="translate(295 395) skewY(-12) scale(.63 .69)"/>
+    <use href="#lancet" transform="translate(311 383) skewY(-12) scale(.62 .95)"/>
+    <use href="#lancet" transform="translate(328 386) skewY(-12) scale(.62 .80)"/>
+    <use href="#lancet" transform="translate(466 365) skewY(-6) scale(.80 .99)"/>
+    <use href="#lancet" transform="translate(502 359) skewY(-6) scale(.61 1.06)"/>
+    <use href="#lancet" transform="translate(524 346) skewY(-6) scale(.68 1.32)"/>
+    <use href="#lancet" transform="translate(545 354) skewY(-6) scale(.62 1.08)"/>
+    <use href="#lancet" transform="translate(583 355) skewY(-6) scale(1.01 1.09)"/>
+    <use href="#lancet" transform="translate(804 305) skewY(-5) scale(1.26 1.31)"/>
+    <use href="#lancet" transform="translate(899 306) skewY(-5) scale(.87 1.16)"/>
+  </g>
+  <g id="ornament" aria-label="Piers and pinnacles">
+    <use href="#pier" transform="translate(126 211) rotate(9) scale(.78)"/>
+    <use href="#pier" transform="translate(255 164) rotate(8) scale(1.12 1.61)"/>
+    <use href="#pier" transform="translate(372 228) rotate(6) scale(.61 .92)"/>
+    <use href="#pier" transform="translate(405 221) rotate(7) scale(1.10 1.54)"/>
+    <use href="#pier" transform="translate(520 193) rotate(5) scale(.75 .62)"/>
+    <use href="#pier" transform="translate(635 164) rotate(-5) scale(1.36 1.91)"/>
+    <use href="#pier" transform="translate(699 142) rotate(-7) scale(1.20 1.00)"/>
+    <use href="#pier" transform="translate(816 145) rotate(-7) scale(.74 .57)"/>
+    <use href="#pier" transform="translate(879 158) rotate(-10) scale(.76 .60)"/>
+  </g>
+  <g id="street-frame" aria-label="Tiled roofs and street foreground">
+    <path d="M0 315 80 340l249 119 2 104H0Z" fill="#f0d9b6"/>
+    <path d="M5 312q64 21 113 48l209 94-17 12L87 371l-87-19Z" fill="url(#clay-tiles)" stroke="#725746" stroke-width="2"/>
+    <path d="M411 563l40-74 421-60 88 54 40 4v76Z" fill="#e3c6a4"/>
+    <path d="m426 540 32-57 411-55 29 14-36 78Z" fill="url(#clay-tiles)" stroke="#6f5141" stroke-width="2"/>
+    <path d="M862 521 891 442l93 38 16 49-21 2-91-21-25 36Z" fill="#52463c"/>
+    <path d="M0 0 28 165l17 101-12 32-3 105-30 53Z" fill="#c8ad8a"/>
+    <path d="M0 8 26 155l17 114-10 32-7 95-26 47v-22l15-53 4-81L0 217Z" fill="#5e574f"/>
+    <path d="M9 563q26-82 54-111l26 8q-15-28 15-55 17-10 38-1 26-34 56-42 23 11 37 39 49-11 61 34 51-17 62 28l32 100Z" fill="#465344"/>
+    <path d="M101 563q-4-42 25-61 21-16 50-10 17-37 55-50 33-3 48 34 42-11 76 21l27 66Zm263 0q21-54 69-55 46-14 79 17l34 38Z" fill="#61705a"/>
+    <path d="M51 529q37-45 87-53m-57 84q64-37 107-46m-4-25q22-44 61-58m22 90q27-32 69-35m37 74q30-30 74-33" fill="none" stroke="#819079" stroke-width="2.1" stroke-linecap="round"/>
+  </g>
+</svg>

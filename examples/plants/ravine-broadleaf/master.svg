@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="ravine-broadleaf-title ravine-broadleaf-description">
+  <title id="ravine-broadleaf-title">Ravine broadleaf</title>
+  <desc id="ravine-broadleaf-description">Wide lobed leaves supported by slender stalks.</desc>
+  <g id="ravine-broadleaf-stalks" aria-label="Stalks">
+    <path d="M160.0 280.0Q127.0 225.0 93.5 173.9" fill="none" stroke="#75895d" stroke-width="2.58" stroke-linecap="round"/>
+    <path d="M160.0 280.0Q160.0 225.0 153.8 143.8" fill="none" stroke="#75895d" stroke-width="3.3899999999999997" stroke-linecap="round"/>
+    <path d="M160.0 280.0Q196.5 225.0 208.5 175.9" fill="none" stroke="#75895d" stroke-width="3.0300000000000002" stroke-linecap="round"/>
+    <path d="M160.0 280.0Q173.0 225.0 175.7 206.7" fill="none" stroke="#75895d" stroke-width="2.25" stroke-linecap="round"/>
+    <path d="M160.0 280.0Q211.5 225.0 242.2 212.3" fill="none" stroke="#75895d" stroke-width="1.77" stroke-linecap="round"/>
+  </g>
+  <g id="ravine-broadleaf-back-leaves" aria-label="Back leaves">
+    <g transform="translate(82 148) rotate(-24) scale(0.86)"><path d="M0 36Q-12 24-28 35l2-17-24 1 7-22-18-15 20-7-4-20 24 6 8-22 15 16 17-19 8 21 25-5-7 21 20 10-16 14 8 22-26-3 1 16L14 25Z" fill="#74906d" stroke="#536d55" stroke-width="1.25"/><path d="M0 36Q10-5 2-48M4 17-35-17M7 5l35-32M6-9-25-30M1 28l29-18m-30 8-25-8" fill="none" stroke="#d0d6a3" stroke-width="1.25" stroke-opacity=".68" stroke-linecap="round"/></g>
+    <g transform="translate(148 107) rotate(-9) scale(1.13)"><path d="M0 36Q-12 24-28 35l2-17-24 1 7-22-18-15 20-7-4-20 24 6 8-22 15 16 17-19 8 21 25-5-7 21 20 10-16 14 8 22-26-3 1 16L14 25Z" fill="#91a784" stroke="#536d55" stroke-width="1.25"/><path d="M0 36Q10-5 2-48M4 17-35-17M7 5l35-32M6-9-25-30M1 28l29-18m-30 8-25-8" fill="none" stroke="#d0d6a3" stroke-width="1.25" stroke-opacity=".68" stroke-linecap="round"/></g>
+    <g transform="translate(221 145) rotate(22) scale(1.01)"><path d="M0 36Q-12 24-28 35l2-17-24 1 7-22-18-15 20-7-4-20 24 6 8-22 15 16 17-19 8 21 25-5-7 21 20 10-16 14 8 22-26-3 1 16L14 25Z" fill="#a7b78a" stroke="#536d55" stroke-width="1.25"/><path d="M0 36Q10-5 2-48M4 17-35-17M7 5l35-32M6-9-25-30M1 28l29-18m-30 8-25-8" fill="none" stroke="#d0d6a3" stroke-width="1.25" stroke-opacity=".68" stroke-linecap="round"/></g>
+  </g>
+  <g id="ravine-broadleaf-front-leaves" aria-label="Front leaves">
+    <g transform="translate(174 182) rotate(-4) scale(0.75)"><path d="M0 36Q-12 24-28 35l2-17-24 1 7-22-18-15 20-7-4-20 24 6 8-22 15 16 17-19 8 21 25-5-7 21 20 10-16 14 8 22-26-3 1 16L14 25Z" fill="#76936f" stroke="#536d55" stroke-width="1.25"/><path d="M0 36Q10-5 2-48M4 17-35-17M7 5l35-32M6-9-25-30M1 28l29-18m-30 8-25-8" fill="none" stroke="#d0d6a3" stroke-width="1.25" stroke-opacity=".68" stroke-linecap="round"/></g>
+    <g transform="translate(251 195) rotate(27) scale(0.59)"><path d="M0 36Q-12 24-28 35l2-17-24 1 7-22-18-15 20-7-4-20 24 6 8-22 15 16 17-19 8 21 25-5-7 21 20 10-16 14 8 22-26-3 1 16L14 25Z" fill="#8ca47c" stroke="#536d55" stroke-width="1.25"/><path d="M0 36Q10-5 2-48M4 17-35-17M7 5l35-32M6-9-25-30M1 28l29-18m-30 8-25-8" fill="none" stroke="#d0d6a3" stroke-width="1.25" stroke-opacity=".68" stroke-linecap="round"/></g>
+  </g>
+</svg>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Taller del Páramo</title>
+  <link rel="icon" href="/studio/icons.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/studio/styles.css">
+  <script type="module" src="/studio/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="identity">
+      <span class="brand-mark"><svg aria-hidden="true"><use href="/studio/icons.svg#pen"></use></svg></span>
+      <div class="studio-wordmark">
+        <h1>Taller del Páramo</h1>
+        <a class="specimen-link" href="/examples/wildlife/andean-teal/">Andean teal viewer</a>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="import-svg" class="button quiet" type="button"><svg aria-hidden="true"><use href="/studio/icons.svg#folder"></use></svg><span>Open SVG</span></button>
+      <details id="exports" class="exports">
+        <summary class="button primary"><svg aria-hidden="true"><use href="/studio/icons.svg#download"></use></svg> Export <svg class="caret" aria-hidden="true"><use href="/studio/icons.svg#chevron"></use></svg></summary>
+        <div class="export-menu">
+          <button type="button" data-export="master">Download SVG</button>
+          <button type="button" data-export="optimized">Download optimized SVG</button>
+          <button type="button" data-export="png">Download PNG preview</button>
+        </div>
+      </details>
+      <input id="svg-file" type="file" accept=".svg,image/svg+xml" hidden>
+      <input id="image-file" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif,image/bmp" hidden>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="library" aria-labelledby="assets-heading">
+      <div class="rail-heading">
+        <h2 id="assets-heading">Assets</h2>
+        <button class="icon-button" id="new-svg" type="button" aria-label="New SVG" title="New SVG"><svg aria-hidden="true"><use href="/studio/icons.svg#plus"></use></svg></button>
+      </div>
+      <div class="asset-finder">
+        <label for="asset-filter" class="visually-hidden">Filter assets</label>
+        <input id="asset-filter" type="search" placeholder="Filter assets" autocomplete="off" spellcheck="false" aria-describedby="asset-count" aria-keyshortcuts="/">
+        <fieldset class="asset-kinds">
+          <legend class="visually-hidden">Asset kind</legend>
+          <label><input type="radio" name="asset-kind" value="all" checked><span>All</span></label>
+          <label><input type="radio" name="asset-kind" value="scenes"><span>Scenes</span></label>
+          <label><input type="radio" name="asset-kind" value="plants"><span>Plants</span></label>
+          <label><input type="radio" name="asset-kind" value="animated"><span>Animated</span></label>
+        </fieldset>
+        <p id="asset-count" class="asset-count" role="status"></p>
+      </div>
+      <nav id="asset-navigation" class="asset-navigation" aria-label="Assets"></nav>
+      <label for="asset-select" class="visually-hidden mobile-assets">Asset</label>
+      <select id="asset-select" class="mobile-assets"></select>
+      <div class="library-foot">
+        <svg aria-hidden="true"><use href="/studio/icons.svg#check"></use></svg>
+        <span id="save-status">Local workspace</span>
+      </div>
+    </aside>
+
+    <section class="studio" aria-labelledby="asset-title">
+      <div class="studio-heading">
+        <div>
+          <h2 id="asset-title">Puya clava-herculis</h2>
+          <p id="asset-subtitle">3-D L-system, woolly spike</p>
+        </div>
+        <div class="studio-actions">
+          <div class="asset-stepper" aria-label="Step through assets">
+            <button id="previous-asset" type="button" class="icon-button" aria-label="Previous asset" title="Previous asset ( [ )" aria-keyshortcuts="["><svg aria-hidden="true"><use href="/studio/icons.svg#chevron"></use></svg></button>
+            <span id="asset-position" class="asset-position"></span>
+            <button id="next-asset" type="button" class="icon-button" aria-label="Next asset" title="Next asset ( ] )" aria-keyshortcuts="]"><svg aria-hidden="true"><use href="/studio/icons.svg#chevron"></use></svg></button>
+          </div>
+          <button id="replay-motion" type="button" class="button quiet" aria-label="Replay animation" title="Replay animation" hidden><svg aria-hidden="true"><use href="/studio/icons.svg#replay"></use></svg><span>Replay</span></button>
+          <button id="source-view" type="button" class="button quiet" aria-pressed="false"><svg aria-hidden="true"><use href="/studio/icons.svg#code"></use></svg><span>Source</span></button>
+        </div>
+      </div>
+
+      <div class="preview-toolbar">
+        <fieldset class="segmented modes">
+          <legend class="visually-hidden">Comparison view</legend>
+          <label><input type="radio" name="view" value="svg" checked><span>SVG</span></label>
+          <label><input type="radio" name="view" value="reference"><span>Reference</span></label>
+          <label><input type="radio" name="view" value="compare"><span>Compare</span></label>
+          <label><input type="radio" name="view" value="overlay"><span>Overlay</span></label>
+          <label><input type="radio" name="view" value="difference"><span>Difference</span></label>
+          <label id="model-mode" hidden><input type="radio" name="view" value="model"><span>3D</span></label>
+        </fieldset>
+        <form id="seed-form" class="seed-controls" hidden>
+          <label for="scene-seed">Seed</label>
+          <input id="scene-seed" type="number" min="0" max="4294967295" step="1" required>
+          <button class="button secondary" type="submit">Generate</button>
+          <button id="shuffle-seed" class="button quiet" type="button">Shuffle</button>
+        </form>
+      </div>
+
+      <div id="viewport" class="viewport" role="region" aria-label="Artwork canvas" tabindex="0" data-theme="paper">
+        <div id="preview-layout" class="preview-layout" data-mode="svg">
+          <figure id="photo-frame" hidden>
+            <figcaption>Reference</figcaption>
+            <div class="paper"><img id="reference-image" alt="Raster reference"></div>
+          </figure>
+          <figure id="vector-frame" hidden>
+            <figcaption id="vector-caption">SVG</figcaption>
+            <div class="paper">
+              <img id="overlay-image" alt="" hidden>
+              <img id="vector-image" alt="SVG preview">
+              <canvas id="difference-image" role="img" aria-label="Brighter pixels indicate larger differences" hidden></canvas>
+            </div>
+          </figure>
+          <figure id="model-frame" hidden>
+            <figcaption id="model-caption">3D model</figcaption>
+            <div class="paper"><canvas id="model-canvas" tabindex="0" role="img" aria-label="3D model" aria-describedby="model-caption"></canvas></div>
+          </figure>
+        </div>
+        <p id="canvas-message" class="canvas-message" hidden></p>
+      </div>
+
+      <div id="source-panel" class="source-panel" hidden>
+        <div class="source-toolbar">
+          <label for="source">SVG markup</label>
+          <div class="source-actions">
+            <button id="edit-scene-copy" class="button quiet" type="button" hidden>Edit a copy</button>
+            <button id="copy-source" class="button quiet" type="button">Copy</button>
+          </div>
+        </div>
+        <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="status" wrap="off"></textarea>
+      </div>
+
+      <div class="canvas-footer">
+        <output id="canvas-dimensions">520 × 520</output>
+        <label id="opacity-control" class="opacity-control" hidden>
+          SVG opacity <input id="opacity" type="range" min="0" max="100" value="65">
+          <output id="opacity-value" for="opacity">65%</output>
+        </label>
+        <div class="canvas-tools">
+          <fieldset class="segmented themes">
+            <legend class="visually-hidden">Artboard background</legend>
+            <label title="Paper"><input type="radio" name="theme" value="paper" aria-label="Paper" checked><span><svg aria-hidden="true"><use href="/studio/icons.svg#sun"></use></svg></span></label>
+            <label title="Dark"><input type="radio" name="theme" value="dark" aria-label="Dark"><span><svg aria-hidden="true"><use href="/studio/icons.svg#moon"></use></svg></span></label>
+            <label title="Transparent"><input type="radio" name="theme" value="grid" aria-label="Transparent"><span><svg aria-hidden="true"><use href="/studio/icons.svg#grid"></use></svg></span></label>
+          </fieldset>
+          <div id="zoom-controls" class="zoom-controls" aria-label="Preview zoom">
+            <button type="button" class="icon-button" id="zoom-out" aria-label="Zoom out"><svg aria-hidden="true"><use href="/studio/icons.svg#minus"></use></svg></button>
+            <button type="button" class="zoom-fit" id="zoom-fit" aria-label="Fit preview" title="Fit preview">Fit</button>
+            <button type="button" class="icon-button" id="zoom-in" aria-label="Zoom in"><svg aria-hidden="true"><use href="/studio/icons.svg#plus"></use></svg></button>
+          </div>
+        </div>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </section>
+
+    <aside class="inspector" aria-labelledby="inspector-heading">
+      <div class="rail-heading"><h2 id="inspector-heading">Inspector</h2></div>
+
+      <section id="growth-section" class="inspector-section" aria-labelledby="growth-heading" hidden>
+        <div class="section-head"><h3 id="growth-heading">Plant growth</h3><output id="growth-stats" class="muted number"></output></div>
+        <form id="growth-form" class="growth-form"></form>
+        <div class="growth-actions">
+          <button id="growth-shuffle" class="button quiet" type="button">New seed</button>
+          <button id="growth-reset" class="button quiet" type="button">Defaults</button>
+          <button id="growth-save" class="button secondary" type="button" disabled>Save</button>
+        </div>
+        <p id="growth-state" class="growth-state muted" role="status"></p>
+      </section>
+
+      <section class="inspector-section" aria-labelledby="reference-heading">
+        <div class="section-head">
+          <h3 id="reference-heading">Reference</h3>
+          <button id="attach-reference" class="icon-button" type="button" aria-label="Attach reference image" title="Attach reference image"><svg aria-hidden="true"><use href="/studio/icons.svg#image"></use></svg></button>
+        </div>
+        <button id="show-reference" type="button" class="reference-thumb" aria-label="View reference image" hidden><img id="reference-thumb" alt=""></button>
+        <div id="reference-meta" class="reference-meta">
+          <p id="reference-name"></p>
+          <a id="reference-source" target="_blank" rel="noopener" hidden><span id="reference-source-label">Photo source</span> <svg aria-hidden="true"><use href="/studio/icons.svg#external"></use></svg></a>
+        </div>
+        <div id="trace-controls" class="trace-controls">
+          <select id="trace-preset" aria-label="Trace preset">
+            <option value="balanced">Balanced</option>
+            <option value="detailed">Detailed</option>
+            <option value="silhouette">Silhouette</option>
+          </select>
+          <button id="trace" class="button secondary" type="button"><svg aria-hidden="true"><use href="/studio/icons.svg#trace"></use></svg> Trace</button>
+        </div>
+      </section>
+
+      <section class="inspector-section" aria-labelledby="layers-heading">
+        <div class="section-head"><h3 id="layers-heading">Layers</h3><output id="layer-count" class="muted number">4</output></div>
+        <div id="layers" class="layers"></div>
+        <p id="no-layers" class="muted" hidden>Named top-level SVG groups appear here.</p>
+      </section>
+
+      <section class="inspector-section audit" aria-labelledby="audit-heading">
+        <div class="section-head"><h3 id="audit-heading">SVG audit</h3></div>
+        <dl>
+          <div><dt>Paths</dt><dd id="path-count">—</dd></div>
+          <div><dt>File size</dt><dd id="byte-count">—</dd></div>
+          <div><dt>Image elements</dt><dd id="raster-count">—</dd></div>
+        </dl>
+        <ul id="audit-messages" class="audit-messages"></ul>
+        <div id="palette" class="palette" aria-label="Colors in SVG"></div>
+      </section>
+    </aside>
+  </main>
+  <noscript>This studio requires JavaScript to preview and edit SVGs.</noscript>
+</body>
+</html>

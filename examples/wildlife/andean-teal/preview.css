@@ -1,0 +1,116 @@
+.specimen {
+  width: min(100% - 48px, 1160px);
+  margin: 24px auto;
+}
+
+.viewer {
+  position: relative;
+  isolation: isolate;
+  height: clamp(400px, 75svh, 760px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--stage);
+}
+
+.viewer figcaption {
+  position: absolute;
+  inset: 24px auto auto 28px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.viewer h1 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 650;
+  letter-spacing: -.045em;
+  line-height: 1.02;
+}
+
+.viewer figcaption p {
+  margin-top: 8px;
+  font-size: 1.04rem;
+  color: var(--muted);
+}
+
+#model {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+#model.is-dragging { cursor: grabbing; }
+#model:focus-visible { outline-offset: -3px; }
+
+#status {
+  position: absolute;
+  inset: 50% 24px auto;
+  text-align: center;
+  color: var(--muted);
+}
+
+.view-actions {
+  position: absolute;
+  inset: auto 20px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.view-actions button { pointer-events: auto; }
+#view-help, .recording p { color: var(--muted); }
+
+.motion-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 12px 0;
+}
+
+.motion-controls .secondary[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.motion-controls .primary[aria-pressed="true"] {
+  background: #d1e7af;
+  color: var(--accent-ink);
+}
+
+#pause { margin-inline-start: auto; }
+
+.recording {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  padding: 20px 0;
+}
+
+.recording h2 { font-size: 1.15rem; }
+.recording .credit { font-size: .9rem; }
+.studio-return { display: inline-flex; align-items: center; min-height: 44px; }
+.recording > a { margin-inline-start: auto; }
+
+@media (max-width: 640px) {
+  .specimen { width: calc(100% - 24px); margin-block: 12px; }
+  .viewer { height: clamp(328px, 56svh, 490px); }
+  .viewer figcaption { inset: 18px 12px auto 16px; }
+  .view-actions { inset: auto 12px 12px; }
+  .recording { gap: 12px; }
+  .recording > div { flex-basis: 100%; }
+  .recording > a { margin-inline-start: 0; }
+}
+
+@media (max-width: 365px) {
+  .motion-controls { gap: 6px; }
+  .motion-controls .button { padding-inline: 8px; }
+}
+
+@media (pointer: coarse) {
+  .keyboard-help { display: none; }
+}
