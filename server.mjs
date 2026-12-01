@@ -10,6 +10,7 @@ const hostname = '127.0.0.1';
 const port = Number(process.env.TALLER_PORT || 8788);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid TALLER_PORT.');
 
+const bearPath = '/examples/wildlife/spectacled-bear-puya';
 const tealPath = '/examples/wildlife/andean-teal';
 const assets = new Map();
 function route(url, file, type) {
@@ -37,6 +38,8 @@ for (const module of ['three.core.js', 'three.module.js']) {
 staticFile('/examples/catalog.js', js);
 staticFile('/examples/plants/sprite.svg', 'image/svg+xml');
 staticFile('/examples/dem-scenes/cajas/terrain.json', 'application/json');
+staticFile(`${bearPath}/encounter.js`, js);
+route(`${bearPath}/`, `${bearPath.slice(1)}/index.html`, html);
 route(`${tealPath}/`, `${tealPath.slice(1)}/index.html`, html);
 for (const module of ['preview', 'preview-water', 'read-model']) {
   staticFile(`${tealPath}/${module}.js`, js);
@@ -95,7 +98,7 @@ createServer(async (req, res) => {
     return;
   }
 
-  if (req.method === 'GET' && pathname === tealPath) {
+  if (req.method === 'GET' && (pathname === tealPath || pathname === bearPath)) {
     res.writeHead(308, { Location: `${pathname}/${search}` });
     res.end();
     return;

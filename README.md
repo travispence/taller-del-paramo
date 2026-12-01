@@ -10,7 +10,7 @@ A local field-art studio for the plants, wildlife and landscapes of the Ecuadori
 
 [Explore the plants, insects, landscapes, built environment and animated Andean teal on GitHub Pages](https://travispence.github.io/taller-del-paramo/).
 
-[Oso de anteojos and the flowering puya](https://travispence.github.io/cajas-expedition/experiments/flight/?watch=bear-puya) opens the spectacled bear feeding scene at Toreadora in Cajas Expedition.
+[Oso de anteojos and the flowering puya](https://travispence.github.io/taller-del-paramo/examples/wildlife/spectacled-bear-puya/) opens a standalone 22-second encounter. Drag to orbit, switch between encounter, face and side views, or scrub to watch the bear grip, break and eat the flowering puya.
 
 The [online plant growth studio](https://travispence.github.io/taller-del-paramo/plant-studio.html) lets you regrow all 18 models and save settings in your browser. Its [algorithm overview](https://travispence.github.io/taller-del-paramo/plant-studio.html#algorithm) explains spiral growth, branching and mesh generation.
 
