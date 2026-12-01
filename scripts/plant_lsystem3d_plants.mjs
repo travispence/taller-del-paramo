@@ -13,7 +13,23 @@ import {m, derive, interpret, patch, orient, local, hex, mix, random} from './pl
 // The settings each plant exposes to the Workbench's Plant growth controls. The
 // values are the defaults the bundled masters and models are grown from.
 const param = (key, label, value, min, max, step) => ({key, label, value, min, max, step});
+const gynoxysFieldParams = small => [
+  param('seed', 'Seed', small ? 4478 : 4479, 0, 99999, 1),
+  {...param('form', 'Growth form', small ? 0 : 1, 0, 2, 1), choices: ['Compact páramo shrub', 'Mature irregular shrub', 'Sparse exposed shrub']},
+  param('height', 'Mature height (m)', small ? 1.15 : 2.4, 0.3, small ? 2 : 5, 0.05),
+  param('stems', 'Basal stems', small ? 6 : 5, 2, 8, 1),
+  param('order', 'Branching orders', 2, 1, 3, 1),
+  param('twigPairs', 'Leaf pairs per twig', small ? 7 : 5, 2, 9, 1),
+  param('leafLength', 'Leaf length (m)', small ? 0.011 : 0.038, small ? 0.005 : 0.02, small ? 0.015 : 0.06, 0.001),
+  param('foliage', 'Foliage density', 0.9, 0, 1, 0.05),
+  param('heads', 'Heads per cluster', small ? 6 : 8, 3, 10, 1),
+  param('flowering', 'Flowering intensity', 0.85, 0, 1, 0.05),
+  param('maturity', 'Growth stage', 1, 0, 1, 0.05),
+  param('wind', 'Wind exposure', 0.1, 0, 1, 0.05),
+];
 export const PLANT_PARAMS = {
+  gynoxysMiniphylla: gynoxysFieldParams(true),
+  gynoxysBuxifolia: gynoxysFieldParams(false),
   puya: [
     param('seed', 'Seed', 2611, 0, 99999, 1),
     param('leaves', 'Rosette leaves', 72, 12, 160, 1),
@@ -827,6 +843,119 @@ function gynoxys(options) {
   return interpret(word, {surfaces, rng, width: 0.02, colour: c.stem, e: 0.05, tropism: [0, 1, 0], sides: 5});
 }
 
+
+// Field-inspired Gynoxys shrubs: Flora del páramo del Cajas (2016), pp. 35, 142.
+// G. miniphylla: opposite ovate leaves <=15 mm, woolly pale foliage, small
+// yellow heads with about five rays when present. G. buxifolia: larger elliptic
+// leaves, dark above and white below, about eight yellow rays. Photos are not
+// identified with certainty. Crown forms are illustrative, not diagnostic.
+function gynoxysField(model, options) {
+  const o = plantSettings(model, options), small = model === 'gynoxysMiniphylla';
+  const compact = o.form === 0, sparse = o.form === 2;
+  const rng = random(o.seed), foliage = random(o.seed ^ 0x9123), bloom = random(o.seed ^ 0x711b), detail = random(o.seed ^ 0x5bd1);
+  const c = {bark: hex('#403930'), young: hex(small ? '#85877c' : '#696951'),
+    leaf: hex(small ? '#626d51' : '#45522e'), under: hex(small ? '#bfc2b5' : '#b3b6a1'),
+    ray: hex('#e8bb22'), disk: hex('#bd8618'), bud: hex('#a49b60')};
+  const depth = Math.max(1, Math.round(lerp(1, o.order, o.maturity)));
+  const height = o.height * lerp(0.18, 1, o.maturity);
+  const count = Math.max(2, Math.round(o.stems * lerp(0.45, 1, o.maturity)));
+  const segment = height / (depth + 1), width = height * (compact ? 0.018 : 0.024);
+  const wind = Math.min(1, o.wind + (sparse ? 0.25 : 0));
+  const twigLength = o.leafLength * (small ? 1.1 : 0.8);
+  const leafPair = (out, chance) => {
+    for (const side of [0, 180]) if (foliage() < chance * o.foliage && o.maturity > 0.05)
+      out.push(m('['), m('/', side), m('&', 42 + foliage() * 23), m('~', 'leaf', foliage()), m(']'));
+    out.push(m('/', 90));
+  };
+  const productions = {
+    B: () => Array.from({length: count}, (_, k) => [
+      m('['), m('/', k * 137.508 + lerp(-18, 18, rng())),
+      m('&', lerp(compact ? 16 : 5, compact ? 45 : 23, rng())),
+      m('!', width * lerp(0.75, 1.3, rng())), m('X', depth), m(']')
+    ]).flat(),
+    X: ([n]) => {
+      const out = [], len = segment * lerp(0.72, 1.25, rng()) * (n === depth ? (compact ? 0.8 : 1.35) : 0.9);
+      const nodes = n === depth ? 4 : 3;
+      for (let i = 0; i < nodes; i++) {
+        out.push(m('+', lerp(-10, 10, rng())), m('&', lerp(-7, 7, rng())),
+          m('F', len / nodes, Math.max(0.001, width * (n + 0.35) / (depth + 1) * (1 - 0.12 * i))));
+        if (n < depth) leafPair(out, compact ? 0.55 : sparse ? 0.04 : 0.16);
+        else out.push(m('/', 90));
+      }
+      if (n === 0) {
+        const tips = compact ? 4 : sparse ? 2 : 3;
+        for (let k = 0; k < tips; k++)
+          out.push(m('['), m('/', k * 137.5 + lerp(-20, 20, rng())), m('&', k === 0 ? 8 : lerp(24, 52, rng())), m('!', o.leafLength * 0.22), m('T'), m(']'));
+      } else {
+        const angle = compact ? 43 : sparse ? 24 : 32;
+        for (const side of [0, 180])
+          out.push(m('['), m('/', side), m('&', angle + lerp(-14, 14, rng())), m('!', width * n / (depth + 1) * 0.65), m('X', n - 1), m(']'));
+        if (rng() < (compact ? 0.6 : sparse ? 0.2 : 0.4)) out.push(m('X', n - 1));
+      }
+      return out;
+    },
+    T: () => {
+      const out = [m("'", c.young)];
+      const nodes = Math.max(2, Math.round(o.twigPairs * lerp(0.5, 1, o.maturity)));
+      for (let i = 0; i < nodes; i++) {
+        out.push(m('F', twigLength * lerp(0.7, 1.2, rng()), o.leafLength * (0.22 - 0.13 * i / nodes)));
+        leafPair(out, sparse ? 0.6 : 1);
+      }
+      const chance = bloom(), variation = bloom();
+      if (chance < o.flowering * Math.max(0, (o.maturity - 0.3) / 0.7))
+        out.push(m('~', 'cluster', Math.min(1, Math.max(0, (o.maturity - 0.45) / 0.4)), variation));
+      return out;
+    }
+  };
+  const surfaces = {
+    leaf(mesh, frame, [variation]) {
+      const l = o.leafLength * lerp(0.72, 1.05, variation);
+      const colour = mix(c.leaf, c.under, small ? 0.15 + variation * 0.28 : 0.05 + variation * 0.1);
+      // Two low-poly faces separated by physical thickness, for pale undersides.
+      for (const underside of [false, true]) patch(mesh, frame, 2, 2, (u, v) => {
+        const profile = Math.sin(Math.PI * v) ** (small ? 0.8 : 0.48) * (small ? 1.15 - 0.3 * v : 1);
+        return {p: [(u * 2 - 1) * l * (small ? 0.42 : 0.24) * profile, l * v,
+          l * (0.10 * (1 - Math.abs(u * 2 - 1)) * profile - 0.16 * v * v) + (underside ? -0.00012 : 0.00012)], c: underside ? c.under : colour};
+      });
+    },
+    cluster(mesh, frame, [opening, variation]) {
+      const n = Math.max(3, Math.round(o.heads * lerp(0.7, 1, variation)));
+      const radius = small ? 0.0022 : 0.0032, rayLength = small ? 0.004 : 0.006, span = small ? 0.015 : 0.035;
+      for (let k = 0; k < n; k++) {
+        const r = Math.sqrt(k / n), angle = 54 * r;
+        const stalk = orient(frame, [['/', k * 137.5 + variation * 30], ['&', angle]]);
+        const len = (0.005 + span * r) * lerp(0.85, 1.15, detail());
+        blade(mesh, stalk, {length: len, width: () => radius * 0.15, nu: 1, nv: 1, colour: () => c.young});
+        const head = orient(stalk, [['f', len], ['^', angle * 0.8]]);
+        const open = opening * lerp(0.65, 1.18, detail());
+        patch(mesh, head, 6, 1, (u, v) => {
+          const a = u * Math.PI * 2, rr = radius * (1 - v);
+          return {p: [rr * Math.cos(a), radius * v, rr * Math.sin(a)], c: open > 0.3 ? c.disk : c.bud};
+        });
+        if (open > 0.25) {
+          const rays = small ? 5 : 8, colour = mix(c.ray, hex('#ffd54b'), detail() * 0.5);
+          for (let j = 0; j < rays; j++) {
+            const ray = orient(head, [['/', j * 360 / rays + variation * 40], ['&', lerp(30, 83, Math.min(1, open))], ['f', radius * 0.5]]);
+            blade(mesh, ray, {length: rayLength * lerp(0.8, 1.05, detail()), width: v => rayLength * 0.18 * (1 - 0.6 * v), nu: 1, nv: 1, colour: () => colour});
+          }
+        }
+      }
+    }
+  };
+  const mesh = interpret(derive([m('B')], productions, depth + 3, rng), {surfaces, rng, width, colour: c.bark, e: 0.045, tropism: [wind * 0.85, 1, 0], sides: 4});
+  let top = 0;
+  for (let i = 1; i < mesh.pos.length; i += 3) top = Math.max(top, mesh.pos[i]);
+  const ratio = Math.min(1, height / Math.max(top, 0.001));
+  for (let i = 0; i < mesh.pos.length; i += 3) {
+    const t = Math.max(0, mesh.pos[i + 1] / Math.max(top, 0.001));
+    mesh.pos[i] += wind * height * 0.18 * t * t;
+    mesh.pos[i + 1] *= ratio;
+  }
+  return mesh;
+}
+const gynoxysMiniphylla = options => gynoxysField('gynoxysMiniphylla', options);
+const gynoxysBuxifolia = options => gynoxysField('gynoxysBuxifolia', options);
+
 // Gentianella cerastioides. Small herbs to 5 cm, alone or in small cushions;
 // opposite lanceolate leaves to 15 mm crowded at the base; calyx a short tube with
 // five long triangular lobes; corolla to 20 mm with five lobes (Minga et al. 2016,
@@ -1020,7 +1149,7 @@ function hyssopifolia(options) {
   return interpret(word, {surfaces, rng, width: 0.0018, colour: mix(c.leaf, c.red, 0.2), e: 0.06, tropism: [0, 1, 0], sides: 4});
 }
 
-export const PLANT_MODELS = {puya, chuquiraga, lupinus, gentianella, pinguicula, orthrosanthus, berberis, epidendrum, gaultheria, brachyotum, pedicularis, eryngium, gynoxys, cerastioides, polylepis, oreocallis, valeriana, hyssopifolia};
+export const PLANT_MODELS = {puya, chuquiraga, lupinus, gentianella, pinguicula, orthrosanthus, berberis, epidendrum, gaultheria, brachyotum, pedicularis, eryngium, gynoxys, gynoxysMiniphylla, gynoxysBuxifolia, cerastioides, polylepis, oreocallis, valeriana, hyssopifolia};
 
 // Grow one plant: growPlant('lupinus', {seed: 12, shoots: 8}) returns its mesh.
 export const growPlant = (model, options = {}) => PLANT_MODELS[model](options);

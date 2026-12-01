@@ -9,6 +9,11 @@ const plant = plants.find(asset => asset.id === requested)
 const picker = document.querySelector('#plant');
 for (const asset of plants) picker.add(new Option(asset.name, asset.id));
 picker.value = plant.id;
+picker.addEventListener('change', () => {
+  const url = new URL(location.href);
+  url.searchParams.set('plant', picker.value);
+  location.href = url.href;
+});
 const canvas = document.querySelector('#model');
 canvas.setAttribute('aria-label', plant.name + ' growth preview');
 const key = 'taller-growth:' + plant.id;
