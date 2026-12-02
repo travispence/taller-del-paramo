@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puya detail on the woodland trail · Taller del Páramo</title>
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./woodland.css">
+  <script type="module" src="./woodland.mjs"></script>
+</head>
+<body>
+  <header>
+    <a href="../../">Taller del Páramo</a>
+    <a href="./">Woolly Puya study</a>
+  </header>
+  <main>
+    <h1>Puya detail on the woodland trail</h1>
+
+    <div class="controls">
+      <label class="route">Camera path
+        <select id="route">
+          <option value="trail">Main trail</option>
+          <option value="edge">Held-out edge</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend>Detail selection</legend>
+        <label><input type="radio" name="policy" value="full"><span>Full detail</span></label>
+        <label><input type="radio" name="policy" value="distance"><span>Distance</span></label>
+        <label><input type="radio" name="policy" value="projected" checked><span>Projected size</span></label>
+      </fieldset>
+    </div>
+
+    <figure class="replay">
+      <canvas id="woodland" role="img" aria-label="Replayed walking camera through an authored Polylepis grove with three flowering Puya specimens and moving perspective."></canvas>
+      <figcaption>
+        <button type="button" id="play">Play pass</button>
+        <div class="track">
+          <label for="sample">Replay position</label>
+          <span id="clock" aria-hidden="true"></span>
+          <input type="range" id="sample" min="0" step="1" value="0">
+        </div>
+      </figcaption>
+    </figure>
+
+    <p id="status" role="status" hidden></p>
+
+    <div class="inspection">
+      <section aria-labelledby="frame-title">
+        <h2 id="frame-title">Current frame</h2>
+        <p id="geometry"></p>
+        <ul id="specimens" class="readings" aria-label="Visible Puya detail"></ul>
+        <details>
+          <summary>Detail changes along this pass</summary>
+          <ol id="changes"></ol>
+        </details>
+      </section>
+
+      <section aria-labelledby="timing-title">
+        <h2 id="timing-title">Measure the pass</h2>
+        <p id="timing-note">Compare matching 960 × 540 frames, measuring the draw and a one-pixel readback after warm-up.</p>
+        <button type="button" id="measure" aria-describedby="timing-note">Measure pass</button>
+        <div class="table-scroll" hidden>
+          <table>
+            <caption>24 matching frames per policy</caption>
+            <thead><tr><th scope="col">Policy</th><th scope="col">Mean Puya triangles</th><th scope="col">Mean scene triangles</th><th scope="col">Median draw</th><th scope="col">95th percentile</th><th scope="col">Scheduled changes</th></tr></thead>
+            <tbody id="timings"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

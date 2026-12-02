@@ -1,6 +1,6 @@
 import * as THREE from '../../vendor/three/three.module.js';
 
-function renderGeometry(mesh) {
+export function renderGeometry(mesh) {
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(mesh.pos, 3));
   const linear = value => {
