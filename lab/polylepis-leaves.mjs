@@ -124,9 +124,10 @@ function sprays(tree, seed, layered = false) {
   if (cached?.seed === seed && cached.layered === layered) return cached.sprays;
 
   const result = [];
-  const parents = new Set(tree.axes.map(axis => axis.parent));
-  tree.axes.forEach(({points, order, dead}, i) => {
-    if (dead || order < 2 || points.length < 2) return;
+  const parents = new Set();
+  for (const axis of tree.axes) if (!axis.terminalFork) parents.add(axis.parent);
+  tree.axes.forEach(({points, order, dead, terminalFork}, i) => {
+    if (terminalFork || dead || order < 2 || points.length < 2) return;
     const rng = random((seed ^ Math.imul(i + 1, 0x9e3779b1)) >>> 0);
     const terminal = !parents.has(i);
     if (rng() < (terminal ? .10 : .62)) return;
@@ -515,14 +516,62 @@ function drawDistantSpur(ctx, spray, {project, scale}) {
 // A woody tip supports unequal groups of short sprays. At crown scale each
 // resolved lobe is a swarm of little shoots, lit according to its position
 // inside the tree. At leaf scale the same shoot axes carry compound leaves.
+// A very short twig contributes to its supporting shoot's crown. Find the
+// final length of that shoot so foliage can also occupy the wood below the fork.
+function terminalShoulder(axis, parent) {
+  if (!parent || parent.order < 2 || parent.dead || parent.bare) return null;
+  const origin = axis.points[0];
+  const span = Math.hypot(...diff(axis.points.at(-1), origin));
+  if (span >= .23) return null;
+  const points = parent.points;
+  const joint = points.findIndex(p => p[0] === origin[0] && p[1] === origin[1] && p[2] === origin[2]);
+  if (joint < (points.length - 1) * .5) return null;
+  let start = joint - 1;
+  while (start > (points.length - 1) * .5 && Math.hypot(...diff(origin, points[start])) < .18) start--;
+  return {start:start/(points.length-1), end:joint/(points.length-1), span};
+}
+
+// A compact cluster on a very short twig can dwarf the wood that carries it.
+// Follow that twig into the adjoining fine wood to find a longer growing run.
+function terminalRun(axes, index, fraction, radius) {
+  let axis = axes[index];
+  const tip = twigPoint(axis.points, fraction).point;
+  const span = Math.hypot(...diff(axis.points.at(-1), axis.points[0]));
+  if (span >= radius*.61) return null;
+  let node = Math.floor(fraction*(axis.points.length-1));
+  const points = [tip];
+  const distances = [0];
+  const reach = Math.min(.44, radius*2.2);
+  let distance = 0;
+  while (distance < reach) {
+    if (node < 0) {
+      const parent = axes[axis.parent];
+      if (!parent || parent.order < 2 || parent.bare || parent.dead) break;
+      const origin = axis.points[0];
+      node = parent.points.findIndex(p => p[0] === origin[0] && p[1] === origin[1] && p[2] === origin[2]) - 1;
+      if (node < 0) break;
+      axis = parent;
+    }
+    const previous = points.at(-1), next = axis.points[node--];
+    const offset = diff(next, previous), length = Math.hypot(...offset);
+    if (length === 0) continue;
+    const step = Math.min(length, reach-distance);
+    points.push(add(previous, offset, step/length));
+    distance += step;
+    distances.push(distance);
+  }
+  return distance >= .16 ? {points, distances, distance} : null;
+}
+
 export function crownLobes(tree, seed, age = .68, exposure = .52, stage = 14) {
   const porous = stage >= 19;
   const lobes = [];
   const fields = stage >= 21 ? scaffoldFields(tree, seed) : null;
   const voxel = .34, density = new Map();
   const cell = ([x,y,z]) => [Math.floor(x/voxel), Math.floor(y/voxel), Math.floor(z/voxel)].join(',');
-  tree.axes.forEach(({points, order, dead, fieldSpur}, i) => {
-    if (fieldSpur === 'arm') return;
+  tree.axes.forEach((axis, i) => {
+    const {points, order, dead, fieldSpur, fineDaughter, terminalFork} = axis;
+    if (terminalFork || fieldSpur === 'arm') return;
     if (dead || order < 2 || points.length < 3) return;
     const rng = random(seed ^ Math.imul(i+1, 0x3112932d));
     if (rng() < (order === 2 ? .62 : .15) && fieldSpur!=='fan') return;
@@ -535,9 +584,14 @@ export function crownLobes(tree, seed, age = .68, exposure = .52, stage = 14) {
     const phase = TAU * rng();
     const field = fields?.get(i);
     if (field && vigour < field.sparse*.91 && fieldSpur!=='fan') return;
+    const shoulder = stage === 36 && order >= 3 && !fieldSpur ? terminalShoulder(axis, tree.axes[axis.parent]) : null;
     for (let j=0; j<count; j++) {
       const t = .40 + .59 * (j + rng()*.66) / count;
-      const {point, direction} = twigPoint(points,t);
+      const onShoulder = shoulder && j === 0;
+      const branchIndex = onShoulder ? axis.parent : fineDaughter !== undefined && j % 2 === 0 ? fineDaughter : i;
+      const branch = tree.axes[branchIndex].points;
+      const attachment = onShoulder ? shoulder.start + (shoulder.end-shoulder.start)*.54 : t;
+      const {point, direction} = twigPoint(branch,attachment);
       const u = perpendicular(direction), v = cross(direction,u);
       const fan = radial(u,v,phase + GOLDEN*j);
       const extension = unit(add(add(fan,direction,.53),[0,1,0],.23));
@@ -546,17 +600,23 @@ export function crownLobes(tree, seed, age = .68, exposure = .52, stage = 14) {
       // Draw the substantial foliage back toward the attachment. The actual
       // woody tips with their fine sprays project beyond the body of the lobe.
       if (field && fieldSpur !== 'fan') r *= .79 + .45*field.bank - .56*field.sparse;
+      if (fineDaughter !== undefined) r *= branch === points ? .87 : .73;
+      if (shoulder) r *= onShoulder ? .70 : .68 + shoulder.span;
       let centre = porous ? add(add(point,direction,-r*.25),extension,r*.42) : add(point,extension,r*.52);
       if (field) {
         centre = add(centre,field.side,r*field.sign*field.bank*.96);
         centre[1] += r * (.68*field.bank + .56*field.sparse - .30*field.trailing);
       }
+      const run = stage >= 37 && order >= 3 && !fieldSpur && r > .15 ? terminalRun(tree.axes,branchIndex,attachment,r) : null;
+      if (run) centre = add(run.points.at(-1),diff(point,run.points.at(-1)),.50);
       const key = cell(centre);
       density.set(key,1 + (density.get(key) || 0));
       // At stand distance a leafy twig reads as an uneven spray along wood.
       // Resolve its orientation from this actual twig in all camera bearings.
-      const twig = stage >= 32 ? {direction, near: twigPoint(points,Math.max(.02,t-.28)).point} : null;
-      lobes.push({axisIndex:i, at:t*(points.length-1), centre,r,field,twig,seed: Math.floor(rng()*0x7fffffff), point, shade:0});
+      const tail = onShoulder ? shoulder.start : Math.max(.02,t-.28);
+      const twig = stage >= 32 ? {direction, near: twigPoint(branch,tail).point} : null;
+      lobes.push({axisIndex:branchIndex, at:attachment*(branch.length-1), centre,r,field,twig,seed: Math.floor(rng()*0x7fffffff), point, shade:0,
+        ...(run && {run})});
     }
   });
   for (const lobe of lobes) {
@@ -633,7 +693,7 @@ export function spurTile(shade, variant) {
 function scaffoldFields(tree, seed) {
   const groups=new Map(), fields=new Map();
   tree.axes.forEach((axis,i)=>{
-    if (axis.dead || axis.order<2) return;
+    if (axis.terminalFork || axis.dead || axis.order<2) return;
     let scaffold=i;
     while (tree.axes[scaffold].order>1 && tree.axes[scaffold].parent>=0) scaffold=tree.axes[scaffold].parent;
     if (!groups.has(scaffold)) groups.set(scaffold, []);
@@ -661,7 +721,37 @@ function scaffoldFields(tree, seed) {
   return fields;
 }
 
+// Stagger the sprays on alternating sides of the measured woody line. The
+// fan starts close to the wood, widens, then narrows toward its growing tip.
+function shootsAlongRun(lobe) {
+  const rng = random(lobe.seed), phase = TAU*rng();
+  const {points, distances, distance} = lobe.run;
+  const shoots = [];
+  let segment = points.length - 1;
+  for (let k = 0; k < 16; k++) {
+    const fraction = (k + .15 + .68*rng())/16;
+    const at = distance*(1-fraction);
+    while (segment > 1 && at < distances[segment-1]) segment--;
+    const towardsTip = diff(points[segment-1],points[segment]);
+    const fromStart = distances[segment]-at;
+    const tangent = unit(towardsTip);
+    const start = add(points[segment],tangent,fromStart);
+    const side = perpendicular(tangent), up = cross(tangent,side);
+    const roll = phase + (k%2)*Math.PI + (rng()-.5)*.83;
+    const radialDirection = radial(side,up,roll);
+    const axis = unit(add(add(radialDirection,tangent,.58 + .40*fraction),[0,1,0],.30));
+    const length = lobe.r*(.36 + .24*rng())*(.58 + .42*Math.sin(Math.PI*fraction));
+    const end = add(start,axis,length);
+    const light = Math.max(0,-.35*axis[0] + .80*axis[1] + .22*axis[2]);
+    const tone = Math.max(0,Math.min(8, Math.round(1.6 + light*3.4 + (1-lobe.shade)*2.1 + rng()*1.15 - 1.1)));
+    const seed = Math.floor(rng()*0x7fffffff);
+    shoots.push({start,end,axis,length,tone,seed});
+  }
+  return shoots;
+}
+
 export function crownShoots(lobe) {
+  if (lobe.run) return shootsAlongRun(lobe);
   const rng = random(lobe.seed);
   const angularPhase = TAU * rng(), longAxis = TAU*rng();
   const cosine = Math.cos(longAxis), sine = Math.sin(longAxis);
@@ -705,7 +795,7 @@ function drawCrownLobe(ctx, lobe, options) {
   const p = project(lobe.centre);
   const scale = options.focalSize ? options.focalSize/Math.max(1.1,8.2-p[2]) : options.scale;
   const w = options.viewportWidth || ctx.canvas.clientWidth || ctx.canvas.width, h = options.viewportHeight || ctx.canvas.clientHeight || ctx.canvas.height;
-  const margin = lobe.r*scale*1.6;
+  const margin = lobe.r*scale*1.6 + (lobe.run?.distance ?? 0)*scale*.5;
   if (p[0]<-margin || p[0]>w+margin || p[1]<-margin || p[1]>h+margin) return;
   const shoots=crownShoots(lobe);
   for (const shoot of shoots) shoot.depth=project(shoot.end)[2];
@@ -721,7 +811,7 @@ function drawCrownLobe(ctx, lobe, options) {
     if (lobe.field && !close) {
       const centre=project(shoot.end), a=project(shoot.start);
       const ang=Math.atan2(centre[1]-a[1],centre[0]-a[0])+Math.PI/2;
-      const w=lobe.r*(.68+.36*ink())*scale, h=w*(.96+.54*ink());
+      const w=lobe.r*(.68+.36*ink())*scale*(lobe.run ? .79 : 1), h=w*(.96+.54*ink())*(lobe.run ? 1.22 : 1);
       const light = .63*shoot.axis[1] - .48*shoot.axis[0] + .18*shoot.axis[2];
       const shade = Math.round(shoot.tone + light*1.55 - lobe.shade*.65);
       const tile=spurTile(Math.min(8, Math.max(0,shade)), Math.floor(ink()*12));

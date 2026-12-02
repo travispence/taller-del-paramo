@@ -14,11 +14,13 @@ const urlFlag = cli.indexOf('--url');
 const url = urlFlag < 0 ? 'http://127.0.0.1:8789' : cli.splice(urlFlag, 2)[1];
 const presetFlag = cli.indexOf('--preset');
 const preset = presetFlag < 0 ? 'comparison' : cli.splice(presetFlag, 2)[1];
-if (!['comparison', 'validation', 'leaves'].includes(preset)) throw Error('Unknown evidence preset');
+const outputFlag = cli.indexOf('--out');
+const outputRoot = outputFlag < 0 ? path.join(here, 'renders') : cli.splice(outputFlag, 2)[1];
+if (!['comparison', 'validation', 'leaves', 'forks'].includes(preset)) throw Error('Unknown evidence preset');
 const profile = JSON.parse(await readFile(path.join(here, 'presets', preset + '.json')));
 const fieldProfile = JSON.parse(await readFile(path.join(here, 'presets/field.json')));
-if (!url || !cli.length || !cli.every(s => /^\d+$/.test(s))) {
-  throw Error('Usage: node experiments/polylepis/run-iteration.mjs STAGE [STAGE ...] [--preset comparison|validation|leaves] [--url http://127.0.0.1:8789]');
+if (!url || !outputRoot || !cli.length || !cli.every(s => /^\d+$/.test(s))) {
+  throw Error('Usage: node experiments/polylepis/run-iteration.mjs STAGE [STAGE ...] [--preset comparison|validation|leaves|forks] [--url http://127.0.0.1:8789] [--out DIRECTORY]');
 }
 
 if (preset === 'leaves' && cli.some(s => Number(s) < 30)) {
@@ -127,8 +129,9 @@ async function comparisonCapture(page, stage, dir, profile, name = 'review') {
 
 try {
   for (const stage of cli.map(Number)) {
-    const subdir = stage === 0 ? '00-baseline' : String(stage).padStart(2,'0') + (preset === 'validation' ? '-validation' : '');
-    const dir = path.join(here,'renders',subdir);
+    const suffix = ['validation', 'forks'].includes(preset) ? '-' + preset : '';
+    const subdir = stage === 0 ? '00-baseline' : String(stage).padStart(2,'0') + suffix;
+    const dir = path.join(outputRoot,subdir);
     await mkdir(dir,{recursive:true});
     const viewport = profile.viewport ?? {width:1200,height:900};
     const page = await browser.newPage({viewport,deviceScaleFactor:1});

@@ -1,5 +1,5 @@
 import {makeCanvas} from './polylepis-canvas.mjs';
-import {growWood} from './polylepis-wood.mjs';
+import {growWood, addTerminalForks} from './polylepis-wood.mjs';
 import {woodMarks} from './polylepis-bark.mjs';
 import {groveStand, groveCamera, trailNear, groveGround, edgeStand, edgeGround, groundContact, woodlandFloor, forestLitter, edgeMeadow, edgeUndergrowth, beamContacts, mossyBanks, edgeSprigs, groundPlants} from './polylepis-grove.mjs';
 import * as leaves from './polylepis-leaves.mjs';
@@ -34,6 +34,7 @@ export function fieldTree(seed, options) {
   else {
     tree = growWood(seed, options);
     if (options.stage >= 25) leaves.addCrownLaterals?.(tree,{...options,seed});
+    if (options.stage >= 35) addTerminalForks(tree,seed);
   }
   specimens.set(key,tree);
   if (specimens.size > 48) specimens.delete(specimens.keys().next().value);

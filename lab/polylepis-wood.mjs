@@ -137,6 +137,47 @@ function growTerminalShoots(axes, seed, settings) {
   }
 }
 
+// A surviving side bud forks from an established twig. Keep the longer
+// daughter on the original axis so the older scaffold keeps its silhouette.
+export function addTerminalForks(tree, seed) {
+  const {axes} = tree;
+  const parents = new Set(axes.map(axis => axis.parent));
+  axes.forEach((axis, index) => {
+    const {points, order, dead, bare, fieldSpur} = axis;
+    if (order < 3 || dead || bare || fieldSpur || parents.has(index) || points.length < 5) return;
+    const rng = stream(seed, 'fine fork:' + index);
+    const span = Math.hypot(...points.at(-1).slice(0, 3).map((v, k) => v - points[0][k]));
+    if (span < .23 || rng() < .24) return;
+
+    const node = Math.round(between(rng, .39, .57) * (points.length - 1));
+    const origin = points[node], before = points[node - 1], after = points[node + 1];
+    const dx = after[0] - before[0], dy = after[1] - before[1], dz = after[2] - before[2];
+    const yaw = Math.atan2(dz, dx);
+    const pitch = Math.atan2(dy, Math.hypot(dx, dz));
+    const side = rng() < .5 ? -1 : 1;
+    const turn = side * between(rng, .45, 1.02);
+    const reach = Math.min(.38, span * between(rng, .25, .40));
+    const radius = origin[3] * between(rng, .43, .60);
+    const crownPitch = Math.min(1.24, pitch + between(rng, .16, .52));
+    const daughter = trace(origin, reach, radius, [
+      {at: 0, d: direction(yaw + turn * .66, pitch)},
+      {at: .46, d: direction(yaw + turn, crownPitch)},
+      {at: 1, d: direction(yaw + turn * .76, crownPitch)}
+    ], .12);
+
+    // Share the parent cross section across the daughters at the junction.
+    // Relax back to the original taper over the remaining continuation.
+    let widest = Math.sqrt(origin[3] ** 2 - radius ** 2);
+    for (let i = node + 1; i < points.length; i++) {
+      points[i][3] = Math.min(points[i][3], widest);
+      widest = points[i][3];
+    }
+    for (const p of daughter) p[1] = Math.max(0, p[1]);
+    axis.fineDaughter = axes.length;
+    axes.push({points:daughter, order:order+1, parent:index, terminalFork:true});
+  });
+}
+
 // Reconcile branch widths at every junction, including coincident daughters.
 // This is the pipe relationship in Runions et al. (2007) §2: the supporting
 // cross section accumulates the areas of the axes above it. A mature stem

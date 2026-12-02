@@ -1,0 +1,22 @@
+{
+  "title": "terminal forks and crown openings",
+  "defaults": {"habit":"leaning","age":0.72,"exposure":0.55,"view":"tree","yaw":0},
+  "panels": [
+    {"label":"Young elbowed · 5113 · front","seed":5113,"habit":"zigzag","age":0.19,"exposure":0.51},
+    {"label":"Young elbowed · 5113 · quarter turn","seed":5113,"habit":"zigzag","age":0.19,"exposure":0.51,"yaw":90,"id":"elbow-5113","save":true},
+    {"label":"5113 · structure · quarter turn","seed":5113,"habit":"zigzag","age":0.19,"exposure":0.51,"view":"structure","yaw":90,"id":"wood-5113","save":true},
+    {"label":"Field photo 5 · clearing","fieldPhoto":"field-05"},
+    {"label":"Elbowed · 55 · front","seed":55,"habit":"zigzag","age":0.8},
+    {"label":"Elbowed · 55 · quarter turn","seed":55,"habit":"zigzag","age":0.8,"yaw":90},
+    {"label":"Young leaning · 8441 · oblique","seed":8441,"age":0.15,"exposure":0.35,"yaw":28},
+    {"label":"Mature elbowed · 217 · front","seed":217,"habit":"zigzag","age":0.75,"exposure":0.28},
+    {"label":"Holdout · leaning 15787 · front","seed":15787,"exposure":0.48},
+    {"label":"Holdout · leaning 15787 · quarter turn","seed":15787,"exposure":0.48,"yaw":90},
+    {"label":"Holdout · reclining 28019 · front","seed":28019,"habit":"reclining","age":0.91,"exposure":0.73},
+    {"label":"Holdout · reclining 28019 · quarter turn","seed":28019,"habit":"reclining","age":0.91,"exposure":0.73,"yaw":90},
+    {"label":"Selected reclining · 28 · front","seed":28,"habit":"reclining","age":0.83,"id":"selected-28","save":true},
+    {"label":"Selected reclining · 28 · quarter turn","seed":28,"habit":"reclining","age":0.83,"yaw":90},
+    {"label":"Woodland · 405879763 · trail entrance","seed":405879763,"view":"woodland","walk":0,"id":"woodland","save":true},
+    {"label":"Woodland edge · 10961 · front","seed":10961,"view":"edge","age":0.74,"id":"edge","save":true}
+  ]
+}
