@@ -14,6 +14,10 @@ A local field-art studio for the plants, wildlife and landscapes of the Ecuadori
 
 The [online plant growth studio](https://travispence.github.io/taller-del-paramo/plant-studio.html) lets you regrow all 20 models and save settings in your browser. Its [algorithm overview](https://travispence.github.io/taller-del-paramo/plant-studio.html#algorithm) explains spiral growth, branching and mesh generation.
 
+## Algorithm laboratory
+
+Explore [interactive algorithm studies](lab/index.html) ([GitHub Pages](https://travispence.github.io/taller-del-paramo/lab/)) and the [research roadmap](lab/README.md). The studies are teaching prototypes, not validated botanical models.
+
 ## Open the studio
 
 With Node.js 22 or newer installed, run these commands in the checkout.
