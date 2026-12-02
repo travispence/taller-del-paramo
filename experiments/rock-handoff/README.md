@@ -74,6 +74,34 @@ The fine shared export uses **27,648 triangles** instead of the independent fine
 | 12913 coarse | 167,528 | `cfc457c0dba2447bc92d7606ccd4c95b70b210040332a22469ca9a1c79845f1e` |
 | 12913 fine | 665,200 | `e8d3006519e02bba5a9ad6f29e0dccb21d4a3ef68ba74c9ff352030c9a2787c8` |
 
+## Two uneven Ruta 1 placements
+
+![Terrain and boulder cross-sections, showing where the terrain-only walks continue and the collider walks stop](terrain-contact.webp)
+
+The shared collider and both GLB tiers gave the same guided movement at both sites. The gentler site passed the local contact screen. The steeper boulder still intersects the terrain, but leaves a **36.9 cm gap under the central footprint** and fails the seating screen. A geometry match can preserve walking behavior while the placement still needs a different seat.
+
+The test uses the public Flight World terrain at Cajas [`1872db8`](https://github.com/travispence/cajas-expedition/tree/1872db8dbdf130ff6f880672d6b58d288a9a852b). The verifier calls the game's `createWorld` with the bundled field and trail inputs, then uses its `sampleBase`, shoreline sampling and guided movement. The 40 m source grid is decoded, interpolated and fitted exactly as the game builds this terrain. Positions are test placements in the game, derived from the public Ruta 1 chainage. They do not identify boulders observed in the field. [Flight World terrain and route provenance](https://github.com/travispence/cajas-expedition/blob/1872db8dbdf130ff6f880672d6b58d288a9a852b/experiments/flight/DATA-SOURCES.md)
+
+Both sites use seed 4477 and the same transform recipe. The stone sits 1.17 m downslope of the mapped trail, with 12 cm burial below the sampled centre height, scale (0.83, 1.24, 1.07) and yaw 0.51 rad relative to the downslope axis. The 37 × 37 sweep compares the installed height functions every 10 cm after taking the higher of terrain and rock. Upward and downward rays against the actual coarse GLB independently measure the shell and the gap under it. Terrain sample heights were also checked against the rendered terrain mesh at six walk and placement stations per site. In the chart, the dashed walk and stop symbols sit about 4 cm above their recorded heights so they remain visible against the terrain line.
+
+| Site | Ruta 1 chainage | Cross-slope | Shell columns touching ground / fully buried / clear underneath | Largest central / whole-footprint gap | Maximum full burial |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gentle late approach | 1,728 m | 4.8% | 156 / 3 / 131 | 14.4 / 81.6 cm | 23.9 cm |
+| Steep mid-route traverse | 1,496 m | 53.8% | 160 / 2 / 131 | 36.9 / 123.0 cm | 36.0 cm |
+
+A shell column is clear underneath when its lowest rock is more than 2 cm above ground. It is fully buried when its highest rock is more than 2 cm below ground. The maximum edge gaps include the rock's overhanging sides. The seating screen requires some shell-ground intersection and at most 20 cm of vertical clearance anywhere sampled in the **central 0.5 m radius**. This is a chosen threshold for this pair. Both sites had zero support mismatches across the measured heights. The largest difference from the coarse GLB ray-cast top was 1.32 × 10⁻¹¹ m.
+
+| Guided walk at either site | Terrain alone | Shared collider, coarse visual and fine visual |
+| --- | ---: | ---: |
+| On the existing tread | 4.95 m, completed | 4.95 m, completed |
+| Cross-slope bypass, offset 1.75 m along the tread | 4.95 m, completed | 4.95 m, completed |
+| Cross through the boulder, upper side to lower | 4.95 m, completed | 1.65 m, blocked |
+| Cross through the boulder, lower side to upper | 4.95 m, completed | 1.485 m, blocked |
+
+For the bounded pilot, require the simulated tread and bypass to stay passable, all three installed surfaces to stay within 0.1 mm, and the seating screen to pass. Keep the gentle placement as a candidate for a targeted WebGL review. Re-seat or avoid the steeper placement despite the successful tread walks. The experiment uses a fixed seed and two short locations with no native obstacle in either sampled footprint. It leaves wet ground, other orientations, walking with momentum and full-scene appearance open. These checks apply to the WebGL asset and the game’s contact sampler.
+
+Source SHA-256 values are `c013bce64ff7012bb50c28f5d3b0c73efd63691eac219732cdab5ca35677f904` for the terrain grid and `4c7d5c6c16bbe39dbf5d90d40a917921b63d4572aa9da74204b11aae9b9b0d5c` for the route data. The GLBs matched the 4477 shared coarse and fine hashes above. The reproducible JSON records hashed terrain and movement inputs, placements and step outcomes. Its SHA-256 is `6f23067223cc9ea18d1b74e9d3896e756a319cb5d35c5c511d34ea2c48899f20`. The chart SHA-256 is `c56ffcaa2e088c79278c557d828213001d7c98a1b53fd8ce3c8af84fb42008ab`.
+
 ## Render budget and visual comparison
 
 ![Cajas WebGL and Canvas outputs comparing the native rock, authored boulder GLBs and index expansion](./cajas-render-handoff.webp)
@@ -102,5 +130,15 @@ To repeat the renderer comparison, append `--playwright playwright` if Playwrigh
 Append `--collision` for the fixed-proxy sweep and guided-step replay. The `collision` report includes both transforms, exact local bounds, support counts and shared-top height statistics. This check runs through the pinned Cajas geometry and movement functions in Node without a browser.
 
 For the shared-support candidate, run the same command with `--shared-support`. Pass the original checkout revision or a later one with matching pinned movement, contact and loader module bytes. The `sharedSupport` report records the exact module hashes, sampled contact comparisons, seven guided-step replays and four new GLB hashes. For the fixed-camera plate, open each shared tier in Surface view at azimuth 40° and elevation 17° with seed 4477’s defaults, or with seed 12913 at 24% rounding, 83% joint depth, 69% dampness and 79% exposure.
+
+To replay the two seeded placements against Cajas and redraw the cross-sections, use Node 22 or later and Python with Matplotlib, NumPy and Pillow. Keep the output in Taller.
+
+```sh
+mkdir -p out/rock-terrain
+node experiments/rock-handoff/verify-terrain-contact.mjs ../cajas-expedition 1872db8 \
+  > out/rock-terrain/report.json
+python3 experiments/rock-handoff/plot-terrain-contact.py \
+  out/rock-terrain/report.json out/rock-terrain/terrain-contact.webp
+```
 
 Read `report.json` for the imported attribute checks, hashes, contact measurements and hardware details. `cajas-render-handoff.png` is the generated composite. The same files can be regenerated without applying a game patch. The original generated assets have no blanket reuse license. [Taller credits](../../CREDITS.md)
