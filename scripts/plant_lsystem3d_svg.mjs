@@ -40,6 +40,8 @@ export const LSYSTEM_PLANTS = [
     desc: 'Compact gray-green shrub with small ovate opposite leaves, pale undersides, woody stems and clusters of golden-yellow heads. Species-inspired reconstruction.'},
   {id: 'gynoxys-buxifolia', model: 'gynoxysBuxifolia', title: 'Gynoxys buxifolia · Tucshi',
     desc: 'Irregular multi-stemmed shrub with larger opposite elliptic leaves, dark upper surfaces, pale undersides and yellow terminal corymbs. Species-inspired reconstruction.'},
+  {id: 'gynoxys-tucshi-study', model: 'gynoxysTucshiStudy', title: 'Tucshi hembra (Gynoxys cf. miniphylla)',
+    desc: 'A provisional small-leaved Gynoxys study from Cajas: dark woody stems, silvery olive terminal foliage and yellow flower clusters, grown as a 3-D L-system.'},
   {id: 'gentianella-cerastioides', model: 'cerastioides', title: 'Gentianella cerastioides',
     desc: 'A small cushion of low decussate rosettes, each carrying one open five-lobed lavender flower with a pale throat, grown as a 3-D L-system.'},
   {id: 'polylepis-3d', model: 'polylepis', title: 'Polylepis (3-D)',

@@ -92,6 +92,7 @@ const plants = [
   ["gynoxys-corymbs", "Gynoxys corymbs", "3-D L-system, opposite branching, corymbs", "gynoxys"],
   ["gynoxys-miniphylla", "Gynoxys miniphylla · Tucshi hembra", "3-D L-system, compact woolly shrub", "gynoxysMiniphylla"],
   ["gynoxys-buxifolia", "Gynoxys buxifolia · Tucshi", "3-D L-system, mature yellow-flowering shrub", "gynoxysBuxifolia"],
+  ["gynoxys-tucshi-study", "Tucshi hembra (Gynoxys cf. miniphylla)", "3-D L-system, small silvery leaves and yellow corymbs; provisional ID", "gynoxysTucshiStudy"],
   ["gentianella-cerastioides", "Gentianella cerastioides", "3-D L-system, open lavender flowers", "cerastioides"],
   ["polylepis-3d", "Polylepis (3-D)", "3-D L-system, twisted red-barked tree", "polylepis"],
   ["oreocallis-racemes", "Oreocallis racemes", "3-D L-system, terminal racemes", "oreocallis"],

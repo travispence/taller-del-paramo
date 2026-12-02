@@ -12,7 +12,7 @@ A local field-art studio for the plants, wildlife and landscapes of the Ecuadori
 
 [Oso de anteojos and the flowering puya](https://travispence.github.io/taller-del-paramo/examples/wildlife/spectacled-bear-puya/) opens a standalone 22-second encounter. Drag to orbit, switch between encounter, face and side views, or scrub to watch the bear grip, break and eat the flowering puya.
 
-The [online plant growth studio](https://travispence.github.io/taller-del-paramo/plant-studio.html) lets you regrow all 20 models and save settings in your browser. Its [algorithm overview](https://travispence.github.io/taller-del-paramo/plant-studio.html#algorithm) explains spiral growth, branching and mesh generation.
+The [online plant growth studio](https://travispence.github.io/taller-del-paramo/plant-studio.html) lets you regrow all 21 models and save settings in your browser. Its [algorithm overview](https://travispence.github.io/taller-del-paramo/plant-studio.html#algorithm) explains spiral growth, branching and mesh generation.
 
 ## Algorithm laboratory
 
@@ -33,7 +33,7 @@ The [Andean teal viewer](http://127.0.0.1:8788/examples/wildlife/andean-teal/) h
 
 ## Work with the collection
 
-- **Plants.** The library holds 97 botanical illustrations and variants, including 20 plants that also grow in 3D. Each modeled plant has a portable `master.svg` and `model.glb`. [Plant files](examples/plants/)
+- **Plants.** The library holds 98 botanical illustrations and variants, including 21 plants that also grow in 3D. Each modeled plant has a portable `master.svg` and `model.glb`. [Plant files](examples/plants/)
 - **Insects.** Fifteen editable clips cover antenna movements, walks and wing motion. Search for *Ututo*, *moth* or *beetle* to open a clip on its own.
 - **Landscapes.** Open *Wind over Lagunas*, *Ravine after rain* or *Cajas lake shores*. Change the seed to generate another view. The URL keeps the seed so you can return to the same composition.
 - **Your artwork.** Open an SVG or create a draft with **+**. Attach a reference to compare, overlay or trace it. **Export** saves the editable SVG, an optimized SVG or a PNG. Browser drafts stay in the browser profile where you made them.
