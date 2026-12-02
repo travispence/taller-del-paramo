@@ -28,7 +28,9 @@ export function renderComparison({ baseline, candidate, camera: crop }, outputs,
 
   const halfHeight = crop.height / 2;
   const halfWidth = halfHeight * aspect;
-  const camera = new THREE.OrthographicCamera(-halfWidth, halfWidth, halfHeight, -halfHeight, 0.05, 5);
+  const camera = crop.fov
+    ? new THREE.PerspectiveCamera(crop.fov, aspect, 0.05, 40)
+    : new THREE.OrthographicCamera(-halfWidth, halfWidth, halfHeight, -halfHeight, 0.05, 5);
   const yaw = THREE.MathUtils.degToRad(crop.yaw);
   const pitch = THREE.MathUtils.degToRad(crop.pitch);
   const horizontal = crop.distance * Math.cos(pitch);
