@@ -21,7 +21,7 @@ export const experiments = [
     "min": 1,
     "max": 4,
     "initial": 3,
-    "explain": "Inspect the actual Gynoxys mesh in wireframe or filled mode. Compare the generated triangle count with the count for 100 or 1,000 copies.",
+    "explain": "Inspect the actual Gynoxys mesh with triangle edges overlaid. Compare the generated triangle count with the count for 1,000 copies.",
     "limits": "Actual repository generator; Canvas orthographic projection, not GPU benchmarking. Next: same-individual LOD, Three.js instancing, FPS and draw calls.",
     "application": "Game vegetation budget"
   },
@@ -68,7 +68,7 @@ export const experiments = [
     "id": "physics",
     "title": "Plant mechanics",
     "year": "2023",
-    "paper": "https://algorithmicbotany.org/papers/garcia.thesis.2023.pdf",
+    "paper": "https://algorithmicbotany.org/papers/#theses",
     "param": "Stiffness",
     "min": 10,
     "max": 100,
@@ -237,7 +237,7 @@ export const experiments = [
     "id": "phyllotaxis",
     "title": "Spirals and phyllotaxis",
     "year": "2026",
-    "paper": "https://algorithmicbotany.org/papers/",
+    "paper": "https://algorithmicbotany.org/papers/GoldenAngle2026.html",
     "param": "Divergence angle",
     "min": 90,
     "max": 160,
@@ -288,7 +288,7 @@ export function draw(ctx,id,value,progress,seed,brush,mesh){
  if(id==="pigment"){const {n,b}=reaction(seed,value/1000,Math.round(t*900));for(let y=0;y<n;y++)for(let x=0;x<n;x++){let v=Math.min(1,b[y*n+x]*3);ctx.fillStyle="rgb("+Math.round(238-123*v)+","+Math.round(218-150*v)+","+Math.round(177-57*v)+")";ctx.fillRect(160+x*7,16+y*7,7,7)}return Math.round(t*900)+" simulation steps · 64 × 64 cells"}
  if(id==="flowers"||id==="phyllotaxis"){const n=Math.max(1,Math.floor(t*150));for(let i=0;i<n;i++){const a=i*value*Math.PI/180,d=Math.sqrt(i/150)*190,x=400+Math.cos(a)*d,y=225+Math.sin(a)*d*.8;if(id==="flowers")line(400,435,x,y,"#7a8960",.8);dot(x,y,id==="flowers"?7:5,id==="flowers"?"#d9ac39":"#66834e");if(id==="flowers")dot(x,y,2.3,"#865f25")}return n+" organs · "+value+"° divergence"}
  if(id==="leaf"||id==="illustration"||id==="hair"){let p=[];const n=120,sz=.25+.75*t;for(let i=0;i<=n;i++){let a=i/n*Math.PI*2,s=Math.sin(a),y=240-Math.cos(a)*190*sz;let x=400+s*120*sz*(1+(id==="leaf"?value/100*.25*Math.cos(a*12):0));p.push([x,y])}ctx.beginPath();p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=id==="illustration"?"#f6f3e8":"#93ad71";ctx.fill();ctx.strokeStyle="#4b6244";ctx.lineWidth=2;ctx.stroke();line(400,240+190*sz,400,240-190*sz,"#526b48",2);const count=id==="illustration"?value:8;for(let i=1;i<=count;i++){let y=240+190*sz-380*sz*i/(count+1),x=100*sz*Math.sin(Math.PI*i/(count+1));line(400,y,400-x,y-25*sz,"#637d52",1);line(400,y,400+x,y-25*sz,"#637d52",1)}if(id==="hair")for(let i=0;i<value;i++){let k=Math.floor(r()*n),[x,y]=p[k],dx=x-400,dy=y-240,d=Math.hypot(dx,dy);line(x,y,x+dx/d*(5+9*r()),y+dy/d*(5+9*r()),"#c4c4ae",.9)}return id==="hair"?value+" margin fibers":count+" vein pairs"}
- if(id==="physics"){let last=[400,435],k=value/100;for(let i=1;i<=30;i++){let f=i/30,x=400+Math.sin(t*12)*130*f*f/(.4+k),y=435-f*350;line(...last,x,y,"#617d4e",10-7*f);if(i%4===0){leaf(x,y,i%8===0?-.9:.9,.9)}last=[x,y]}return "Stiffness "+value+" · illustrative periodic load"}
+ if(id==="physics"){let last=[400,435],k=value/100, displacement=0, velocity=0;for(let j=0;j<Math.round(t*600);j++){const dt=.02,force=100*Math.sin(j*dt*1.7);velocity+=(force-(2+10*k)*displacement-2*velocity)*dt;displacement+=velocity*dt}for(let i=1;i<=30;i++){let f=i/30,x=400+displacement*4*f*f,y=435-f*350;line(...last,x,y,"#617d4e",10-7*f);if(i%4===0){leaf(x,y,i%8===0?-.9:.9,.9)}last=[x,y]}return "Stiffness "+value+" · damped spring under periodic load"}
  if(id==="development"){for(let i=0;i<14;i++){let a=(i-6.5)*.18;leaf(400,425,a,1.5*(.3+Math.min(1,t*3)))}let h=Math.max(0,t-.32)/.68*320*value/70;line(400,425,400,425-h,"#72825a",8);for(let i=0;i<18;i++)if(h>i*12+35){let y=425-h+i*12;dot(400+(i%2?1:-1)*12,y,7,"#c2b577");if(t>.68)dot(400+(i%2?1:-1)*20,y,4,"#d7aa42")}return "Development "+progress+"% · illustrative lifecycle"}
  if(id==="interaction"){let edges=tree(400,430,0,100,value,0,[]);let walk=[];function traverse(i){let e=edges[i];walk.push(e);for(let j=i+1;j<edges.length;j++)if(edges[j][0]===e[2]&&edges[j][1]===e[3]){traverse(j);walk.push([edges[j][2],edges[j][3],e[2],e[3]])}}traverse(0);let u=t*(walk.length-1),e=walk[Math.floor(u)],f=u%1;dot(e[0]+(e[2]-e[0])*f,e[1]+(e[3]-e[1])*f,7,"#292b26");return edges.length+" branch edges · depth-first traversal"}
  if(id==="variation"){for(let i=0;i<3;i++)tree(135+i*265,430,0,100,Math.floor(2+t*2),value/100*(i-1)*.23);return "3 individuals · exposure "+value}

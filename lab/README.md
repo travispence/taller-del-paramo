@@ -17,7 +17,7 @@ Open `lab/index.html` through GitHub Pages or any local static HTTP server. No b
 
 [Research reference](https://algorithmicbotany.org/papers/) · [Open study](index.html#rendering)
 
-- **Explore:** Inspect the actual Gynoxys mesh in wireframe or filled mode. Compare the generated triangle count with the count for 100 or 1,000 copies.
+- **Explore:** Inspect the actual Gynoxys mesh with triangle edges overlaid. Compare the generated triangle count with the count for 1,000 copies.
 - **Scope and next step:** Actual repository generator; Canvas orthographic projection, not GPU benchmarking. Next: same-individual LOD, Three.js instancing, FPS and draw calls.
 - **Application:** Game vegetation budget
 - **Before promotion:** compare fixed-seed output with the source method, record parameter limits and performance, and document any biological assumptions. Do not claim scientific validation without evidence.
@@ -51,7 +51,7 @@ Open `lab/index.html` through GitHub Pages or any local static HTTP server. No b
 
 ### 6. Plant mechanics — 2023
 
-[Research reference](https://algorithmicbotany.org/papers/garcia.thesis.2023.pdf) · [Open study](index.html#physics)
+[Research reference](https://algorithmicbotany.org/papers/#theses) · [Open study](index.html#physics)
 
 - **Explore:** Watch a flexible stalk bend and oscillate under a periodic wind load.
 - **Scope and next step:** Damped spring approximation with a bent centerline; no fracture or full mechanics. Next: segment constraints and contact, breakage and detached pieces.
@@ -168,12 +168,16 @@ Open `lab/index.html` through GitHub Pages or any local static HTTP server. No b
 
 ### 19. Spirals and phyllotaxis — 2026
 
-[Research reference](https://algorithmicbotany.org/papers/) · [Open study](index.html#phyllotaxis)
+[Research reference](https://algorithmicbotany.org/papers/GoldenAngle2026.html) · [Open study](index.html#phyllotaxis)
 
 - **Explore:** Change the angle between successive organs and watch spiral packing emerge.
 - **Scope and next step:** Fermat spiral with fixed divergence, not a developmental mechanism. Next: inhibition fields and variable angle.
 - **Application:** Puya rosettes and composite flower heads
 - **Before promotion:** compare fixed-seed output with the source method, record parameter limits and performance, and document any biological assumptions. Do not claim scientific validation without evidence.
+
+## Run checks locally
+
+From the repository root: `node lab/check.mjs` exercises all study render functions against a mock Canvas context, including the real Gynoxys generator. For a visual check, run `python3 -m http.server 8000` from the repository root and open `http://localhost:8000/lab/`. Try every control, sketch input, playback and narrow viewport. Smoke tests are not a substitute for browser checks.
 
 ## Working agreement
 
