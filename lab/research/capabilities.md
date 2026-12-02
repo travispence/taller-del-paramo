@@ -4,7 +4,7 @@ Baseline inspected on December 2, 2026 at Taller `d2ae68f` and Cajas Expedition 
 
 The [catalog](../../examples/catalog.js) contains **136 entries**: **98 plant illustrations and variants**, including **21 regrowable 3D plants**, **15 dedicated insect SVG clips**, and **23 other studies**, including **13 seeded scene entries**. The catalog marks 39 entries as animated. Seventeen entries link to 14 distinct bundled reference images. The teal and bear encounters are standalone viewers outside this count. The [algorithm catalog](../experiments.mjs) has **19 Canvas studies**. The illustrated Polylepis workshop, forest and crossing are separate experiments. The [original review and stage log](../../experiments/polylepis/iteration-log.md) record the selection of stage 34.
 
-**December 2 review.** The tables below preserve the baseline. The original [plant community study](../index.html#community) now offers a Toreadora mode with a 40 m lake mask, terrain-dependent suitability, spacing in meters and visible rejected proposals. It remains a level-2 teaching study. Its second seed and exhaustive spacing comparison are recorded in the [experiment notes](../community-study.md). The [research record](manager.md) tracks the field reconstructions, stage 37 woodland trial, Puya distance exports, teal landing and rejected trail collider since the inventory.
+**December 2 review.** The plant community rows include the [Toreadora extension](../community-study.md). The [research record](manager.md) tracks the field reconstructions, stage 37 woodland trial, Puya distance exports, teal landing and rejected trail collider since the baseline inventory.
 
 ## Asset maturity scale
 

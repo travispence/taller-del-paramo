@@ -33,7 +33,8 @@ const researchPages = {
     'evidence/accumulation-desktop.jpg', 'evidence/directions-desktop.jpg', 'evidence/accumulation-phone.jpg'],
   '/lab/inlet': ['study.css', 'ui.mjs', 'scene.mjs', 'model.mjs', 'preset-v1.json', 'notebook-fitted-v1-483.webp'],
   '/lab/rock-surface': ['styles.css', 'view.mjs', 'rock.mjs', 'rock.worker.mjs', 'export.mjs'],
-  '/experiments/puya': ['preview.css', 'viewer.mjs', 'render.mjs', 'preset.mjs', 'notebook-estrellascocha-wool-v1-2611.webp'],
+  '/experiments/puya': ['preview.css', 'viewer.mjs', 'render.mjs', 'preset.mjs', 'detail-review.mjs',
+    'README.md', 'detail-2611.webp', 'detail-7319.webp', 'notebook-estrellascocha-wool-v1-2611.webp'],
 };
 const researchTypes = { css, mjs: js, json: 'application/json', md: 'text/plain; charset=utf-8', jpg: 'image/jpeg', webp: 'image/webp' };
 staticFile('/CREDITS.md', researchTypes.md);
@@ -66,6 +67,12 @@ staticFile('/lab/polylepis-view.mjs', js);
 staticFile('/lab/polylepis-trunks.json', 'application/json');
 staticFile('/lab/lab.mjs', js);
 staticFile('/lab/experiments.mjs', js);
+staticFile('/lab/community-habitat.mjs', js);
+staticFile('/lab/community-view.mjs', js);
+staticFile('/lab/community-study.md', researchTypes.md);
+for (const view of ['synthetic-desktop', 'toreadora-desktop', 'toreadora-phone']) {
+  staticFile(`/lab/community-evidence/${view}.jpg`, researchTypes.jpg);
+}
 staticFile('/plant-studio.html', html);
 staticFile('/plant-studio.js', js);
 staticFile('/studio/styles.css', css);

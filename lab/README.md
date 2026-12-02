@@ -40,8 +40,8 @@ Read [Field guide to procedural worlds](learn.html) for graphics foundations, ma
 
 [Research reference](https://algorithmicbotany.org/papers/eco.gi2002.html) · [Open study](index.html#community)
 
-- **Explore:** Compare clustering, moisture preference and minimum spacing in a synthetic habitat.
-- **Scope and next step:** Seeded rejection sampling; synthetic habitat, not a calibrated species distribution. Next: use DEM, land cover, field records and spatial indexes.
+- Switch between the synthetic patch and Laguna Toreadora. In the terrain view, step through the same proposals, show rejected locations and vary spacing in meters. Compare wet-margin and upland forms against the 40 m lake mask. [Method and field-scale views](community-study.md)
+- The real grid constrains where plants can occur. Slope and distance from mapped water supply illustrative suitability weights. The next comparison needs observed growth forms and a transect with known sampling effort.
 - **Application:** Pajonal, wet cushions and woodland patches
 - **Before promotion:** compare fixed-seed output with the source method, record parameter limits and performance, and document any biological assumptions. Do not claim scientific validation without evidence.
 

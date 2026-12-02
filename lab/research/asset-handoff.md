@@ -4,6 +4,8 @@ Taller owns procedural experiments, editable artwork, source presets, reference 
 
 This inventory describes the Cajas checkout at `45fde6b` on December 2, 2026, two local commits ahead of its tracking branch. The local woodland integration supplies code and asset evidence. Its deployment remains unverified.
 
+The subsequent [boulder handoff](../../experiments/rock-handoff/README.md) tested Cajas `ca75b3f` in a read-only fixture. The coarse rock is suitable for an off-trail WebGL visual trial. The fixed collider caused visible foot-contact discrepancies at the edges. The [mid-distance Puya](../../experiments/puya/README.md#mid-distance-export) is an optional Taller export with two fixed camera comparisons. Testing its transition and frame cost in a representative Cajas scene is still open.
+
 ## Botany and teal
 
 Cajas [pins the combined importer](https://github.com/travispence/cajas-expedition/blob/f178d79/tools/build-studio-assets.mjs) to [Taller 48d1203547de6a6bff50ae16e4fa2548635089a0](https://github.com/travispence/taller-del-paramo/tree/48d1203547de6a6bff50ae16e4fa2548635089a0). The build stages outputs, compares them byte for byte and renames only completed changed files into the game checkout. It rebuilds **49 files**: 18 botanical walk GLBs, seven SVG masters and one shared studio icon, 18 alternate GLBs, two flora atlas files and three teal GLBs. Plant SVG selection comes from the game's file manifest. The 3D allowlist comes from the [botanical walk catalog](https://github.com/travispence/cajas-expedition/blob/f178d79/experiments/flight/botanical/plants.js). The three newer Gynoxys field entries in Taller are additions beyond this pin.
