@@ -39,6 +39,7 @@ const researchPages = {
 };
 const researchTypes = { css, mjs: js, json: 'application/json', md: 'text/plain; charset=utf-8', jpg: 'image/jpeg', webp: 'image/webp' };
 staticFile('/CREDITS.md', researchTypes.md);
+staticFile('/experiments/rock-handoff/shared-support.webp', researchTypes.webp);
 for (const [path, files] of Object.entries(researchPages)) {
   route(path + '/', path.slice(1) + '/index.html', html);
   staticFile(path + '/index.html', html);
