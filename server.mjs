@@ -56,6 +56,7 @@ route('/vendor/ammo/ammo.wasm.wasm', 'node_modules/three/examples/jsm/libs/ammo.
 staticFile('/lab/polylepis-workshop.css', css);
 staticFile('/experiments/polylepis/best.json', 'application/json');
 staticFile('/experiments/polylepis/renders/30/leaf-profiles.jpg', 'image/jpeg');
+staticFile('/experiments/polylepis/renders/39-forks/elbow-5113-upper-crown.jpg', 'image/jpeg');
 staticFile('/experiments/polylepis/references/field-01-bark-swatches.webp', 'image/webp');
 for (let i = 1; i <= 6; i++) {
   staticFile(`/experiments/polylepis/references/field-0${i}.webp`, 'image/webp');
