@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drainage at Laguna Toreadora · Taller del Páramo</title>
+  <link rel="stylesheet" href="./drainage.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Workshop"><a href="../index.html#terrain">Algorithm lab</a> <span aria-hidden="true">/</span> <a href="../learn.html#terrain">Terrain lesson</a></nav>
+    <h1>Drainage at Laguna Toreadora</h1>
+    <p>Follow downhill routes across the Cajas 40 m elevation grid.</p>
+  </header>
+  <main>
+    <div class="workbench">
+      <figure>
+        <div class="map">
+          <canvas id="map" width="768" height="636" role="img" aria-label="Top-down elevation and computed drainage around Laguna Toreadora" aria-describedby="map-caption map-description">
+            The map shows terrain relief and one computed downhill route. Use the grid-cell inputs to read its elevation and drainage.
+          </canvas>
+          <div class="north" aria-hidden="true">N<br>↑</div>
+          <div class="lake-name" id="lake-name" hidden>Laguna Toreadora</div>
+          <div class="scale" aria-hidden="true">400 m</div>
+        </div>
+        <figcaption id="map-caption">
+          <span id="map-description">Cajas DEM and mapped lake cells.</span>
+          <a href="../../CREDITS.md#cajas-terrain-and-lakes">Terrain credits</a>
+        </figcaption>
+      </figure>
+      <aside>
+        <fieldset class="layers" id="layers" disabled>
+          <legend>Map layer</legend>
+          <div class="layer-options">
+            <label><input type="radio" name="layer" value="relief"><span>Relief</span></label>
+            <label><input type="radio" name="layer" value="directions"><span>Directions</span></label>
+            <label><input type="radio" name="layer" value="accumulation" checked><span>Accumulation</span></label>
+          </div>
+        </fieldset>
+        <div id="flow-control" class="flow-control">
+          <div class="threshold-label"><label for="threshold">Minimum contributing area</label><span id="area"></span></div>
+          <input type="range" id="threshold" min="4" max="144" step="4" value="32" disabled>
+          <p id="flow-count" class="quiet"></p>
+        </div>
+        <form id="probe-form" class="probe">
+          <fieldset id="probe-fields" disabled>
+            <legend>Inspect a cell</legend>
+            <p class="quiet">Select the map or enter source grid coordinates.</p>
+            <div class="coordinates">
+              <label for="grid-x">Column<input type="number" id="grid-x" required></label>
+              <label for="grid-y">Row<input type="number" id="grid-y" required></label>
+              <button type="submit">Inspect</button>
+            </div>
+          </fieldset>
+        </form>
+        <div id="cell-reading" class="cell-reading" role="status">Loading the Cajas terrain…</div>
+        <noscript>This study needs JavaScript to calculate routes from the supplied elevation grid.</noscript>
+      </aside>
+    </div>
+    <div class="notes">
+      <h2>Where the routes stop</h2>
+      <p>Every land cell contributes its area to its steepest downhill neighbor. The lake mask stops a route at its first lake cell. A route can also end at a flat, a pit or the edge of the displayed window.</p>
+      <dl id="budget" class="budget" hidden>
+        <div><dt>Lake cells</dt><dd id="budget-lake"></dd></div>
+        <div><dt>Window edge</dt><dd id="budget-edge"></dd></div>
+        <div><dt>Unrouted flats</dt><dd id="budget-flat"></dd></div>
+        <div><dt>Unfilled pits</dt><dd id="budget-pit"></dd></div>
+      </dl>
+      <p>These routes show what the sampled elevations imply inside this window. Actual stream beds, lake outlets and discharge require separate evidence. <a href="./study.md">Method, limits and replay</a></p>
+    </div>
+  </main>
+  <script type="module" src="./study.mjs"></script>
+</body>
+</html>
