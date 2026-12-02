@@ -24,10 +24,21 @@ export function comparisonFromQuery(params) {
   return readComparison(Object.fromEntries(params));
 }
 
-export function comparisonQuery(id, state) {
+export function comparisonQuery(id, state, artwork) {
   const params = new URLSearchParams({ case: id, compare: '1' });
+  if (artwork) params.set('art', artwork);
   for (const key of sharedKeys) params.set(key, state[key]);
   return params;
+}
+
+export function selectArtwork(record, params, savedArtwork) {
+  const requested = params.get('art') || (params.get('compare') === '1' ? record.legacyArtwork : savedArtwork);
+  return record.artworks.find(artwork => artwork.id === requested) ?? record.artworks[0];
+}
+
+export function artworkStorageKey(record, artwork) {
+  const key = 'taller.field-notebook.v1.' + record.id;
+  return artwork.id === record.legacyArtwork ? key : key + '.' + artwork.id;
 }
 
 export function contain(frame, image) {
@@ -79,9 +90,16 @@ function alignPair(record) {
 
 export function overlayPlacement(record, state) {
   const [width, height] = record.reference.size;
-  const base = record.artwork.mode === 'trace'
-    ? contain(record.reference.size, record.artwork.size)
-    : alignPair(record);
+  const { artwork } = record;
+  let base;
+  if (artwork.mode === 'analogue') {
+    base = alignPair(record);
+  } else if (artwork.mode === 'authored-crop') {
+    const [x, y, width] = artwork.crop;
+    base = { x, y, scale: width / artwork.size[0], angle: 0 };
+  } else {
+    base = contain(record.reference.size, artwork.size);
+  }
   const scale = state.zoom / 100;
   return {
     ...base,

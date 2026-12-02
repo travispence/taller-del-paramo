@@ -1,27 +1,30 @@
 import { records } from './records.mjs';
 import {
-  comparisonFromQuery, comparisonQuery, contain, defaults,
-  landmarkPoint, overlayPlacement, ranges, readComparison
+  artworkStorageKey, comparisonFromQuery, comparisonQuery, contain, defaults,
+  landmarkPoint, overlayPlacement, ranges, readComparison, selectArtwork
 } from './comparison.mjs';
 
 const get = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const record = records.find(item => item.id === params.get('case')) ?? records[0];
-const storageKey = 'taller.field-notebook.v1.' + record.id;
+const selectionKey = 'taller.field-notebook.selection.' + record.id;
 const frame = record.reference.size;
 const photoPlacement = contain(frame, record.reference.size);
-const artPlacement = contain(frame, record.artwork.size);
 
-function loadLocal() {
+function loadLocal(key) {
   try {
-    return JSON.parse(localStorage.getItem(storageKey)) ?? {};
+    return JSON.parse(localStorage.getItem(key));
   } catch {
-    return {};
+    return null;
   }
 }
 
 const sharedState = comparisonFromQuery(params);
-let state = sharedState ?? readComparison(loadLocal());
+const drafts = new Map();
+let artwork = selectArtwork(record, params, loadLocal(selectionKey));
+let state = sharedState ?? readComparison(loadLocal(artworkStorageKey(record, artwork)) ?? {});
+let geometry;
+let overlayArt;
 if (params.has('case') && params.get('case') !== record.id) {
   setStatus('That record could not be found.');
 }
@@ -34,7 +37,7 @@ function caseLink(id) {
 
 function shareUrl() {
   const url = caseLink(record.id);
-  url.search = comparisonQuery(record.id, state);
+  url.search = comparisonQuery(record.id, state, artwork.id);
   return url;
 }
 
@@ -46,7 +49,7 @@ function setStatus(message) {
 
 function save() {
   try {
-    localStorage.setItem(storageKey, JSON.stringify(state));
+    localStorage.setItem(artworkStorageKey(record, artwork), JSON.stringify(state));
   } catch {
     setStatus('Browser storage is unavailable. Copy the comparison link to keep these settings.');
   }
@@ -72,23 +75,13 @@ for (const key of ['recorded', 'inferred', 'artistic', 'unknown']) {
 }
 get('photo-link').textContent = record.reference.caption;
 get('photo-link').href = record.reference.src;
-get('art-link').textContent = record.artwork.caption;
-get('art-link').href = record.artwork.src;
-get('overlay-caption').textContent = record.artwork.mode === 'trace'
-  ? 'Native crop alignment · photograph and trace share the same frame'
-  : 'Two-landmark alignment · compares part of the flower head in image space';
-
 get('credit').append('Photograph by ' + record.reference.credit + '. Reuse terms vary by asset. See the ');
 const creditLink = document.createElement('a');
 creditLink.href = 'https://github.com/travispence/taller-del-paramo/blob/main/CREDITS.md#photographs-and-artwork';
 creditLink.textContent = 'collection credits and reuse terms';
 get('credit').append(creditLink, '.');
 
-const sources = [...record.pathways];
-if (record.artwork.seed !== undefined) {
-  sources.unshift({ label: 'Open motion study · seed ' + record.artwork.seed, href: record.artwork.studio });
-}
-for (const source of sources) {
+for (const source of record.pathways) {
   const item = document.createElement('li');
   const link = document.createElement('a');
   link.href = source.href;
@@ -97,46 +90,66 @@ for (const source of sources) {
   get('source-links').append(item);
 }
 
-for (const landmark of record.landmarks) {
-  const item = document.createElement('li');
-  item.textContent = landmark.label;
-  get('landmarks').append(item);
+const picker = document.createElement('select');
+if (record.artworks.length > 1) {
+  picker.id = 'artwork-choice';
+  const label = document.createElement('label');
+  label.htmlFor = picker.id;
+  label.className = 'visually-hidden';
+  label.textContent = 'Generated view';
+  const group = document.createElement('div');
+  group.className = 'artwork-controls';
+  const mode = document.querySelector('.view-choice');
+  mode.before(group);
+  group.append(label, picker, mode);
+  for (const output of record.artworks) picker.add(new Option(output.label, output.id));
+  picker.addEventListener('change', () => {
+    drafts.set(artwork.id, state);
+    artwork = record.artworks.find(output => output.id === picker.value);
+    state = drafts.get(artwork.id) ?? readComparison(loadLocal(artworkStorageKey(record, artwork)) ?? {});
+    updateArtwork();
+    try {
+      localStorage.setItem(selectionKey, JSON.stringify(artwork.id));
+    } catch {
+      // The selected output is also retained in the URL.
+    }
+    if (!sharedState) {
+      const url = caseLink(record.id);
+      url.searchParams.set('art', artwork.id);
+      history.replaceState(null, '', url);
+    }
+    save();
+  });
 }
 
-get('plates').style.setProperty('--frame-ratio', frame.join(' / '));
 if (frame[0] < frame[1]) get('plates').classList.add('portrait');
 
-function setupImage(id, image, onError) {
+function setupImage(id, image) {
   const element = get(id);
   element.width = image.size[0];
   element.height = image.size[1];
   element.alt = image.alt;
-  element.addEventListener('error', onError);
   element.src = image.src;
 }
 
-function showImageError(pane) {
-  get(pane).querySelector('.image-error').hidden = false;
+function watchImages(pane) {
+  const images = [...get(pane).querySelectorAll('img')];
+  const status = get(pane).querySelector('.image-error');
+  const check = () => {
+    status.hidden = !images.some(image => image.complete && !image.naturalWidth);
+  };
+  for (const image of images) {
+    image.addEventListener('error', check);
+    image.addEventListener('load', check);
+  }
 }
 
-function photoError() {
-  showImageError('photo-pane');
-  showImageError('overlay-pane');
-}
+for (const pane of ['photo-pane', 'art-pane', 'overlay-pane']) watchImages(pane);
+setupImage('photo', record.reference);
+setupImage('overlay-photo', record.reference);
 
-function artError() {
-  showImageError('art-pane');
-  showImageError('overlay-pane');
-}
-
-setupImage('photo', record.reference, photoError);
-setupImage('overlay-photo', record.reference, photoError);
-setupImage('artwork', record.artwork, artError);
-setupImage('overlay-art', record.artwork, artError);
-
-function placeImage(id, image, placement) {
+function placeImage(id, image, placement, [width, height] = frame) {
   const element = get(id);
-  const [width, height] = frame;
   element.style.left = placement.x / width * 100 + '%';
   element.style.top = placement.y / height * 100 + '%';
   element.style.width = image.size[0] * placement.scale / width * 100 + '%';
@@ -146,7 +159,8 @@ function placeImage(id, image, placement) {
 
 function markerLayer(id, key) {
   const element = get(id);
-  const points = record.landmarks.map((landmark, index) => {
+  element.replaceChildren();
+  const points = artwork.landmarks.map((landmark, index) => {
     const point = document.createElement('span');
     point.className = 'point';
     point.textContent = index + 1;
@@ -156,27 +170,62 @@ function markerLayer(id, key) {
   return { key, points };
 }
 
-function placeMarkers(layer, placement) {
-  const [width, height] = frame;
+function placeMarkers(layer, placement, [width, height] = frame) {
   for (const { point, landmark } of layer.points) {
-    const [x, y] = landmarkPoint(landmark, layer.key, record, placement);
+    const [x, y] = landmarkPoint(landmark, layer.key, geometry, placement);
     point.style.left = x / width * 100 + '%';
     point.style.top = y / height * 100 + '%';
     point.hidden = x < 0 || y < 0 || x > width || y > height;
   }
 }
 
-const fieldMarkers = markerLayer('photo-marks', 'photo');
-const artMarkers = markerLayer('art-marks', 'artwork');
-const overlayField = markerLayer('overlay-photo-marks', 'photo');
-const overlayArt = markerLayer('overlay-art-marks', 'artwork');
-
-placeImage('photo', record.reference, photoPlacement);
 placeImage('overlay-photo', record.reference, photoPlacement);
-placeImage('artwork', record.artwork, artPlacement);
-placeMarkers(fieldMarkers, photoPlacement);
-placeMarkers(artMarkers, artPlacement);
-placeMarkers(overlayField, photoPlacement);
+
+function captionLink(container) {
+  if (!artwork.live) return;
+  const link = document.createElement('a');
+  link.className = 'live-study';
+  link.href = artwork.live;
+  link.textContent = artwork.liveLabel;
+  container.append(link);
+}
+
+function updateArtwork() {
+  geometry = { reference: record.reference, artwork, landmarks: artwork.landmarks };
+  picker.value = artwork.id;
+  setupImage('artwork', artwork);
+  setupImage('overlay-art', artwork);
+
+  const artLink = get('art-link');
+  artLink.textContent = artwork.caption;
+  artLink.href = artwork.src;
+  artLink.parentElement.querySelector('.live-study')?.remove();
+  captionLink(artLink.parentElement);
+  const overlayCaption = get('overlay-caption');
+  overlayCaption.textContent = artwork.overlay ?? (artwork.mode === 'trace'
+    ? 'Native crop alignment · photograph and trace share the same frame'
+    : 'Two-landmark analogue · compares part of the flower head in image space');
+  captionLink(overlayCaption);
+
+  const list = get('landmarks');
+  list.replaceChildren();
+  for (const landmark of artwork.landmarks) {
+    const item = document.createElement('li');
+    item.textContent = landmark.label;
+    list.append(item);
+  }
+  const [x, y, width, height] = artwork.crop ?? [0, 0, ...frame];
+  const sideFrame = [width, height];
+  const sidePhoto = { x: -x, y: -y, scale: 1, angle: 0 };
+  const sideArtwork = contain(sideFrame, artwork.size);
+  placeImage('photo', record.reference, sidePhoto, sideFrame);
+  placeImage('artwork', artwork, sideArtwork, sideFrame);
+  placeMarkers(markerLayer('photo-marks', 'photo'), sidePhoto, sideFrame);
+  placeMarkers(markerLayer('art-marks', 'artwork'), sideArtwork, sideFrame);
+  placeMarkers(markerLayer('overlay-photo-marks', 'photo'), photoPlacement);
+  overlayArt = markerLayer('overlay-art-marks', 'artwork');
+  updateControls();
+}
 
 for (const [key, [min, max]] of Object.entries(ranges)) {
   const range = get(key);
@@ -191,6 +240,8 @@ for (const [key, [min, max]] of Object.entries(ranges)) {
 
 function updateControls() {
   const overlay = state.view === 'overlay';
+  const shownFrame = !overlay && artwork.crop ? artwork.crop.slice(2) : frame;
+  get('plates').style.setProperty('--frame-ratio', shownFrame.join(' / '));
   get('photo-plate').hidden = overlay;
   get('art-plate').hidden = overlay;
   get('overlay-plate').hidden = !overlay;
@@ -211,8 +262,8 @@ function updateControls() {
   }
   get('reset').disabled = state.x === defaults.x && state.y === defaults.y && state.zoom === defaults.zoom;
 
-  const placement = overlayPlacement(record, state);
-  placeImage('overlay-art', record.artwork, placement);
+  const placement = overlayPlacement(geometry, state);
+  placeImage('overlay-art', artwork, placement);
   placeMarkers(overlayArt, placement);
   get('overlay-art').style.opacity = state.opacity / 100;
 }
@@ -253,5 +304,5 @@ get('copy').addEventListener('click', async () => {
   }
 });
 
-updateControls();
+updateArtwork();
 get('record').hidden = false;

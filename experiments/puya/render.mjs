@@ -15,11 +15,11 @@ function renderGeometry(mesh) {
   return flat;
 }
 
-export function renderComparison({ baseline, candidate, camera: crop }, outputs, aspect) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+export function renderComparison({ baseline, candidate, camera: crop }, outputs, aspect, { transparent = false } = {}) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: transparent, preserveDrawingBuffer: true });
   const width = 560;
   renderer.setSize(width, Math.round(width / aspect), false);
-  renderer.setClearColor(crop.background);
+  renderer.setClearColor(crop.background, transparent ? 0 : 1);
   const scene = new THREE.Scene();
   scene.add(new THREE.HemisphereLight(0xf6f8ff, 0xbba78d, 2.1));
   const directional = new THREE.DirectionalLight(0xfffcf0, 1.5);
