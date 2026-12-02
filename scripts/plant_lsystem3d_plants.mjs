@@ -239,9 +239,10 @@ function sliver(mesh, frame, length, width, c) {
 // a single white-woolly peduncle over 1 m tall, covered in brown, woolly,
 // long-pointed bracts up to 10 cm; blue-green flowers 2.5 cm with yellow-orange
 // stamens in the club-shaped head (Minga et al. 2016).
-function puya(options) {
+function puya(options, fieldHead = false) {
   const o = plantSettings('puya', options);
   const c = {wool: hex('#cfd1cc'), bract: hex('#685b4b'), flower: hex('#56899e'), stamen: hex('#df8c2a'), leaf: hex('#54553e'), dry: hex('#82735a')};
+  const fieldCrown = fieldHead ? puyaWoollyHead(o.seed, o.flowering) : null;
   const leaves = o.leaves, nodes = o.bracts, rise = o.rise, base = 0.14, top = nodes * rise, headStart = Math.min(o.headStart, top * 0.9);
   // Position in the woolly head, 0 at its base and 1 at the tip; negative on the peduncle.
   const inHead = z => (z - headStart) / (top - headStart);
@@ -260,6 +261,11 @@ function puya(options) {
     P: ([n]) => {
       if (n >= nodes) return [m('~', 'tip')];
       const z = n * rise, r = Math.max(0.012, radius(z));
+      if (fieldCrown && inHead(z) > -0.28) {
+        const t = inHead(z), phi = n * 137.5;
+        const {reach, azimuth, core} = fieldCrown.position(t, phi);
+        return [m('F', rise, r * core), m('['), m('/', azimuth), m('&', 90), m('f', r * reach), m('^', 90), m('$'), m('~', 'fieldBract', t, phi, n), m(']'), m('P', n + 1)];
+      }
       return [m('F', rise, r * 1.5), m('['), m('/', n * 137.5), m('&', 90), m('f', r * 0.8), m('^', 90), m('$'), m('~', 'bract', inHead(z)), m(']'), m('P', n + 1)];
     }
   };
@@ -278,23 +284,116 @@ function puya(options) {
       for (let k = 0; k < 2; k++) sliver(mesh, orient(tilt, [['f', size * lerp(0.4, 0.9, rng())], ['/', lerp(-80, 80, rng())], ['&', lerp(50, 120, rng())]]), size * lerp(0.3, 0.6, rng()), 0.007, c.wool);
       // Flowers between the head bracts, oldest lowest (acropetal, §3.3).
       if (t > 0.12 && t < 0.97 && rng() < o.flowering) {
-        const stage = (t - 0.12) / 0.85, f = orient(frame, [['&', lerp(55, 75, rng())], ['/', lerp(-30, 30, rng())], ['f', size * 0.25]]);
-        if (stage < 0.2) blade(mesh, f, {length: 0.014, width: v => 0.004 * (1 - v), bend: -0.8, colour: () => mix(c.flower, c.bract, 0.65)});
-        else if (stage > 0.85) blade(mesh, f, {length: 0.016, width: v => 0.005 * Math.sin(Math.PI * v) + 0.001, colour: () => mix(c.flower, c.wool, 0.15)});
-        else {
-          blade(mesh, f, {length: 0.02, width: v => 0.005, nu: 1, nv: 2, colour: () => c.flower});
-          const mouth = orient(f, [['f', 0.02]]);
-          for (let k = 0; k < 3; k++) blade(mesh, orient(mouth, [['/', k * 120], ['&', 55]]), {length: 0.016, width: v => 0.008 * Math.sin(Math.PI * Math.min(1, v * 1.1)) + 0.001, bend: -0.6, nu: 2, nv: 3, colour: () => c.flower});
-          for (let k = 0; k < 3; k++) sliver(mesh, orient(mouth, [['/', k * 120 + 60], ['&', 15]]), 0.012, 0.002, c.stamen);
-        }
+        const f = orient(frame, [['&', lerp(55, 75, rng())], ['/', lerp(-30, 30, rng())], ['f', size * 0.25]]);
+        puyaFlower(mesh, f, (t - 0.12) / 0.85, c);
       }
     },
+    fieldBract: fieldCrown?.bract,
     tip(mesh, frame) { blade(mesh, frame, {length: 0.03, width: v => 0.02 * (1 - v), colour: () => c.wool}); }
   };
   const rng = random(o.seed);
   const word = derive([m('R', 0)], productions, leaves + nodes + 4, rng);
   return interpret(word, {surfaces, rng, width: 0.07, colour: mix(c.bract, c.wool, 0.4), sides: 7});
 }
+
+function puyaFlower(mesh, frame, stage, c) {
+  if (stage < 0.2) {
+    blade(mesh, frame, {length: 0.014, width: v => 0.004 * (1 - v), bend: -0.8, colour: () => mix(c.flower, c.bract, 0.65)});
+  } else if (stage > 0.85) {
+    blade(mesh, frame, {length: 0.016, width: v => 0.005 * Math.sin(Math.PI * v) + 0.001, colour: () => mix(c.flower, c.wool, 0.15)});
+  } else {
+    blade(mesh, frame, {length: 0.02, width: v => 0.005, nu: 1, nv: 2, colour: () => c.flower});
+    const mouth = orient(frame, [['f', 0.02]]);
+    for (let k = 0; k < 3; k++) blade(mesh, orient(mouth, [['/', k * 120], ['&', 55]]), {length: 0.016, width: v => 0.008 * Math.sin(Math.PI * Math.min(1, v * 1.1)) + 0.001, bend: -0.6, nu: 2, nv: 3, colour: () => c.flower});
+    for (let k = 0; k < 3; k++) sliver(mesh, orient(mouth, [['/', k * 120 + 60], ['&', 15]]), 0.012, 0.002, c.stamen);
+  }
+}
+
+// The Estrellascocha candidate varies the silhouette and wool together. A
+// smooth field around the spiral groups neighbouring bracts into patches.
+function puyaWoollyHead(seed, flowering) {
+  const phase = random(seed ^ 0x70ae)() * 2 * Math.PI;
+  const c = {
+    wool: hex('#e8e7dc'), shadow: hex('#97968a'), bract: hex('#514637'),
+    flower: hex('#67aab9'), stamen: hex('#d5ad61')
+  };
+  const coverage = (t, phi) => {
+    const a = phi * Math.PI / 180;
+    return 0.52 + 0.23 * Math.sin(a + phase + t * 5) + 0.18 * Math.cos(a * 2 - t * 9 + phase);
+  };
+  return {
+    position(t, phi) {
+      const blend = smooth(Math.min(1, (t + 0.28) / 0.32));
+      const drift = coverage(t, phi) - 0.52;
+      return {
+        reach: 0.77 + blend * (0.065 + drift * 0.48),
+        azimuth: phi + blend * drift * 18,
+        core: lerp(1.5, 1.03, blend)
+      };
+    },
+    bract(mesh, frame, [t, phi, n]) {
+      // Give each bract its own stream so added fibers cannot displace flowers.
+      const rng = random(seed ^ Math.imul(n + 1, 0x9e3779b1));
+      const density = coverage(t, phi);
+      const blend = smooth(Math.min(1, (t + 0.28) / 0.32));
+      const size = lerp(0.058, 0.095, Math.min(1, Math.max(0, t) * 1.4)) * lerp(0.82, 1.16, rng());
+      const tilt = orient(frame, [['&', lerp(33, 60, density) + lerp(-9, 9, rng())]]);
+      // Vary the keel and lean enough to break up repeated flat shoulders.
+      const angled = orient(tilt, [['/', (density - 0.52) * 92]]);
+      blade(mesh, angled, {
+        length: size, width: v => size * 0.5 * Math.sin(Math.PI * Math.min(1, v * 1.15)) ** 0.62 + 0.001,
+        bend: -0.72, keel: lerp(0.32, 0.72, density), nu: 5, nv: 6,
+        colour: (s, v) => mix(c.bract, c.wool, (0.16 + v * 0.39 + Math.abs(s - 0.5) * 0.22 + density * 0.28) * (0.72 + blend * 0.28))
+      });
+      // Dense, shorter fibers bridge the visible faces of the bracts. Their
+      // common downward curve leaves irregular pockets of bract between patches.
+      const feltCount = Math.round(4 + 25 * (density * 0.7 + blend * 0.3));
+      for (let k = 0; k < feltCount; k++) {
+        const length = size * lerp(0.29, 0.88, rng());
+        const width = lerp(0.0012, 0.0037, rng());
+        const sideways = size * lerp(-0.32, 0.32, rng());
+        const up = size * lerp(0.18, 0.69, rng());
+        const out = size * lerp(-0.76, -0.29, rng());
+        const bias = lerp(-0.64, 0.64, rng());
+        const twist = lerp(0, Math.PI * 2, rng());
+        const color = mix(c.shadow, c.wool, lerp(0.44, 1, rng()));
+        patch(mesh, frame, 1, 5, (s, v) => ({
+          p: [sideways + length * (bias * v + 0.12 * v * Math.sin(5 * v + twist)) + (s * 2 - 1) * width * (1 - 0.92 * v),
+            up - length * (0.52 * v + 0.23 * v * v),
+            out - length * (0.21 * Math.sin(v * Math.PI) + 0.19 * v)],
+          c: mix(color, c.wool, v * 0.68)
+        }));
+      }
+      // A sparser longer layer breaks the silhouette around the dense felt.
+      const count = Math.round(3 + 12 * (density * 0.6 + blend * 0.4));
+      for (let k = 0; k < count; k++) {
+        const origin = orient(tilt, [
+          ['f', size * lerp(0.26, 0.85, rng())], ['/', lerp(-105, 105, rng())], ['&', lerp(48, 130, rng())]
+        ]);
+        const length = size * lerp(0.26, 0.78 + blend * 0.34, rng());
+        const width = lerp(0.0008, 0.0023, rng());
+        const curl = lerp(-0.56, 0.56, rng());
+        const lift = lerp(-0.3, 0.36, rng());
+        const color = mix(c.shadow, c.wool, lerp(0.55, 1, rng()));
+        patch(mesh, origin, 1, 5, (s, v) => ({
+          p: [(s * 2 - 1) * width * (1 - 0.96 * v) + length * curl * v * v,
+            length * v * (1 - 0.29 * v), length * lift * Math.sin(v * Math.PI * 0.78)],
+          c: mix(color, c.wool, v * 0.6)
+        }));
+      }
+      const bloom = random(seed ^ Math.imul(n + 1, 0x8da6b343));
+      const exposure = 1 - density;
+      const ring = Math.exp(-((t - 0.48) ** 2) / 0.055) + 0.4 * Math.exp(-((t - 0.88) ** 2) / 0.02);
+      if (t > 0.12 && t < 0.98 && bloom() < flowering * ring * (0.18 + exposure * 0.82)) {
+        const f = orient(frame, [['&', lerp(52, 78, bloom())], ['/', lerp(-40, 40, bloom())], ['f', size * 0.59]]);
+        puyaFlower(mesh, f, (t - 0.12) / 0.85, c);
+      }
+    }
+  };
+}
+
+// Opt-in, versioned field experiment. The studio and game keep growPlant('puya').
+export const growEstrellascochaPuyaV1 = options => puya(options, true);
 
 // Chuquiraga jussieui. A shrub of 0.5–2 m with short, sturdy stems from the
 // base; hard, spine-tipped leaves to 1.2 cm held out horizontally; compact heads

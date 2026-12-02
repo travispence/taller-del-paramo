@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Woolly Puya head · Taller del Páramo</title>
+  <link rel="stylesheet" href="./preview.css">
+  <script type="module" src="./viewer.mjs"></script>
+</head>
+<body>
+  <header>
+    <a href="../../">Taller del Páramo</a>
+    <a href="../../lab/field-notebook/?case=puya-clava-herculis">Field Notebook</a>
+  </header>
+  <main>
+    <div class="study-heading">
+      <div>
+        <h1>Woolly Puya head</h1>
+        <p>Estrellascocha field comparison</p>
+      </div>
+      <nav aria-label="Comparison views" id="cases"></nav>
+    </div>
+    <noscript><p>Enable JavaScript to render both models.</p></noscript>
+    <div class="plates" id="plates">
+      <figure>
+        <figcaption><strong>Field photograph</strong><span>Travis Pence</span></figcaption>
+        <div class="crop"><img id="reference" alt="Pale, asymmetrically woolly Puya head with small turquoise flowers visible through gaps."></div>
+      </figure>
+      <figure>
+        <figcaption><strong>Baseline</strong><span id="baseline-count"></span></figcaption>
+        <div class="crop">
+          <canvas id="baseline" role="img" aria-label="Baseline Puya at the matched head crop."></canvas>
+        </div>
+      </figure>
+      <figure>
+        <figcaption><strong>Field candidate</strong><span id="candidate-count"></span></figcaption>
+        <div class="crop">
+          <canvas id="candidate" role="img" aria-label="Candidate Puya at the same crop, with curved pale fibers around bracts and sparse turquoise flowers."></canvas>
+        </div>
+      </figure>
+    </div>
+    <p id="status" role="status"></p>
+    <section class="notes">
+      <h2>What the crop can show</h2>
+      <p>Compare the irregular shoulders of the head, the pale fibers crossing dark gaps and the amount of turquoise visible through the wool. The two generated plates share the same camera and light. The field crop guides appearance. Its camera and the plant’s physical dimensions are unknown.</p>
+      <p>The independent trial varies the seed and azimuth while keeping the same settings. The photo remains the same reference.</p>
+    </section>
+  </main>
+</body>
+</html>

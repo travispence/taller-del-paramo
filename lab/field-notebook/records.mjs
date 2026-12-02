@@ -80,6 +80,7 @@ export const records = [
       { label: 'Lower shoulder of the head', photo: [.515, .827], artwork: [.504, .452] }
     ],
     pathways: [
+      { label: 'Compare the woolly head candidate', href: '../../experiments/puya/' },
       { label: 'Open plant growth controls', href: '../../plant-studio.html?plant=puya-clava-herculis' }
     ]
   }),
