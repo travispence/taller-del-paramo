@@ -102,6 +102,25 @@ details { border-top: 1px solid var(--line); margin-top: 1.1rem; }
 .margin { background: #c3ad5f; }
 .tussock { background: #a08465; }
 
+.placement { margin-top: .9rem; }
+.placement legend { margin-bottom: 3px; }
+.placement label { padding-inline: 6px; }
+.scene-caption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; column-gap: .65rem; }
+.transect-toggle { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; color: var(--accent); cursor: pointer; font-weight: 650; }
+.transect-report { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .8rem; }
+.transect-report h2 { margin-bottom: .55rem; }
+.profile-row { display: grid; grid-template-columns: minmax(6.4rem, auto) 1fr; align-items: center; gap: .45rem; margin-top: .3rem; font-size: .87rem; }
+.profile-strip { display: grid; grid-template-columns: repeat(17, minmax(0, 1fr)); gap: 2px; height: 1.05rem; }
+.profile-strip span { border-radius: 2px; }
+.transect-key { display: flex; flex-wrap: wrap; gap: .1rem .65rem; padding: 0; list-style: none; margin: .5rem 0 0; font-size: .81rem; }
+.transect-key li { display: flex; align-items: center; gap: 5px; }
+.transect-key i { width: .7rem; height: .7rem; border-radius: 2px; }
+.transect-report [data-category="reed"] { background: #477a50; }
+.transect-report [data-category="water"] { background: #7aa7b9; }
+.transect-report [data-category="unclear"] { background: repeating-linear-gradient(135deg, #d5b279 0 3px, #f0dcc0 3px 6px); }
+#transect-stats { font-size: .9rem; margin: .45rem 0 0; font-variant-numeric: tabular-nums; }
+.transect-report .hint { margin: .3rem 0 0; }
+
 @supports not (accent-color: auto) {
   .layers input {
     position: absolute;

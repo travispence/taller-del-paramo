@@ -1,4 +1,5 @@
-import { CAMERA, FIELD_MARKS, community, flowTracks, mix, modelMarks, onPlane, project, randomFrom } from './model.mjs';
+import { CAMERA, FIELD_MARKS, community, flowTracks, mix, modelMarks, onPlane, project, randomFrom, visitPlantStems } from './model.mjs';
+import { drawTransect, FIELD_PROFILE, measureTransect } from './transect.mjs';
 import { generateRockGeometry } from '../rock-surface/rock.mjs';
 
 const { width, height } = CAMERA;
@@ -332,56 +333,39 @@ const plantPalettes = {
 };
 
 function foregroundPlants(context, model, roots) {
-  for (const root of roots) {
-    const { x, z, ground, species, token, light } = root;
-    const random = randomFrom(model.seed ^ (token * 39989));
-    const flooded = model.waterAt(x, z);
-    const waterline = project(x, z, model.stage);
-    const [baseX, baseY] = ground;
-    const scale = CAMERA.focal / (z + CAMERA.near);
-    const tall = (.15 + random() * (species === 'reed' ? .67 : .47)) * scale;
-    const lean = (random() - .44) * (species === 'reed' ? .24 : .85) * scale;
-    if (flooded && waterline[1] < baseY - tall) continue;
-    const stems = species === 'tussock' ? 11 : 4;
-    for (let stem = 0; stem < stems; stem++) {
-      const tip = [baseX + lean + (random() - .5) * (species === 'reed' ? .3 : 1.5) * tall,
-        baseY - tall * (.37 + random() * .93)];
-      const color = plantPalettes[species][Math.floor(random() * 5)];
-      const base = flooded ? waterline : ground;
-      if (tip[1] >= base[1]) continue;
-      if (flooded) {
-        const dx = tip[0] - base[0];
-        const mirror = base[1] + (base[1] - tip[1]) * .76;
-        context.strokeStyle = light < .55 ? 'rgba(32,41,31,.4)' : 'rgba(70,75,57,.32)';
-        context.lineWidth = .53 + .47 * random();
-        for (let y = base[1] + 2; y < mirror; y += 3.2 + (y - base[1]) * .06) {
-          const delta = (y - base[1]) / (mirror - base[1]);
-          const crooked = Math.sin(70.7 * token + y / 7) * (1 + 4 * delta);
-          const sx = base[0] + dx * delta + crooked;
-          context.beginPath();
-          context.moveTo(sx, y);
-          context.lineTo(sx + dx * .048, Math.min(mirror, y + 2.3));
-          context.stroke();
-        }
-      }
-      context.strokeStyle = color;
-      context.lineWidth = .45 + random() * (species === 'reed' ? .75 : 1);
-      context.globalAlpha = .49 + random() * .5;
-      context.beginPath();
-      context.moveTo(...base);
-      context.quadraticCurveTo(baseX + (tip[0] - baseX) * (species === 'reed' ? .23 : .38),
-        mix(base[1], tip[1], .95), ...tip);
-      context.stroke();
-      if (species === 'reed' && stem === 0 && tall > 42 && random() > .67) {
-        context.strokeStyle = '#493e27';
-        context.lineWidth = 1.35;
+  visitPlantStems(model, roots, stem => {
+    const { species, token, light, base, control, tip, color, flooded, reflectionWidth, width, opacity, seedHead } = stem;
+    if (flooded) {
+      const dx = tip[0] - base[0];
+      const mirror = base[1] + (base[1] - tip[1]) * .76;
+      context.strokeStyle = light < .55 ? 'rgba(32,41,31,.4)' : 'rgba(70,75,57,.32)';
+      context.lineWidth = reflectionWidth;
+      for (let y = base[1] + 2; y < mirror; y += 3.2 + (y - base[1]) * .06) {
+        const delta = (y - base[1]) / (mirror - base[1]);
+        const crooked = Math.sin(70.7 * token + y / 7) * (1 + 4 * delta);
+        const sx = base[0] + dx * delta + crooked;
         context.beginPath();
-        context.moveTo(...tip);
-        context.lineTo(tip[0] + .7, tip[1] - 3.5);
+        context.moveTo(sx, y);
+        context.lineTo(sx + dx * .048, Math.min(mirror, y + 2.3));
         context.stroke();
       }
     }
-  }
+    context.strokeStyle = plantPalettes[species][color];
+    context.lineWidth = width;
+    context.globalAlpha = opacity;
+    context.beginPath();
+    context.moveTo(...base);
+    context.quadraticCurveTo(...control, ...tip);
+    context.stroke();
+    if (seedHead) {
+      context.strokeStyle = '#493e27';
+      context.lineWidth = 1.35;
+      context.beginPath();
+      context.moveTo(...tip);
+      context.lineTo(tip[0] + .7, tip[1] - 3.5);
+      context.stroke();
+    }
+  });
   context.globalAlpha = 1;
 }
 
@@ -500,13 +484,19 @@ export function renderInlet(canvas, model) {
   if (model.preset.layers.includes('habitat')) habitatLayer(context, model);
   if (model.preset.layers.includes('flow')) drawFlow(context, model, geometry);
   if (model.preset.layers.includes('landmarks')) markPoints(context, modelMarks(model, roots));
+  if (model.preset.layers.includes('transect')) {
+    const result = measureTransect(model, roots);
+    drawTransect(context, result.profile);
+    return result;
+  }
 }
 
-export function markReference(canvas) {
+export function markReference(canvas, { landmarks = true, transect = false } = {}) {
   const context = canvas.getContext('2d');
   context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
   context.clearRect(0, 0, width, height);
-  markPoints(context, FIELD_MARKS.map(mark => mark.photo));
+  if (landmarks) markPoints(context, FIELD_MARKS.map(mark => mark.photo));
+  if (transect) drawTransect(context, FIELD_PROFILE);
 }
 
 function markPoints(context, points) {

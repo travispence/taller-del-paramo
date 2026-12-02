@@ -19,21 +19,37 @@
     <h1>Taitachugo inlet</h1>
     <p class="lead">Compare the field photo with two reconstructions from the same viewpoint.</p>
     <form id="settings">
-      <figure>
-        <fieldset class="modes">
-          <legend class="visually-hidden">Compare views</legend>
-          <label><input type="radio" name="view" value="fitted" checked><span>Reference-fitted</span></label>
-          <label><input type="radio" name="view" value="photo"><span>Field photo</span></label>
-          <label><input type="radio" name="view" value="seeded"><span>Seeded inlet</span></label>
-        </fieldset>
-        <div class="frame">
-          <canvas id="scene" width="960" height="540" role="img" aria-describedby="frame-caption"
-            aria-label="Reconstruction of the inlet from the field photograph">The photo and landmark descriptions are available below.</canvas>
-          <img id="photo" src="../../examples/photo-scenes/taitachugo-inlet/reference.webp" width="960" height="540" alt="Taitachugo inlet with a dark left bank, an overlapping right point, a lone rock, distant mountains and reeds in the foreground." hidden>
-          <canvas id="photo-marks" width="960" height="540" aria-hidden="true" hidden></canvas>
-        </div>
-        <figcaption id="frame-caption">The baseline fit registers six landmarks at the same 16:9 framing as the field photo. Distances and elevations use synthetic units.</figcaption>
-      </figure>
+      <div class="scene-panel">
+        <figure>
+          <fieldset class="modes">
+            <legend class="visually-hidden">Compare views</legend>
+            <label><input type="radio" name="view" value="fitted" checked><span>Reference-fitted</span></label>
+            <label><input type="radio" name="view" value="photo"><span>Field photo</span></label>
+            <label><input type="radio" name="view" value="seeded"><span>Seeded inlet</span></label>
+          </fieldset>
+          <div class="frame">
+            <canvas id="scene" width="960" height="540" role="img" aria-describedby="frame-caption"
+              aria-label="Reconstruction of the inlet from the field photograph">The photo and landmark descriptions are available below.</canvas>
+            <img id="photo" src="../../examples/photo-scenes/taitachugo-inlet/reference.webp" width="960" height="540" alt="Taitachugo inlet with a dark left bank, an overlapping right point, a lone rock, distant mountains and reeds in the foreground." hidden>
+            <canvas id="photo-marks" width="960" height="540" aria-hidden="true" hidden></canvas>
+          </div>
+          <figcaption class="scene-caption"><span id="frame-caption">The baseline fit registers six landmarks at the same 16:9 framing as the field photo. Distances and elevations use synthetic units.</span>
+            <label class="transect-toggle"><input type="checkbox" name="layer" value="transect" aria-controls="transect-report"><span>Reed transect</span></label>
+          </figcaption>
+        </figure>
+        <section class="transect-report" id="transect-report" aria-labelledby="transect-title" hidden>
+          <h2 id="transect-title">Reeds and open water</h2>
+          <div class="profile-row"><strong>Field photo</strong><div class="profile-strip" id="field-profile" aria-hidden="true"></div></div>
+          <div class="profile-row"><strong>Current model</strong><div class="profile-strip" id="model-profile" aria-hidden="true"></div></div>
+          <ul class="transect-key" aria-label="Transect categories">
+            <li><i data-category="reed"></i>Reed fringe</li>
+            <li><i data-category="water"></i>Mostly open water</li>
+            <li><i data-category="unclear"></i>Unclear or mixed</li>
+          </ul>
+          <p id="transect-stats" role="status"></p>
+          <p class="hint">Read the same strip left to right. Photo classes are manual. Model classes use reed strokes and the water mask. <a href="./transect-study.md">Method and evidence</a></p>
+        </section>
+      </div>
       <section class="controls" aria-labelledby="controls-title">
         <h2 id="controls-title">Scene controls</h2>
         <div class="control-row">
@@ -53,6 +69,11 @@
           <label><input type="checkbox" name="layer" value="landmarks"><span>Landmarks</span></label>
           <label><input type="checkbox" name="layer" value="habitat"><span>Habitat bands</span></label>
           <label><input type="checkbox" name="layer" value="flow"><span>Flow hypothesis</span></label>
+        </fieldset>
+        <fieldset class="modes placement">
+          <legend>Reed proposals</legend>
+          <label><input type="radio" name="placement" value="clustered" checked><span>Clustered</span></label>
+          <label><input type="radio" name="placement" value="independent"><span>Independent</span></label>
         </fieldset>
         <ul id="habitat-key" class="habitat-key" aria-label="Habitat band key" hidden>
           <li><i class="open-water"></i>Open water</li>
@@ -93,6 +114,7 @@
           <li>Turn on Landmarks and flip between the photo and the fitted scene at water level 0.</li>
           <li>Turn on Habitat bands and lower the waterline. Look for quiet pockets where old reed roots stand above water.</li>
           <li>Turn on Flow hypothesis and try two seeds. Follow the arrows around the rock and toward the far opening.</li>
+          <li>Turn on Reed transect and compare Clustered with Independent at the same seed and water level.</li>
         </ol>
         <p>Travis Pence photographed the reedy inlet of Laguna Taitachugo–Mamamag. The single view supports visual relationships. The study uses an authored bed slope, a shared camera and broad plant forms.</p>
         <p><a href="../../examples/photo-scenes/taitachugo-inlet/master.svg">Open the original traced artwork</a></p>

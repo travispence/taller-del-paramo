@@ -43,3 +43,7 @@ Review frames are local in `output/inlet-review/`.
 | Shore transition | `final-fitted.png`, `final-seed-4477.png`, `final-low-water.png`, `final-teaching.png`, `final-phone.png`. Removed the fill seam, added low banks and sediment ribbons, broke up reed clumps, kept the fitted landmarks, and checked the mode controls on a phone. |
 
 The background ridges still read as layered silhouettes. The waterside shrubs and reeds use illustrative plant forms and no species assignment. Calibrating the camera or interpreting the slopes would require another viewpoint and field measurements.
+
+## Reed transect
+
+Compare the photograph and model in the same image-space band. The fitted and seeded scenes can switch between clustered proposals and an independent control while keeping the selected shoreline and camera. [Open the fitted transect](./?view=transect) · [Sampling method, replay and rendered evidence](transect-study.md)

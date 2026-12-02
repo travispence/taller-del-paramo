@@ -5,7 +5,7 @@ export const CAMERA = Object.freeze({ width: 960, height: 540, x: 480, horizon: 
 export const PRESET_VERSION = 1;
 export const FITTED_SEED = 483;
 export const FIRST_SCENE_SEED = 4477;
-export const LAYERS = Object.freeze(['landmarks', 'habitat', 'flow']);
+export const LAYERS = Object.freeze(['landmarks', 'habitat', 'flow', 'transect']);
 export const DEFAULT_PRESET = Object.freeze({ version: PRESET_VERSION, mode: 'fitted', seed: FITTED_SEED, stage: 0, layers: [] });
 
 const clamp = (value, lower, upper) => Math.max(lower, Math.min(upper, value));
@@ -77,10 +77,13 @@ export function cleanPreset(data) {
   if (!data || data.version !== PRESET_VERSION || !['fitted', 'seeded'].includes(data.mode)
     || !Number.isInteger(data.seed) || data.seed < 0 || data.seed > 999999
     || typeof data.stage !== 'number' || !Number.isFinite(data.stage) || Math.abs(data.stage) > 0.28
-    || !Array.isArray(data.layers) || data.layers.some(layer => !LAYERS.includes(layer))) {
+    || !Array.isArray(data.layers) || data.layers.some(layer => !LAYERS.includes(layer))
+    || (data.placement !== undefined && !['clustered', 'independent'].includes(data.placement))) {
     throw new Error('Choose a valid Taitachugo version 1 preset.');
   }
-  return { version: PRESET_VERSION, mode: data.mode, seed: data.seed, stage: data.stage, layers: LAYERS.filter(layer => data.layers.includes(layer)) };
+  const preset = { version: PRESET_VERSION, mode: data.mode, seed: data.seed, stage: data.stage, layers: LAYERS.filter(layer => data.layers.includes(layer)) };
+  if (data.placement === 'independent') preset.placement = data.placement;
+  return preset;
 }
 
 export function createInlet(input = DEFAULT_PRESET) {
@@ -170,10 +173,19 @@ export function community(model) {
   const scatter = randomFrom(model.seed ^ 299);
   const roots = [];
   const occupied = new Set();
+  const independent = model.preset.placement === 'independent';
+  // Both proposal streams use the same draw count and share the full cluster bounds.
+  const bounds = groups.reduce(([minX, minY, maxX, maxY], [x, y, dx, dy]) => [
+    Math.min(minX, x - dx), Math.min(minY, y - dy), Math.max(maxX, x + dx), Math.max(maxY, y + dy),
+  ], [Infinity, Infinity, -Infinity, -Infinity]);
   for (let index = 0; index < 2200; index++) {
     const group = groups[index % groups.length];
-    const x = group[0] + group[2] * (scatter() + scatter() - 1);
-    const y = group[1] + group[3] * (scatter() + scatter() - 1);
+    const xDraw = scatter();
+    const xJitter = scatter();
+    const yDraw = scatter();
+    const yJitter = scatter();
+    const x = independent ? mix(bounds[0], bounds[2], xDraw) : group[0] + group[2] * (xDraw + xJitter - 1);
+    const y = independent ? mix(bounds[1], bounds[3], yDraw) : group[1] + group[3] * (yDraw + yJitter - 1);
     const point = onPlane(x, y);
     const elevation = model.bed(point.x, point.z);
     const light = scatter();
@@ -187,6 +199,34 @@ export function community(model) {
     roots.push({ ...point, elevation, ground, species, light, token: index + 1 });
   }
   return roots.sort((left, right) => right.z - left.z);
+}
+
+export function visitPlantStems(model, roots, visit) {
+  for (const root of roots) {
+    const { x, z, ground, species, token, light } = root;
+    const random = randomFrom(model.seed ^ (token * 39989));
+    const flooded = model.waterAt(x, z);
+    const waterline = project(x, z, model.stage);
+    const [baseX, baseY] = ground;
+    const scale = CAMERA.focal / (z + CAMERA.near);
+    const tall = (.15 + random() * (species === 'reed' ? .67 : .47)) * scale;
+    const lean = (random() - .44) * (species === 'reed' ? .24 : .85) * scale;
+    if (flooded && waterline[1] < baseY - tall) continue;
+    const stems = species === 'tussock' ? 11 : 4;
+    const base = flooded ? waterline : ground;
+    for (let stem = 0; stem < stems; stem++) {
+      const tip = [baseX + lean + (random() - .5) * (species === 'reed' ? .3 : 1.5) * tall,
+        baseY - tall * (.37 + random() * .93)];
+      const color = Math.floor(random() * 5);
+      if (tip[1] >= base[1]) continue;
+      const reflectionWidth = flooded ? .53 + .47 * random() : 0;
+      const width = .45 + random() * (species === 'reed' ? .75 : 1);
+      const opacity = .49 + random() * .5;
+      const seedHead = species === 'reed' && stem === 0 && tall > 42 && random() > .67;
+      const control = [baseX + (tip[0] - baseX) * (species === 'reed' ? .23 : .38), mix(base[1], tip[1], .95)];
+      visit({ species, token, light, base, control, tip, color, flooded, reflectionWidth, width, opacity, seedHead });
+    }
+  }
 }
 
 export function flowTracks(model) {

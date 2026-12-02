@@ -1,5 +1,6 @@
 import { CAMERA, DEFAULT_PRESET, FIRST_SCENE_SEED, FITTED_SEED, PRESET_VERSION, cleanPreset, createInlet } from './model.mjs';
 import { markReference, renderInlet } from './scene.mjs';
+import { FIELD_PROFILE, TRANSECT, measureTransect, showProfile, transectStats } from './transect.mjs';
 
 const field = id => document.getElementById(id);
 const form = field('settings');
@@ -15,6 +16,23 @@ const fittedCaption = 'Six landmarks register the baseline fit to the field phot
 const seededCaption = 'A synthetic inlet from the same viewpoint. The seed varies the banks, ridge, rock and vegetation.';
 let model = createInlet();
 let request = 0;
+let comparisonMode = 'fitted';
+
+const fieldStats = transectStats(FIELD_PROFILE);
+showProfile(field('field-profile'), FIELD_PROFILE);
+
+function updateTransect(result) {
+  const report = field('transect-report');
+  report.hidden = !result;
+  if (!result) return;
+  showProfile(field('model-profile'), result.profile);
+  const source = comparisonMode === 'seeded' ? 'Seed ' + model.seed : 'Fitted seed ' + model.seed;
+  const placement = model.preset.placement === 'independent' ? 'independent' : 'clustered';
+  const runs = count => count + ' reed ' + (count === 1 ? 'run' : 'runs');
+  field('transect-stats').textContent = source + ' · ' + placement + ' · ' + result.agreements + ' of ' + result.legible +
+    ' clear photo bins agree. Model has ' + runs(result.clumps) + ' and a longest open gap of ' + (result.longestGap * TRANSECT.binWidth) +
+    ' px. Photo has ' + runs(fieldStats.clumps) + ' and a longest open gap of ' + (fieldStats.longestGap * TRANSECT.binWidth) + ' px.';
+}
 
 function render() {
   cancelAnimationFrame(request);
@@ -22,31 +40,35 @@ function render() {
   const data = new FormData(form);
   const view = data.get('view');
   const isPhoto = view === 'photo';
-  const mode = view === 'seeded' ? 'seeded' : 'fitted';
+  if (!isPhoto) comparisonMode = view === 'seeded' ? 'seeded' : 'fitted';
+  const mode = comparisonMode;
   const nextSeed = seed.validity.valid ? seed.valueAsNumber : model.preset.seed;
   const layers = Array.from(form.querySelectorAll('[name=layer]:checked'), input => input.value);
-  model = createInlet({ version: PRESET_VERSION, mode, seed: nextSeed, stage: stage.valueAsNumber, layers });
+  model = createInlet({ version: PRESET_VERSION, mode, seed: nextSeed, stage: stage.valueAsNumber, layers, placement: data.get('placement') });
+  const landmarks = layers.includes('landmarks');
+  const transect = layers.includes('transect');
 
   // The native values remain in place when hidden by the photograph.
   stage.disabled = isPhoto;
-  seed.disabled = mode !== 'seeded';
+  seed.disabled = isPhoto || mode !== 'seeded';
   field('image-download').disabled = isPhoto;
   field('preset-download').disabled = isPhoto;
   for (const input of form.querySelectorAll('[name=layer]')) {
-    input.disabled = isPhoto && input.value !== 'landmarks';
+    input.disabled = isPhoto && !['landmarks', 'transect'].includes(input.value);
   }
   field('stage-value').value = model.stage === 0 ? '0.00' : model.stage.toFixed(2);
   scene.hidden = isPhoto;
   photo.hidden = !isPhoto;
-  photoMarks.hidden = !isPhoto || !model.preset.layers.includes('landmarks');
+  photoMarks.hidden = !isPhoto || (!landmarks && !transect);
   frameCaption.textContent = isPhoto ? photoCaption : mode === 'fitted' ? fittedCaption : seededCaption;
   field('stats').textContent = isPhoto ? '' : `Scene seed ${model.seed} · fixed field camera`;
   field('habitat-key').hidden = isPhoto || !model.preset.layers.includes('habitat');
   if (isPhoto) {
-    if (!photoMarks.hidden) markReference(photoMarks);
+    if (!photoMarks.hidden) markReference(photoMarks, { landmarks, transect });
+    updateTransect(transect ? measureTransect(model) : null);
   } else {
     scene.setAttribute('aria-label', mode === 'seeded' ? 'Seeded interpretation of a páramo inlet' : 'Reference-fitted reconstruction of the Taitachugo inlet');
-    renderInlet(scene, model);
+    updateTransect(renderInlet(scene, model));
   }
 }
 
@@ -93,6 +115,7 @@ field('preset-upload').addEventListener('change', async event => {
     if (file.size > 4096) throw new Error('Large preset');
     const preset = cleanPreset(JSON.parse(await file.text()));
     form.elements.view.value = preset.mode;
+    form.elements.placement.value = preset.placement ?? 'clustered';
     seed.value = preset.seed;
     stage.value = preset.stage;
     for (const input of form.querySelectorAll('[name=layer]')) input.checked = preset.layers.includes(input.value);
@@ -107,4 +130,7 @@ field('preset-upload').addEventListener('change', async event => {
 
 stage.value = DEFAULT_PRESET.stage;
 seed.value = FIRST_SCENE_SEED;
+if (new URLSearchParams(location.search).get('view') === 'transect') {
+  form.querySelector('[name=layer][value=transect]').checked = true;
+}
 render();
