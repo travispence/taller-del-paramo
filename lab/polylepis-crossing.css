@@ -1,0 +1,8 @@
+#mission {max-width:18em;text-align:right}
+#sight {position:absolute;left:50%;top:50%;width:8px;height:8px;border:2px solid ivory;border-radius:100%;box-shadow:0 0 2px 1px #282820;transform:translate(-50%,-50%);pointer-events:none}
+#feedback {position:absolute;bottom:18px;left:50%;transform:translateX(-50%);max-width:80%;text-align:center;color:white;background:#1b2924ed;border-radius:4px;padding:.42rem .75rem;pointer-events:none}
+#feedback:empty {display:none}
+.actions {display:flex;gap:.4rem;flex-wrap:wrap}
+kbd {font:inherit;color:#647168;margin-left:.1em}
+#rate {white-space:nowrap;color:#495d50}
+@media (max-width:700px),(any-pointer:coarse){#feedback{bottom:auto;top:.65rem;width:max-content}#help{font-size:.76rem}kbd{display:none}}

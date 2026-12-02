@@ -30,6 +30,11 @@ staticFile('/lab/polylepis.html', html);
 staticFile('/lab/polylepis-branching.html', html);
 staticFile('/lab/polylepis-forest.html', html);
 staticFile('/lab/polylepis-forest.css', css);
+staticFile('/lab/polylepis-crossing.html', html);
+staticFile('/lab/polylepis-crossing.css', css);
+for (const part of ['crossing', 'timber', 'physics']) staticFile('/lab/polylepis-' + part + '.mjs', js);
+route('/vendor/ammo/ammo.wasm.js', 'node_modules/three/examples/jsm/libs/ammo.wasm.js', js);
+route('/vendor/ammo/ammo.wasm.wasm', 'node_modules/three/examples/jsm/libs/ammo.wasm.wasm', 'application/wasm');
 staticFile('/lab/polylepis-workshop.css', css);
 staticFile('/experiments/polylepis/best.json', 'application/json');
 staticFile('/experiments/polylepis/renders/30/leaf-profiles.jpg', 'image/jpeg');
@@ -79,12 +84,12 @@ for (const example of examples) {
   for (const { url } of example.insects ?? []) assets.set(url, [url.slice(1), 'image/svg+xml']);
 }
 
-function send(res, code, contentType, body) {
+function send(res, code, contentType, body, wasm=false) {
   res.writeHead(code, {
     'Content-Type': contentType,
     'X-Content-Type-Options': 'nosniff',
     'Cache-Control': 'no-store',
-    'Content-Security-Policy': "default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'",
+    'Content-Security-Policy': (wasm ? "script-src 'self' 'wasm-unsafe-eval'; " : "") + "default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'",
   });
   res.end(body);
 }
@@ -131,7 +136,7 @@ createServer(async (req, res) => {
   if (req.method === 'GET' && assets.has(pathname)) {
     const [file, type] = assets.get(pathname);
     try {
-      send(res, 200, type, await readFile(new URL(file, import.meta.url)));
+      send(res, 200, type, await readFile(new URL(file, import.meta.url)), pathname === '/lab/polylepis-crossing.html');
     } catch (error) {
       console.error(error.message);
       send(res, 500, 'text/plain', 'Could not read this studio asset.');

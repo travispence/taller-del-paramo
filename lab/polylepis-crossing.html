@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/studio/icons.svg"><title>Ravine crossing · Taller del Páramo</title><link rel="stylesheet" href="polylepis-forest.css"><link rel="stylesheet" href="polylepis-crossing.css"></head>
+<body><header><div><a href="polylepis-forest.html?count=1000">← Polylepis forest</a><h1>Ravine crossing</h1></div><span id="mission">Cross the stream on fallen timber.</span></header>
+<main><canvas id="forest" tabindex="0" aria-label="Walk through the forest and cut timber"></canvas><span id="sight" aria-hidden="true"></span>
+<p id="loading" role="status">Growing the forest…</p>
+<div class="pad" aria-label="Walk"><button data-key="KeyW" aria-label="Forward">↑</button><button data-key="KeyA" aria-label="Left">←</button><button data-key="KeyS" aria-label="Backward">↓</button><button data-key="KeyD" aria-label="Right">→</button></div>
+<div id="feedback" role="status"></div></main>
+<footer><div class="actions"><button id="cut">Cut <kbd>E</kbd></button><button id="grab">Grab <kbd>G</kbd></button><button id="roll">Roll <kbd>R</kbd></button><button id="return">Return to bank</button></div>
+<button id="restart">Start over</button><span id="help">WASD to walk · Drag to look · Aim at wood, then cut</span><output id="rate"></output></footer>
+<script src="/vendor/ammo/ammo.wasm.js"></script><script type="module" src="polylepis-crossing.mjs"></script></body></html>

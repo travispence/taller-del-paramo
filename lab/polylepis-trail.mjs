@@ -20,7 +20,7 @@ export function woodMesh(tree, seed, climate, material, distant=false) {
   const positions=[], indices=[], uvs=[], cover=[], light=[];
   tree.axes.forEach((axis,index)=>{
     if (axis.points.length<2 || (distant && axis.order>2)) return;
-    const phase=random((seed>>>0)^Math.imul(index+1,0x92d68ca5))()*tau;
+    const phase=random((seed>>>0)^Math.imul((axis.sourceIndex??index)+1,0x92d68ca5))()*tau;
     const sides=distant ? 5 : axis.order<=1 ? 12 : axis.order===2 ? 8 : 4;
     const points=!distant && axis.order<3 ? axis.points : axis.points.filter((_,i,a)=>i%2===0 || i===a.length-1);
     const frames=surfaceFrames(points,points.map(xyz),xyz);
@@ -80,9 +80,9 @@ export function materials() {
   return {wood,canopy};
 }
 
-export function crownMesh(tree, settings, material, distant=false) {
+export function crownMesh(tree, settings, material, distant=false, lobes=crownLobes(tree,settings.seed,settings.age,settings.exposure,settings.stage)) {
   const positions=[], indices=[], uvs=[];
-  for(const lobe of crownLobes(tree,settings.seed,settings.age,settings.exposure,settings.stage)) {
+  for(const lobe of lobes) {
     const shoots=crownShoots(lobe);
     for(let i=0;i<shoots.length;i+=distant ? 4 : 1) {
       const shoot=shoots[i];

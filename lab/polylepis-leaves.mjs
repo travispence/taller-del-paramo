@@ -556,7 +556,7 @@ export function crownLobes(tree, seed, age = .68, exposure = .52, stage = 14) {
       // At stand distance a leafy twig reads as an uneven spray along wood.
       // Resolve its orientation from this actual twig in all camera bearings.
       const twig = stage >= 32 ? {direction, near: twigPoint(points,Math.max(.02,t-.28)).point} : null;
-      lobes.push({centre,r,field,twig,seed: Math.floor(rng()*0x7fffffff), point, shade:0});
+      lobes.push({axisIndex:i, at:t*(points.length-1), centre,r,field,twig,seed: Math.floor(rng()*0x7fffffff), point, shade:0});
     }
   });
   for (const lobe of lobes) {
