@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Boulder surfaces · Taller del Páramo</title>
+  <title>Rock generator · Taller del Páramo</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <header class="heading">
     <a href="../">← Algorithm laboratory</a>
-    <h1>Boulder surfaces</h1>
-    <p>A Cajas field study in fractured stone, lichen and moss</p>
+    <h1>Rock generator</h1>
+    <p>Build Cajas-inspired forms, then paint them with lichen and moss</p>
   </header>
   <main>
     <section class="study" aria-label="Interactive boulder study">
@@ -57,6 +57,15 @@
       <aside class="controls" aria-label="Boulder controls">
         <fieldset>
           <legend>Specimen</legend>
+          <div class="control-pair">
+            <label for="rock-shape">Rock shape</label>
+            <select id="rock-shape"><option>Loading shapes…</option></select>
+          </div>
+          <p class="surface-note" id="shape-note"></p>
+          <div class="control-pair" id="size-control" hidden>
+            <label for="rock-size">Longest side (m)</label>
+            <input id="rock-size" type="number" min=".08" max="16" step="any" inputmode="decimal">
+          </div>
           <div class="control-pair">
             <label for="habitat">Setting</label>
             <select id="habitat">
@@ -143,6 +152,7 @@
     </section>
     <section class="field">
       <h2>Field references</h2>
+      <p>Park geology includes volcanic tuffs and lavas, with glacial landforms and deposits. Crags and ledges here are procedural interpretations, not site recreations or identifications of photographed rocks. See the <a href="https://www.mdpi.com/2071-1050/14/5/3120">Cajas geosite study</a> and the <a href="https://www.ambiente.gob.ec/wp-content/uploads/downloads/2018/03/ACUERDO-001-ANEXO-PAQUE-NACIONAL-CAJAS.pdf#page=29">park management plan, geology section</a>.</p>
       <p>In Cajas woodland, pale faces sit beside green shelves and shaded recesses. The low rock at Taitachugo gives a shoreline silhouette. The model uses visual estimates for weathering, water and growth. Rock type and organisms are unconfirmed.</p>
       <div class="field-images">
         <figure>

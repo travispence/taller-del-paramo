@@ -14,6 +14,20 @@ export const ROCK_DEFAULTS = Object.freeze({
 });
 export const SHARED_ROCK_SUPPORT = Object.freeze({mode: 'shared-v1', coarse: 24, fine: 48});
 
+export const ROCK_SHAPES = Object.freeze({
+  boulder: Object.freeze({label:'Original jointed boulder', note:'The original workshop mesh and contact recipe.'}),
+  cobble: Object.freeze({label:'Stream cobble', size:.28, rounding:.88, jointDepth:.10, paint:'stream-boulder',
+    note:'Low, smoothed, asymmetrical pebble for stream margins and wet gravel bars.'}),
+  moraine: Object.freeze({label:'Moraine boulder', size:2.8, rounding:.62, jointDepth:.40, paint:'silver-mosaic',
+    note:'Blunt shoulders and a broad footprint for glacial debris and lake margins.'}),
+  crag: Object.freeze({label:'Jointed volcanic crag', size:5, rounding:.19, jointDepth:.68, paint:'exposed-ridge',
+    note:'Upright split blocks and slanted planes inspired by Cajas volcanic outcrops.'}),
+  tuff: Object.freeze({label:'Banded tuff ledge', size:3.6, rounding:.25, jointDepth:.56, paint:'mossy-crevice',
+    note:'A broad, shallow shelf with inclined bands. A visual interpretation, not a formation map.'}),
+  scree: Object.freeze({label:'Angular scree fragment', size:.65, rounding:.17, jointDepth:.35, paint:'exposed-ridge',
+    note:'A low broken wedge for debris below cliffs and beside trail cuts.'}),
+});
+
 const limit = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const mix = (a, b, t) => a + (b - a) * t;
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -131,6 +145,63 @@ function boulderPoint(direction, structure, options) {
   };
 }
 
+function shapedPoint(direction, params) {
+  const {shape, seed, rounding, jointDepth} = params;
+  const axes = {
+    cobble:[1.12,.48,.85], moraine:[1.13,.66,.89],
+    crag:[.69,1.28,.57], tuff:[1.36,.38,.79], scree:[1.03,.51,.71],
+  }[shape];
+  const [dx,dy,dz]=direction;
+  const vary = i => lattice(i,0,0,seed+312) - .5;
+  const yaw = vary(0) * 1.45, cos=Math.cos(yaw), sin=Math.sin(yaw);
+  const d = [dx*cos-dz*sin,dy,dx*sin+dz*cos];
+  const flatness = mix({cobble:2.7,moraine:4.6,crag:9.0,tuff:9.4,scree:6.1}[shape],1.95,rounding);
+  const radii = axes.map((v,i)=>v*(1+vary(i+1)*.29));
+  const radius = d.reduce((sum,v,i)=>sum+Math.abs(v/radii[i])**flatness,0)**(-1/flatness);
+  let [x,y,z] = d.map(v=>radius*v);
+  const p=[x,y,z], coarse=sample(p,2.14,seed+317)-.5, fine=sample(p,8.9,seed+321)-.5;
+  const split = (x + .21*z - vary(6)*.24) + coarse*.12;
+  const vein = y + x*(.12+vary(7)*.27) + z*.14 + coarse*.14;
+  const lip = 1-smooth(.014,.11,Math.abs(vein));
+  const fissure = 1-smooth(.019,.15,Math.abs(split));
+  let relief=.08*coarse+.024*fine, joint=lip*jointDepth, shoulder=0;
+  if(shape==='cobble') {
+    relief = coarse*.048 + fine*.010;
+    x += y*(.12+vary(5)*.22); z += .12*x*x*coarse;
+    joint *= .16;
+  } else if(shape==='moraine') {
+    relief += .040 * coarse - lip*.082*jointDepth;
+    x += y*.17; z *= 1+.12*x;
+    shoulder = lip*.44;
+  } else if(shape==='crag') {
+    const upper = smooth(-.21,.85,y);
+    const brace = smooth(-.38,.36,x);
+    x = x*(1-.22*upper) + y*(.18+vary(5)*.33);
+    y = y*(.81+.23*brace) - upper*.34*jointDepth*fissure;
+    relief += .052*fine - fissure*.18*jointDepth + lip*.017;
+    joint = jointDepth*Math.max(lip*.40,fissure);
+    shoulder = Math.max(fissure*.62,lip*.19);
+  } else if(shape==='tuff'){
+    const layer = Math.cos(vein*45 + coarse*2.6);
+    const erosion = smooth(.19,.82,sample([x,y*.48,z],3.4,seed+331));
+    const cut = smooth(.64,1,layer)*jointDepth*(.35+.65*erosion);
+    relief += (.022*layer-.059*cut)*(.25+.75*(1-Math.abs(dy)));
+    y += .087*x - cut*.019;
+    joint = cut;
+    shoulder = (layer*.5+.5)*.5;
+  } else {
+    const tip = smooth(-.45,.7,x);
+    y = y*(1-.70*tip) - tip*.20 + z*.18;
+    x += .25*y;
+    relief += .065*coarse+ .039*fine - .107*fissure*jointDepth;
+    joint = fissure*.62*jointDepth;
+    shoulder = lip*.30;
+  }
+  const xx=x+d[0]*relief, zz=z+d[2]*relief;
+  return {point:[xx*cos+zz*sin,y+d[1]*relief,-xx*sin+zz*cos],joint,shoulder,
+    edge:smooth(.1,.6,1-Math.max(...d.map(Math.abs)))};
+}
+
 // Cubemap face frames are right handed. Integer cube coordinates weld each
 // edge and corner before projection so normals and surface masks are continuous.
 const frames = [
@@ -189,6 +260,14 @@ function sampledRockGeometry(options) {
     rounding: parameter(options.rounding, 'rounding'),
     jointDepth: parameter(options.jointDepth, 'jointDepth'),
   };
+  const shape = options.shape ?? 'boulder';
+  if (!Object.hasOwn(ROCK_SHAPES, shape)) throw new RangeError('Unknown rock shape recipe');
+  if (shape !== 'boulder') {
+    params.shape = shape;
+    params.size = parameter(options.size ?? ROCK_SHAPES[shape].size, 'size', .08, 16);
+    params.rounding = parameter(options.rounding ?? ROCK_SHAPES[shape].rounding, 'rounding');
+    params.jointDepth = parameter(options.jointDepth ?? ROCK_SHAPES[shape].jointDepth, 'jointDepth');
+  }
   const n = params.resolution;
   const vertexCount = 6 * n * n + 2;
   const positions = new Float32Array(vertexCount * 3);
@@ -197,7 +276,7 @@ function sampledRockGeometry(options) {
   const shoulder = new Float32Array(vertexCount);
   const edge = new Float32Array(vertexCount);
   const welded = new Map();
-  const structure = makeStructure(params.seed);
+  const structure = params.shape ? null : makeStructure(params.seed);
   const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
   let vertex = 0, triangle = 0;
   const stride = 2 * n + 1;
@@ -209,7 +288,7 @@ function sampledRockGeometry(options) {
         const key = (cube[0] + n) * stride * stride + (cube[1] + n) * stride + cube[2] + n;
         if (!welded.has(key)) {
           welded.set(key, vertex);
-          const form = boulderPoint(norm(...cube), structure, params);
+          const form = params.shape ? shapedPoint(norm(...cube), params) : boulderPoint(norm(...cube), structure, params);
           positions.set(form.point, vertex * 3);
           for (let axis = 0; axis < 3; axis++) {
             const actual = positions[vertex * 3 + axis];
@@ -233,10 +312,19 @@ function sampledRockGeometry(options) {
       }
     }
   }
-  const ground = mix(min[1], max[1], 0.105);
+  const ground = mix(min[1], max[1], params.shape === 'cobble' ? .075 : .105);
+  if (params.shape) {
+    // Size refers to the longest axis of the final resting mesh.
+    const factor = params.size / Math.max(max[0]-min[0],max[1]-ground,max[2]-min[2]);
+    min.fill(Infinity);max.fill(-Infinity);
+    for(let i=0;i<positions.length;i+=3) for(let j=0;j<3;j++) {
+      positions[i+j] = j===1 ? Math.max(0,(positions[i+j]-ground)*factor) : positions[i+j]*factor;
+      min[j]=Math.min(min[j],positions[i+j]);max[j]=Math.max(max[j],positions[i+j]);
+    }
+  }
   const contact = {min: [Infinity, Infinity], max: [-Infinity, -Infinity]};
   for (let i = 0; i < positions.length; i += 3) {
-    positions[i + 1] = Math.max(0, positions[i + 1] - ground);
+    if (!params.shape) positions[i + 1] = Math.max(0, positions[i + 1] - ground);
     if (positions[i + 1] !== 0) continue;
     for (const [axis, value] of [positions[i], positions[i + 2]].entries()) {
       contact.min[axis] = Math.min(contact.min[axis], value);
@@ -244,7 +332,7 @@ function sampledRockGeometry(options) {
     }
   }
   min[1] = 0;
-  max[1] = Math.fround(max[1] - ground);
+  if (!params.shape) max[1] = Math.fround(max[1] - ground);
   const {normals, curvature} = surfaceVectors(positions, indices);
   return {
     version: ROCK_VERSION, params, positions, normals, indices,
@@ -311,6 +399,7 @@ export function generateRockGeometry(options = {}) {
 /** Compare the shape recipe used by the interactive preview and its worker. */
 export function rockGeometryMatches(geometry, options) {
   return Boolean(geometry) && (geometry.params.support ?? '') === (options.support ?? '')
+    && (geometry.params.shape ?? 'boulder') === (options.shape ?? 'boulder')
     && Object.entries(geometry.params).every(([key, value]) => value === options[key]);
 }
 
@@ -391,6 +480,13 @@ export function growRockSurface(geometry, options = {}) {
   const lichenFreq = layered ? recipe.colony * 2 ** (1.9 * (.5 - params.lichenSize)) : 0;
   const mossFreq = layered ? recipe.cushions * 2 ** (1.9 * (.5 - params.mossSize)) : 0;
   const {positions, normals, params: {seed}, bounds, fields} = geometry;
+  const shape = geometry.params.shape;
+  const normalized = shape ? 2.2/geometry.params.size : 1;
+  const lithology = shape ? {
+    cobble: [[49,57,60],[127,139,144]], moraine: [[64,67,67],[157,153,137]],
+    crag: [[44,51,59],[123,134,138]], tuff: [[91,76,61],[177,151,122]],
+    scree: [[51,54,56],[135,135,128]],
+  }[shape].map(c => pigment(...c)) : null;
   const shelterDirection = makeStructure(seed).shelter;
   const bare = new Float32Array(positions.length);
   const surface = new Float32Array(positions.length);
@@ -401,7 +497,7 @@ export function growRockSurface(geometry, options = {}) {
   for (let v = 0; v < count; v++) {
     const i = v * 3;
     const height = positions[i + 1] / bounds.max[1];
-    const p = [positions[i], positions[i + 1] - bounds.max[1] * 0.5, positions[i + 2]];
+    const p = [positions[i], positions[i + 1] - bounds.max[1] * 0.5, positions[i + 2]].map(value=>value*normalized);
     const n = normals.subarray(i, i + 3);
     const joint = fields.joint[v], shoulder = fields.shoulder[v], bend = fields.curvature[v];
     const crevice = limit(0.98 * joint + 0.49 * smooth(0.08, 0.64, -bend));
@@ -422,6 +518,13 @@ export function growRockSurface(geometry, options = {}) {
       rock = blend(palette.rock[0], palette.rock[1],
         limit(.18+.42*mineral+.25*veins+.19*grain+.14*grit-.26*moisture[v]-.22*crevice));
       rock = blend(rock, rind, shoulder*(.12+.19*veins));
+    }
+    if (lithology) {
+      const bands = shape === 'tuff'
+        ? .21*Math.cos((p[1]+p[0]*.12+p[2]*.14)*48+(mineral-.5)*2.4)
+        : .09*plume;
+      const mineralPaint = blend(lithology[0],lithology[1],limit(.16+.48*mineral+.32*grain+bands-.20*crevice));
+      rock = blend(rock,mineralPaint,shape==='tuff'?.76:.52);
     }
     bare.set(rock, i);
 

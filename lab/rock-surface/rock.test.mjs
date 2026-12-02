@@ -163,3 +163,35 @@ test('photo recipes vary paint without changing support and preserve the old rec
   assert.deepEqual(growRockSurface(geometry, silver), base);
   assert.throws(()=>growRockSurface(geometry,{surfaceStyle:'unknown'}),RangeError);
 });
+
+test('seeded shape families preserve nominal size, distinct silhouettes and shared support', () => {
+  const shapes = [['cobble', .28], ['moraine', 2.8], ['crag', 5], ['tuff', 3.6], ['scree', .65]];
+  const ratio = new Map();
+  function dims(g) { return g.bounds.max.map((v,i)=>v-g.bounds.min[i]); }
+  for (const [shape,size] of shapes) for (const seed of [4477,12913]) {
+    const opts = {shape,size,seed,support:SHARED_ROCK_SUPPORT.mode};
+    const coarse = generateRockGeometry({...opts,resolution:24});
+    const fine = generateRockGeometry({...opts,resolution:48});
+    assert.deepEqual(fine.positions.subarray(0,coarse.positions.length),coarse.positions);
+    assert.deepEqual(fine.bounds,coarse.bounds);
+    const [x,y,z] = dims(fine);
+    assert(Math.abs(Math.max(x,y,z)-size)<.000012);
+    assert.equal(fine.bounds.min[1],0);
+    assert(fine.normals.every(Number.isFinite));
+    assert(fine.fields.curvature.every(Number.isFinite));
+    assert(fine.contact.max.every((v,i)=>v>=fine.contact.min[i]));
+    ratio.set(shape,y/Math.max(x,z));
+    const rock = {geometry:coarse,ecology:growRockSurface(coarse,{surfaceStyle:'lake-edge'})};
+    const glb = encodeRockGLB(rock);
+    const v = new DataView(glb.buffer);
+    const json = JSON.parse(new TextDecoder().decode(glb.subarray(20,20+v.getUint32(12,true))));
+    assert.equal(json.asset.extras.parameters.shape,shape);
+    assert.equal(json.asset.extras.parameters.size,size);
+    assert.equal(json.asset.extras.parameters.surfaceStyle,'lake-edge');
+  }
+  assert(ratio.get('crag')>1 && ratio.get('tuff')<.45 && ratio.get('cobble')<.55);
+  const original = generateRock(sample);
+  assert.deepEqual(original,generateRock({...sample,shape:'boulder'}));
+  assert.throws(()=>generateRockGeometry({shape:'not-a-shape'}),RangeError);
+  assert.throws(()=>generateRockGeometry({shape:'tuff',size:0}),RangeError);
+});

@@ -121,3 +121,5 @@ output { font-variant-numeric: tabular-nums; }
 #texture-controls:disabled { opacity: .62; }
 .texture-references { margin-top: .85rem; }
 .texture-references img { object-fit: contain; background: #232b25; }
+
+#size-control[hidden] { display: none; }

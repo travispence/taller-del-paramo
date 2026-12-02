@@ -1,8 +1,43 @@
-# Boulder surfaces
+# Rock generator and Boulder Surfaces
 
 Open `/lab/rock-surface/` from the studio server or the static site. Compare draws two views of the same indexed 3D object, at the same camera and scale. Bare rock shows the form and weathered mineral tones. Surface adds lichen- and moss-like coverage. Masks expose the model’s intermediate fields. Camera angles and the seed are shareable through the URL.
 
 [Field observations, photo credits and research](research.md)
+
+## Rock forms
+
+**Rock shape** is independent of **Surface recipe**. Select the original
+boulder to reproduce the earlier contact study, or generate one of five
+new shapes with an adjustable longest side in metres:
+
+| Form | Default | Shape and use |
+|---|---:|---|
+| Stream cobble | 0.28 m | A smoothed, low mound for river margins and gravel bars. |
+| Moraine boulder | 2.8 m | A blunt, irregular block for glacial debris and lake shores. |
+| Jointed volcanic crag | 5.0 m | Upright jointed faces and a stepped crown, for ridge outcrops. |
+| Banded tuff ledge | 3.6 m | A shallow shelf with inclined bands, for eroded exposures. |
+| Angular scree fragment | 0.65 m | A split wedge for sparse scatter below an outcrop. |
+
+The new forms use seeded radial envelopes, asymmetric aspect ratios,
+and different edge and fracture treatments. All are single, closed meshes.
+They do not model true caves, detached slabs, or overhanging arches.
+Use the seed for variation, choose a size from 0.08 to 16 m, and change
+the paint without rebuilding the shape. Set lichen and moss cover to zero
+to export uncolonized stone. Layers are vertex colors, not reusable 2D maps.
+
+For Cajas use a few seeded variants with **Shared support**. Export
+resolution 24 for distant rocks or the base collision mesh; resolution 48
+adds visual samples on the exact same faces. Both share nominal size,
+anchor and transform. The previous walking-contact test is specific to
+the original boulders; no new in-game contact test has been performed.
+For an actual ridge, use several crag or ledge blocks with terrain rather
+than scaling one prop over the entire escarpment.
+
+Cajas exposures include andesitic and dacitic tuffs among other volcanic
+units; glaciation shaped the park’s landforms. That supports a volcanic
+crag as a regional default rather than labeling a photo as granite.
+The form dimensions and lithology palettes here are visual choices.
+[Park management plan, geology section](https://www.ambiente.gob.ec/wp-content/uploads/downloads/2018/03/ACUERDO-001-ANEXO-PAQUE-NACIONAL-CAJAS.pdf#page=29) · [Cajas geosite study](https://www.mdpi.com/2071-1050/14/5/3120)
 
 ## Two iterations
 
@@ -63,7 +98,7 @@ import {
 } from './lab/rock-surface/rock.mjs';
 
 const geometry = generateRockGeometry({
-  seed: 4477, resolution: 24, rounding: 0.44, jointDepth: 0.64,
+  seed: 4477, shape: 'moraine', size: 2.8, resolution: 24, support: 'shared-v1',
 });
 const ecology = growRockSurface(geometry, {
   surfaceStyle: 'silver-mosaic', dampness: 0.54, exposure: 0.56,
