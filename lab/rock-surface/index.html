@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boulder surfaces · Taller del Páramo</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="heading">
+    <a href="../">← Algorithm laboratory</a>
+    <h1>Boulder surfaces</h1>
+    <p>A Cajas field study in fractured stone, lichen and moss</p>
+  </header>
+  <main>
+    <section class="study" aria-label="Interactive boulder study">
+      <div class="workspace">
+        <div class="view-tools">
+          <fieldset class="view-switch">
+            <legend class="sr-only">Boulder view</legend>
+            <label><input type="radio" name="view" value="compare" checked><span>Compare</span></label>
+            <label><input type="radio" name="view" value="bare"><span>Bare rock</span></label>
+            <label><input type="radio" name="view" value="surface"><span>Surface</span></label>
+            <label><input type="radio" name="view" value="mask"><span>Masks</span></label>
+          </fieldset>
+          <div class="mask-control" id="mask-control" hidden>
+            <label class="sr-only" for="mask">Inspect mask</label>
+            <select id="mask">
+              <option value="shape">Unpainted shape</option>
+              <option value="joint">Joint recesses</option>
+              <option value="curvature">Signed curvature</option>
+              <option value="moisture">Moisture</option>
+              <option value="exposure">Exposure</option>
+              <option value="lichen">Lichen</option>
+              <option value="moss">Moss</option>
+            </select>
+          </div>
+        </div>
+        <div class="viewer" id="viewer" data-view="compare">
+          <canvas id="specimen" role="img" aria-label="Two renderings of the same boulder" aria-describedby="figure-detail orbit-hint">Interactive 3D boulder comparison. Camera controls and field notes are available below the viewer.</canvas>
+          <div class="plates" aria-hidden="true">
+            <div class="plate"><span id="plate-left">Bare rock</span></div>
+            <div class="plate"><span id="plate-right">Lichen and moss</span></div>
+          </div>
+          <p class="viewer-message" id="viewer-message" role="status">Building boulder…</p>
+        </div>
+        <div class="caption">
+          <p id="figure-detail">The two panels share the same 3D geometry, light and camera.</p>
+          <p id="orbit-hint">Drag to orbit. Angle controls are under Camera.</p>
+        </div>
+        <div class="mask-key" id="mask-key" hidden aria-label="Displayed mask legend">
+          <span id="mask-low">Low</span>
+          <span class="mask-ramp" aria-hidden="true"></span>
+          <span id="mask-high">High</span>
+        </div>
+      </div>
+      <aside class="controls" aria-label="Boulder controls">
+        <fieldset>
+          <legend>Specimen</legend>
+          <div class="control-pair">
+            <label for="habitat">Setting</label>
+            <select id="habitat">
+              <option value="woodland">Woodland ledge</option>
+              <option value="shore">Lake margin</option>
+              <option value="open">Open páramo</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+          <div class="seed-row">
+            <div class="control-pair">
+              <label for="seed">Seed</label>
+              <input type="number" id="seed" inputmode="numeric" min="0" max="4294967295" step="1" value="4477">
+            </div>
+            <button id="next" type="button">Next seed</button>
+          </div>
+        </fieldset>
+        <details id="tuning">
+          <summary>Shape and surface</summary>
+          <label for="rounding">Edge rounding <output id="rounding-value" for="rounding">44%</output></label>
+          <input id="rounding" type="range" min="0" max="100" value="44">
+          <label for="jointDepth">Joint depth <output id="jointDepth-value" for="jointDepth">64%</output></label>
+          <input id="jointDepth" type="range" min="0" max="100" value="64">
+          <label for="dampness">Dampness <output id="dampness-value" for="dampness">54%</output></label>
+          <input id="dampness" type="range" min="0" max="100" value="54">
+          <label for="exposure">Exposure <output id="exposure-value" for="exposure">56%</output></label>
+          <input id="exposure" type="range" min="0" max="100" value="56">
+          <div class="control-pair resolution-control">
+            <label for="resolution">Mesh resolution</label>
+            <select id="resolution">
+              <option value="24">24 · coarse</option>
+              <option value="48">48 · medium</option>
+              <option value="64" selected>64 · fine</option>
+              <option value="80">80 · extra fine</option>
+            </select>
+          </div>
+        </details>
+        <details id="camera-settings">
+          <summary>Camera</summary>
+          <label for="azimuth">Azimuth <output id="azimuth-value" for="azimuth">40°</output></label>
+          <input id="azimuth" type="range" min="0" max="360" value="40">
+          <label for="elevation">Elevation <output id="elevation-value" for="elevation">17°</output></label>
+          <input id="elevation" type="range" min="-10" max="75" value="17">
+          <button id="reset-camera" type="button">Reset camera</button>
+        </details>
+        <div class="result">
+          <output id="mesh-stats" aria-live="polite"></output>
+          <button type="button" id="download" class="download" disabled>Download surface GLB</button>
+          <p id="export-status" role="status"></p>
+        </div>
+      </aside>
+    </section>
+    <section class="field">
+      <h2>Field references</h2>
+      <p>In Cajas woodland, pale faces sit beside green shelves and shaded recesses. The low rock at Taitachugo gives a shoreline silhouette. The model uses visual estimates for weathering, water and growth. Rock type and organisms are unconfirmed.</p>
+      <div class="field-images">
+        <figure>
+          <a href="../../examples/photo-scenes/woodland-tunnel/reference.webp"><img src="../../examples/photo-scenes/woodland-tunnel/reference.webp" alt="Polylepis woodland over a path with a pale rock face and green patches on lower rocks" loading="lazy"></a>
+          <figcaption>Woodland tunnel · Travis Pence</figcaption>
+        </figure>
+        <figure>
+          <a href="../../examples/photo-scenes/taitachugo-inlet/reference.webp"><img src="../../examples/photo-scenes/taitachugo-inlet/reference.webp" alt="A low rock breaks the surface of a lake inlet near reeds" loading="lazy"></a>
+          <figcaption>Taitachugo inlet · Travis Pence</figcaption>
+        </figure>
+      </div>
+      <details>
+        <summary>Exercises and model limits</summary>
+        <ol>
+          <li>Keep the seed and camera fixed. Inspect Joint recesses, then change joint depth and compare the affected ledges in Bare rock.</li>
+          <li>Keep the geometry fixed. Switch from Open páramo to Woodland ledge and compare the Moisture and Moss masks around the joints.</li>
+          <li>Compare Coarse with Fine at the same seed. Look for lost narrow cuts and patch edges, then try a second seed.</li>
+        </ol>
+        <p>The mesh uses radial sampling and a continuous outer shell. Overhangs that fold back along a ray, detached slabs, true water flow, species distributions and substrate chemistry sit outside this model. The photographs guide the appearance and have no blanket reuse license.</p>
+        <p><a href="https://doi.org/10.1017/S0024282991000397">Lichen patch study</a> · <a href="https://researchportal.ulisboa.pt/en/publications/microhabitat-effects-on-bryophyte-species-richness-and-community-/">Bryophyte microhabitats</a> · <a href="https://www.mdpi.com/2071-1050/14/5/3120">Cajas geosite inventory</a></p>
+      </details>
+    </section>
+  </main>
+  <script type="module" src="./view.mjs"></script>
+</body>
+</html>

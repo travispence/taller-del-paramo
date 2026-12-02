@@ -1,0 +1,107 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {generateRock, generateRockGeometry, growRockSurface, rockColors, ROCK_VERSION} from './rock.mjs';
+import {encodeRockGLB} from './export.mjs';
+
+const sample = {seed: 4477, resolution: 19};
+const first = generateRock(sample);
+
+test('a seed and recipe recreate the indexed mesh, ecology and GLB', () => {
+  const again = generateRock(sample);
+  assert.deepEqual(first, again);
+  assert.deepEqual(encodeRockGLB(first), encodeRockGLB(again));
+  const variant = generateRock({...sample, seed: 4478});
+  assert.notDeepEqual(first.geometry.positions, variant.geometry.positions);
+  assert.notDeepEqual(first.ecology.surface, variant.ecology.surface);
+});
+
+test('geometry is a closed, outward-wound manifold with unit normals and a level anchor', () => {
+  const {positions, normals, indices, bounds, fields} = first.geometry;
+  const n = sample.resolution;
+  assert.equal(positions.length / 3, 6 * n * n + 2);
+  assert.equal(indices.length / 3, 12 * n * n);
+  assert.equal(bounds.min[1], 0);
+  let minY = Infinity, volume = 0, contactPoints = 0;
+  for (let i = 0; i < positions.length; i += 3) {
+    const p = positions.subarray(i, i + 3), normal = normals.subarray(i, i + 3);
+    minY = Math.min(minY, p[1]);
+    if (p[1] === 0) contactPoints++;
+    assert.ok(p.every((part, j) => part >= bounds.min[j] && part <= bounds.max[j]));
+    assert.ok(Math.abs(Math.hypot(...normal) - 1) < 1e-6);
+  }
+  assert.equal(minY, 0);
+  assert.ok(contactPoints > 3);
+  const edges = new Map();
+  for (let i = 0; i < indices.length; i += 3) {
+    const a = indices[i], b = indices[i + 1], c = indices[i + 2];
+    assert.ok(Math.max(a, b, c) < positions.length / 3 && a !== b && a !== c && b !== c);
+    for (const [u, v] of [[a, b], [b, c], [c, a]]) {
+      const key = Math.min(u, v) * (positions.length / 3) + Math.max(u, v);
+      const edge = edges.get(key) ?? {uses: 0, orientation: 0};
+      edges.set(key, {uses: edge.uses + 1, orientation: edge.orientation + Math.sign(v - u)});
+    }
+    const [ax, ay, az] = positions.subarray(a * 3, a * 3 + 3);
+    const [bx, by, bz] = positions.subarray(b * 3, b * 3 + 3);
+    const [cx, cy, cz] = positions.subarray(c * 3, c * 3 + 3);
+    const ab = [bx - ax, by - ay, bz - az], ac = [cx - ax, cy - ay, cz - az];
+    const area = Math.hypot(ab[1] * ac[2] - ab[2] * ac[1], ab[2] * ac[0] - ab[0] * ac[2], ab[0] * ac[1] - ab[1] * ac[0]) / 2;
+    assert.ok(area > 1e-9);
+    volume += ax * (by * cz - bz * cy) + ay * (bz * cx - bx * cz) + az * (bx * cy - by * cx);
+  }
+  assert.ok([...edges.values()].every(edge => edge.uses === 2 && edge.orientation === 0));
+  assert.ok(volume > 0);
+  assert.ok(fields.curvature.some(value => value < -0.05));
+  assert.ok(fields.curvature.some(value => value > 0.05));
+});
+
+test('joint recesses affect geometry and ecological settings preserve it', () => {
+  const {geometry} = first;
+  const plain = generateRockGeometry({...sample, jointDepth: 0});
+  assert.ok(plain.fields.joint.every(value => value === 0));
+  assert.ok(geometry.fields.joint.some(value => value > 0.4));
+  assert.notDeepEqual(geometry.positions, plain.positions);
+  const raw = geometry.positions.slice();
+  const dry = growRockSurface(geometry, {dampness: 0.15, exposure: 0.9});
+  const wet = growRockSurface(geometry, {dampness: 0.9, exposure: 0.4});
+  assert.deepEqual(geometry.positions, raw);
+  assert.ok(wet.metrics.mossMean > dry.metrics.mossMean + 0.10);
+  assert.notDeepEqual(wet.surface, dry.surface);
+  for (const array of Object.values(wet.fields)) assert.ok(array.every(value => value >= 0 && value <= 1));
+  assert.ok(wet.bare.every(value => value >= 0 && value <= 1));
+  assert.ok(wet.surface.every(value => value >= 0 && value <= 1));
+  assert.throws(() => generateRockGeometry({resolution: 97}), RangeError);
+  assert.throws(() => generateRockGeometry({seed: -1}), RangeError);
+  assert.throws(() => rockColors(first, 'constructor'), RangeError);
+});
+
+test('a coarse export retains the specimen bounds and broad surface signal', () => {
+  const coarse = generateRock({...sample, resolution: 24});
+  const fine = generateRock({...sample, resolution: 64});
+  for (const key of ['min', 'max']) {
+    assert.ok(coarse.geometry.bounds[key].every((value, axis) => Math.abs(value - fine.geometry.bounds[key][axis]) < 0.09));
+  }
+  assert.ok(Math.abs(coarse.ecology.metrics.mossMean - fine.ecology.metrics.mossMean) < 0.07);
+  assert.ok(Math.abs(coarse.ecology.metrics.lichenMean - fine.ecology.metrics.lichenMean) < 0.04);
+  assert.ok(encodeRockGLB(coarse).byteLength < encodeRockGLB(fine).byteLength * 0.15);
+});
+
+test('GLB imports with positions, normals, colors, indices and an exact recipe', async () => {
+  for (const mode of ['surface', 'bare', 'joint']) {
+    const bytes = encodeRockGLB(first, mode);
+    const header = new DataView(bytes.buffer);
+    assert.equal(header.getUint32(0, true), 0x46546c67);
+    assert.equal(header.getUint32(4, true), 2);
+    assert.equal(header.getUint32(8, true), bytes.byteLength);
+    const {asset, scene} = await new GLTFLoader().parseAsync(bytes.buffer, '');
+    const mesh = scene.children[0];
+    assert.deepEqual(mesh.geometry.attributes.position.array, first.geometry.positions);
+    assert.deepEqual(mesh.geometry.attributes.normal.array, first.geometry.normals);
+    assert.deepEqual(mesh.geometry.attributes.color.array, rockColors(first, mode));
+    assert.deepEqual(mesh.geometry.index.array, first.geometry.indices);
+    assert.equal(asset.extras.generatorVersion, ROCK_VERSION);
+    assert.equal(asset.extras.surface, mode);
+    assert.match(asset.extras.rights, /No blanket reuse license/);
+    assert.deepEqual(asset.extras.parameters, {...first.geometry.params, ...first.ecology.params});
+  }
+});
