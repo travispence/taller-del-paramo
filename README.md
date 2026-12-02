@@ -16,7 +16,7 @@ The [online plant growth studio](https://travispence.github.io/taller-del-paramo
 
 ## Algorithm laboratory
 
-Explore [interactive algorithm studies](lab/index.html) ([GitHub Pages](https://travispence.github.io/taller-del-paramo/lab/)) and the [research roadmap](lab/README.md). The studies are teaching prototypes, not validated botanical models.
+Explore [interactive algorithm studies](lab/index.html) ([GitHub Pages](https://travispence.github.io/taller-del-paramo/lab/)) and the [research roadmap](lab/README.md). The [illustrated learning guide](lab/learn.html) explains graphics fundamentals and all 19 studies; it is also linked from the collection and local studio. The studies are teaching prototypes, not validated botanical models.
 
 ## Open the studio
 

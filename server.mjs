@@ -23,6 +23,13 @@ const js = 'text/javascript; charset=utf-8';
 const css = 'text/css; charset=utf-8';
 const html = 'text/html; charset=utf-8';
 route('/', 'studio/index.html', html);
+route('/lab/', 'lab/index.html', html);
+staticFile('/lab/index.html', html);
+staticFile('/lab/learn.html', html);
+staticFile('/lab/lab.mjs', js);
+staticFile('/lab/experiments.mjs', js);
+staticFile('/plant-studio.html', html);
+staticFile('/plant-studio.js', js);
 staticFile('/studio/styles.css', css);
 staticFile('/studio/icons.svg', 'image/svg+xml');
 for (const module of ['app', 'scenes', 'svg', 'nature-scenes', 'photo-scenes', 'dem-scene',
@@ -98,7 +105,7 @@ createServer(async (req, res) => {
     return;
   }
 
-  if (req.method === 'GET' && (pathname === tealPath || pathname === bearPath)) {
+  if (req.method === 'GET' && (pathname === tealPath || pathname === bearPath || pathname === '/lab')) {
     res.writeHead(308, { Location: `${pathname}/${search}` });
     res.end();
     return;
