@@ -6,6 +6,12 @@ Open `lab/index.html` through GitHub Pages or any local static HTTP server. No b
 
 Open the [field study](polylepis.html) to rotate a seeded tree, inspect its wood and leaves, or view it among neighboring trees. The [original branching experiment](polylepis-branching.html) compares the fork generator with attraction-guided branching on the same trunk. [Field photographs, experiments and render history](../experiments/polylepis/iteration-log.md) · [Taxonomic comparison for Ecuador](../experiments/polylepis/references/ecuador-species.md)
 
+## Observation-driven studies
+
+Start with a photograph in the [Field Notebook](field-notebook/) or [record a new local observation](field-notebook/local/). Follow a landmark into the [Taitachugo reconstruction](inlet/), or study how a [jointed rock](rock-surface/) carries surface cover at close range and appears in the inlet. The [Toreadora drainage study](drainage/) uses a fixed window of the 40 m DEM. The [Estrellascocha Puya](../experiments/puya/) and [terminal spray comparison](../experiments/polylepis/terminal-forks.md) hold cameras and seeds fixed for shape review.
+
+See the [research record](research/manager.md) for selections and open questions, the [capability inventory](research/capabilities.md) for the 19 original study implementations and the [asset handoff](research/asset-handoff.md) for revision-specific downstream contracts.
+
 ## Learning guide
 
 Read [Field guide to procedural worlds](learn.html) for graphics foundations, math intuition, exercises and all 19 experiment explanations. It is ordinary HTML, works offline via the local HTTP server, and uses stable experiment IDs. When adding or changing a study, keep its corresponding lesson, limits, research link and exercise synchronized. Use `npm start` and open `/lab/learn.html` or `/lab/`.

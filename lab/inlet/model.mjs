@@ -1,3 +1,6 @@
+import { random as randomFrom } from '../../scripts/seeded-random.mjs';
+export { randomFrom };
+
 export const CAMERA = Object.freeze({ width: 960, height: 540, x: 480, horizon: 101, focal: 690, eye: 3.2, near: 5 });
 export const PRESET_VERSION = 1;
 export const FITTED_SEED = 483;
@@ -7,16 +10,6 @@ export const DEFAULT_PRESET = Object.freeze({ version: PRESET_VERSION, mode: 'fi
 
 const clamp = (value, lower, upper) => Math.max(lower, Math.min(upper, value));
 export const mix = (from, to, t) => from + (to - from) * t;
-export function randomFrom(seed) {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let sample = Math.imul(state ^ (state >>> 15), state | 1);
-    sample ^= sample + Math.imul(sample ^ (sample >>> 7), sample | 61);
-    return ((sample ^ (sample >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 export function project(x, z, elevation = 0) {
   const scale = CAMERA.focal / (z + CAMERA.near);
   return [CAMERA.x + scale * x, CAMERA.horizon + scale * (CAMERA.eye - elevation)];

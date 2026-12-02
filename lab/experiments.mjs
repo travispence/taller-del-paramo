@@ -1,3 +1,6 @@
+import { random as seeded } from '../scripts/seeded-random.mjs';
+export { seeded };
+
 export const experiments = [
   {
     "id": "colonization",
@@ -247,7 +250,6 @@ export const experiments = [
     "application": "Puya rosettes and composite flower heads"
   }
 ];
-export function seeded(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
 function colonize(points,steps,radius,{root=[400,430],obstacle=null,spacing=0}={}){
  let nodes=[{x:root[0],y:root[1],p:-1}],targets=points.map(p=>p.slice());
  for(let step=0;step<steps&&targets.length&&nodes.length<1500;step++){

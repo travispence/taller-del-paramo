@@ -5,20 +5,11 @@
 // The output is a flat-coloured triangle mesh in metres, Y up: each triangle
 // takes the colour of its last vertex. toGLB writes it as a glTF binary.
 
+import { random } from './seeded-random.mjs';
+export { random };
+
 // A module is a symbol with parameters, written m('F', 0.1) for F(0.1).
 export const m = (s, ...p) => ({s, p});
-
-// Seeded random numbers (mulberry32), so a model is the same on every build.
-export function random(seed) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6D2B79F5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 // Productions map a symbol to (params, rng) => successor modules, or null to
 // leave the module unchanged. Conditions and stochastic choices live inside

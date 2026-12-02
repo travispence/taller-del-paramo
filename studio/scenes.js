@@ -1,3 +1,4 @@
+import { rangedRandom as seededRandom } from '../scripts/seeded-random.mjs';
 import { demScenes } from './dem-scene.js';
 import { natureScenes } from './nature-scenes.js';
 import { photoScenes } from './photo-scenes.js';
@@ -44,18 +45,6 @@ const waterMotion = `
   .seeded-ripple { animation: seeded-ripple var(--time) ease-out var(--delay) 3; }
   .seeded-spray { animation: seeded-spray var(--time) ease-out var(--delay) 3; }
 }`;
-
-function seededRandom(seed) {
-  // Mulberry32 keeps SVG geometry and timing repeatable for a given seed.
-  let state = seed >>> 0;
-  return (min, max) => {
-    state = (state + 0x6D2B79F5) >>> 0;
-    let n = Math.imul(state ^ (state >>> 15), state | 1);
-    n ^= n + Math.imul(n ^ (n >>> 7), n | 61);
-    const unit = ((n ^ (n >>> 14)) >>> 0) / 4294967296;
-    return min + unit * (max - min);
-  };
-}
 
 function varyPlants(root, selector, random, options) {
   const { shift, scale, motionStrength = 0, variants = [] } = options;

@@ -10,6 +10,16 @@ A local field-art studio for the plants, wildlife and landscapes of the Ecuadori
 
 [Explore the plants, insects, landscapes, built environment and animated Andean teal on GitHub Pages](https://travispence.github.io/taller-del-paramo/).
 
+## Work from a field observation
+
+Open the [Field Notebook](https://travispence.github.io/taller-del-paramo/lab/field-notebook/) to compare the Taitachugo inlet, an Estrellascocha Puya and a Polylepis woodland with their artwork. Switch on landmarks to see which features constrain each reconstruction. To start from your own hike, [create a local observation](https://travispence.github.io/taller-del-paramo/lab/field-notebook/local/), mark a point on the photo and save the notes as JSON. Reopen the record and reattach the original photo on another device.
+
+- **Shore and stream.** Vary the water level in the [Taitachugo inlet reconstruction](lab/inlet/), then trace contributing land area on the [40 m Toreadora elevation grid](lab/drainage/). The inlet is fitted to a photograph. The drainage study uses the workshop's geographic terrain and lake cells.
+- **Stone and plants.** Compare a bare and overgrown [seeded boulder](lab/rock-surface/), turn a [Polylepis specimen](lab/polylepis.html), or examine two [woolly Puya heads](experiments/puya/) beside the field crop.
+- **Wildlife contact.** Choose **Land on water** in the [Andean teal viewer](examples/wildlife/andean-teal/) to scrub through the first foot contact, expanding rings and transition to swimming.
+
+The [research record](lab/research/manager.md) tracks accepted and rejected trials, [current capabilities](lab/research/capabilities.md) and [asset handoff to Cajas Expedition](lab/research/asset-handoff.md).
+
 [Oso de anteojos and the flowering puya](https://travispence.github.io/taller-del-paramo/examples/wildlife/spectacled-bear-puya/) opens a standalone 22-second encounter. Drag to orbit, switch between encounter, face and side views, or scrub to watch the bear grip, break and eat the flowering puya.
 
 The [online plant growth studio](https://travispence.github.io/taller-del-paramo/plant-studio.html) lets you regrow all 21 models and save settings in your browser. Its [algorithm overview](https://travispence.github.io/taller-del-paramo/plant-studio.html#algorithm) explains spiral growth, branching and mesh generation.

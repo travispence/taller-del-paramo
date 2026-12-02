@@ -1,3 +1,5 @@
+export { rangedRandom as seededRandom } from '../scripts/seeded-random.mjs';
+
 // Renders a landscape view from the Cajas DEM as layered screenprint strips, then plants it.
 // DOM-free: the build script uses it in Node and the scene recipe uses it in the browser.
 
@@ -474,17 +476,6 @@ export function compassName(heading) {
 }
 
 export const geometry = { HORIZON };
-
-// Mulberry32, the same generator the Workbench uses, so the build and the browser agree per seed.
-export function seededRandom(seed) {
-  let state = seed >>> 0;
-  return (min, max) => {
-    state = (state + 0x6D2B79F5) >>> 0;
-    let n = Math.imul(state ^ (state >>> 15), state | 1);
-    n ^= n + Math.imul(n ^ (n >>> 7), n | 61);
-    return min + (((n ^ (n >>> 14)) >>> 0) / 4294967296) * (max - min);
-  };
-}
 
 export const demMotion = `
 @keyframes dem-gust {

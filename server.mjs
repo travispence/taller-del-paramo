@@ -26,6 +26,22 @@ route('/', 'studio/index.html', html);
 route('/lab/', 'lab/index.html', html);
 staticFile('/lab/index.html', html);
 staticFile('/lab/learn.html', html);
+const researchPages = {
+  '/lab/field-notebook': ['notebook.css', 'notebook.mjs', 'records.mjs', 'comparison.mjs'],
+  '/lab/field-notebook/local': ['intake.mjs', 'observation.mjs', 'intake.css'],
+  '/lab/drainage': ['drainage.css', 'routing.mjs', 'study.mjs', 'study.md',
+    'evidence/accumulation-desktop.jpg', 'evidence/directions-desktop.jpg', 'evidence/accumulation-phone.jpg'],
+  '/lab/inlet': ['study.css', 'ui.mjs', 'scene.mjs', 'model.mjs', 'preset-v1.json', 'notebook-fitted-v1-483.webp'],
+  '/lab/rock-surface': ['styles.css', 'view.mjs', 'rock.mjs', 'rock.worker.mjs', 'export.mjs'],
+  '/experiments/puya': ['preview.css', 'viewer.mjs', 'render.mjs', 'preset.mjs', 'notebook-estrellascocha-wool-v1-2611.webp'],
+};
+const researchTypes = { css, mjs: js, json: 'application/json', md: 'text/plain; charset=utf-8', jpg: 'image/jpeg', webp: 'image/webp' };
+staticFile('/CREDITS.md', researchTypes.md);
+for (const [path, files] of Object.entries(researchPages)) {
+  route(path + '/', path.slice(1) + '/index.html', html);
+  staticFile(path + '/index.html', html);
+  for (const file of files) staticFile(path + '/' + file, researchTypes[file.split('.').pop()]);
+}
 staticFile('/lab/polylepis.html', html);
 staticFile('/lab/polylepis-branching.html', html);
 staticFile('/lab/polylepis-forest.html', html);
@@ -58,7 +74,7 @@ for (const module of ['app', 'scenes', 'svg', 'nature-scenes', 'photo-scenes', '
   'dem-render', 'weather-scenes', 'colibri-art', 'model-view', 'plant-growth']) {
   staticFile(`/studio/${module}.js`, js);
 }
-for (const module of ['plant_lsystem3d', 'plant_lsystem3d_plants']) {
+for (const module of ['plant_lsystem3d', 'plant_lsystem3d_plants', 'seeded-random']) {
   staticFile(`/scripts/${module}.mjs`, js);
 }
 for (const module of ['three.core.js', 'three.module.js']) {
@@ -70,10 +86,11 @@ staticFile('/examples/dem-scenes/cajas/terrain.json', 'application/json');
 staticFile(`${bearPath}/encounter.js`, js);
 route(`${bearPath}/`, `${bearPath.slice(1)}/index.html`, html);
 route(`${tealPath}/`, `${tealPath.slice(1)}/index.html`, html);
-for (const module of ['preview', 'preview-water', 'read-model']) {
+for (const module of ['preview', 'preview-water', 'landing', 'read-model']) {
   staticFile(`${tealPath}/${module}.js`, js);
 }
 staticFile(`${tealPath}/preview.css`, css);
+staticFile(`${tealPath}/landing-study.webp`, 'image/webp');
 staticFile(`${tealPath}/andean-teal.glb`, 'model/gltf-binary');
 
 for (const example of examples) {
@@ -127,7 +144,7 @@ createServer(async (req, res) => {
     return;
   }
 
-  if (req.method === 'GET' && (pathname === tealPath || pathname === bearPath || pathname === '/lab')) {
+  if (req.method === 'GET' && (pathname === tealPath || pathname === bearPath || pathname === '/lab' || Object.hasOwn(researchPages, pathname))) {
     res.writeHead(308, { Location: `${pathname}/${search}` });
     res.end();
     return;
