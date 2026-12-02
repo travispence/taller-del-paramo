@@ -73,17 +73,13 @@
             </div>
             <button id="next" type="button">Next seed</button>
           </div>
+          <div class="control-pair geometry-control">
+            <label class="support-toggle"><input type="checkbox" id="support" aria-controls="resolution"> Shared support for both tiers</label>
+            <a id="contact-link" href="#walk-contact" hidden>Walk-contact results</a>
+          </div>
         </fieldset>
         <details id="tuning">
           <summary>Shape and surface</summary>
-          <label for="rounding">Edge rounding <output id="rounding-value" for="rounding">44%</output></label>
-          <input id="rounding" type="range" min="0" max="100" value="44">
-          <label for="jointDepth">Joint depth <output id="jointDepth-value" for="jointDepth">64%</output></label>
-          <input id="jointDepth" type="range" min="0" max="100" value="64">
-          <label for="dampness">Dampness <output id="dampness-value" for="dampness">54%</output></label>
-          <input id="dampness" type="range" min="0" max="100" value="54">
-          <label for="exposure">Exposure <output id="exposure-value" for="exposure">56%</output></label>
-          <input id="exposure" type="range" min="0" max="100" value="56">
           <div class="control-pair resolution-control">
             <label for="resolution">Mesh resolution</label>
             <select id="resolution">
@@ -93,6 +89,14 @@
               <option value="80">80 · extra fine</option>
             </select>
           </div>
+          <label for="rounding">Edge rounding <output id="rounding-value" for="rounding">44%</output></label>
+          <input id="rounding" type="range" min="0" max="100" value="44">
+          <label for="jointDepth">Joint depth <output id="jointDepth-value" for="jointDepth">64%</output></label>
+          <input id="jointDepth" type="range" min="0" max="100" value="64">
+          <label for="dampness">Dampness <output id="dampness-value" for="dampness">54%</output></label>
+          <input id="dampness" type="range" min="0" max="100" value="54">
+          <label for="exposure">Exposure <output id="exposure-value" for="exposure">56%</output></label>
+          <input id="exposure" type="range" min="0" max="100" value="56">
         </details>
         <details id="camera-settings">
           <summary>Camera</summary>
@@ -108,6 +112,15 @@
           <p id="export-status" role="status"></p>
         </div>
       </aside>
+    </section>
+    <section class="field contact-results" aria-label="Walk-contact results">
+      <details id="walk-contact">
+        <summary>Walk-contact test</summary>
+        <p>Shared support holds the shape and silhouette fixed. The fine surface samples more color and shading on the same faces. Choose Shared support and switch between Coarse and Fine surface under Mesh resolution to compare.</p>
+        <p>Both tiers and the collider agreed at all 14,884 sample points in Cajas Expedition’s contact test. The earlier 98 cm disagreement came from a narrow piece of the old fine outline. The shared version adopts the coarse outline. The test used a flat floor, so real trail and shore placement still need checking.</p>
+        <a href="../../experiments/rock-handoff/shared-support.webp"><img src="../../experiments/rock-handoff/shared-support.webp" alt="Same-camera coarse and fine boulder views for seeds 4477 and 12913" width="1172" height="882" loading="lazy"></a>
+        <p><a href="https://github.com/travispence/taller-del-paramo/blob/main/experiments/rock-handoff/README.md#shared-support-candidate">Contact replay and export hashes</a></p>
+      </details>
     </section>
     <section class="field">
       <h2>Field references</h2>

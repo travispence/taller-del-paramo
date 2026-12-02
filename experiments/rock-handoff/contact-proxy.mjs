@@ -1,16 +1,20 @@
 import assert from 'node:assert/strict';
-import {generateRockGeometry} from '../../lab/rock-surface/rock.mjs';
+import {generateRockGeometry, SHARED_ROCK_SUPPORT} from '../../lab/rock-surface/rock.mjs';
 
 // One local-space recipe is shared by both visual tiers. An opt-in consumer
 // supplies the exact specimen seed, rounding and jointDepth from the GLB.
 export const CONTACT_RESOLUTION = 48;
 export function buildContactProxy(THREE, specimen) {
-  const {positions, indices, params} = generateRockGeometry({...specimen, resolution: CONTACT_RESOLUTION});
+  const mesh = generateRockGeometry({...specimen, resolution: CONTACT_RESOLUTION});
+  return {geometry: contactGeometry(THREE, mesh), params: mesh.params};
+}
+
+function contactGeometry(THREE, {positions, indices}) {
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   geometry.setIndex(new THREE.BufferAttribute(indices, 1));
   geometry.computeBoundingBox();
-  return {geometry, params};
+  return geometry;
 }
 
 const step = 0.06;
@@ -20,6 +24,8 @@ const edgeRadius = 0.12;
 const supportEpsilon = 1e-6;
 const round = value => Number(value.toFixed(5));
 const zones = ['inside', 'edge', 'outside'];
+const originalApproach = [Math.SQRT1_2, Math.SQRT1_2];
+const rotatedPlacement = {center: [18, 240, -9], yaw: -1.11, scale: [1.14, .91, .77], burial: .15};
 const offsets = [];
 for (let row = -2; row <= 2; row++) {
   for (let col = -2; col <= 2; col++) {
@@ -102,12 +108,13 @@ function compareFields(reference, proxy) {
   }));
 }
 
-function walkEdge({createPilot, advancePilot}, surface, floor, x, z) {
+function walkEdge({createPilot, advancePilot}, surface, floor, x, z, approach = originalApproach) {
   const dt = .05;
   const stride = 1.65 * 2 * dt;
-  const startX = x + stride / Math.SQRT2, startZ = z + stride / Math.SQRT2;
+  const [dx, dz] = approach;
+  const startX = x + stride * dx, startZ = z + stride * dz;
   const pilot = createPilot();
-  Object.assign(pilot, {x: startX, z: startZ, heading: -Math.PI / 4, mode: 'walk'});
+  Object.assign(pilot, {x: startX, z: startZ, heading: Math.atan2(-dx, dz), mode: 'walk'});
   advancePilot(pilot, {forward: 1, guided: true}, dt, {
     width: 320, depth: 320, sampleHeight: (u, v) => floor + surface.height(u, v), sampleWater: () => false,
   });
@@ -115,22 +122,25 @@ function walkEdge({createPilot, advancePilot}, surface, floor, x, z) {
     traveledMeters: round(Math.hypot(pilot.x - startX, pilot.z - startZ))};
 }
 
+async function importedGeometry(loader, bytes) {
+  const {scene} = await loader.parseAsync(bytes.buffer, '');
+  const mesh = scene.children[0];
+  mesh.geometry.computeBoundingBox();
+  mesh.material.dispose();
+  return mesh.geometry;
+}
+
 export async function evaluateContactProxy({THREE, loader, createRockSurface, motion, assets, recipes, firstPlacement}) {
   const placements = {
     original: firstPlacement,
-    rotated: {center: [18, 240, -9], yaw: -1.11, scale: [1.14, .91, .77], burial: .15},
+    rotated: rotatedPlacement,
   };
   const tests = {};
   let pointOfInterest;
   for (const [name, options] of Object.entries(recipes)) {
     const candidate = buildContactProxy(THREE, options);
-    const references = Object.fromEntries(await Promise.all(['coarse', 'fine'].map(async tier => {
-      const {scene} = await loader.parseAsync(assets.get(`${name}-${tier}.glb`).buffer, '');
-      const mesh = scene.children[0];
-      mesh.geometry.computeBoundingBox();
-      mesh.material.dispose();
-      return [tier, mesh.geometry];
-    })));
+    const references = Object.fromEntries(await Promise.all(['coarse', 'fine'].map(async tier =>
+      [tier, await importedGeometry(loader, assets.get(`${name}-${tier}.glb`))])));
     assert.equal(candidate.geometry.boundingBox.min.y, 0);
     tests[name] = {recipe: candidate.params, pivot: [0, 0, 0], bounds: {
       min: candidate.geometry.boundingBox.min.toArray(), max: candidate.geometry.boundingBox.max.toArray(),
@@ -159,4 +169,80 @@ export async function evaluateContactProxy({THREE, loader, createRockSurface, mo
   assert.equal(pointOfInterest.outcomes.coarse.walk.blocked, false);
   assert.equal(pointOfInterest.outcomes.fine.walk.blocked, true);
   return {resolution: CONTACT_RESOLUTION, grid: {side, step, edgeRadius, supportEpsilon}, placements, pointOfInterest, tests};
+}
+
+function compareSupport(reference, candidate) {
+  let mismatches = 0, highestDifferenceMeters = 0;
+  for (let i = 0; i < reference.length; i++) {
+    mismatches += Number((reference[i] > supportEpsilon) !== (candidate[i] > supportEpsilon));
+    highestDifferenceMeters = Math.max(highestDifferenceMeters, Math.abs(reference[i] - candidate[i]));
+  }
+  assert.equal(mismatches, 0);
+  assert.ok(highestDifferenceMeters < 1e-6, 'Shared faces no longer describe the same height surface');
+  return {mismatches, highestDifferenceMeters};
+}
+
+function replaySharedEdge(motion, {center}, surfaces, x, z, originalDirection) {
+  const directions = originalDirection ? [originalDirection]
+    : Array.from({length: 8}, (_, i) => [Math.sin(i * Math.PI / 4), Math.cos(i * Math.PI / 4)]);
+  const approach = directions.find(([dx, dz]) => Object.values(surfaces)
+    .every(surface => surface.height(x + .165 * dx, z + .165 * dz) <= supportEpsilon));
+  assert.ok(approach, 'No flat start for the tested edge step');
+  const outcomes = Object.fromEntries(Object.entries(surfaces).map(([key, surface]) => [
+    key, {topAboveGroundMeters: round(surface.height(x, z)), walk: walkEdge(motion, surface, center[1], x, z, approach)},
+  ]));
+  assert.deepEqual(outcomes.sharedCoarse, outcomes.collider);
+  assert.deepEqual(outcomes.sharedFine, outcomes.collider);
+  return {x, z, approach, outcomes};
+}
+
+export async function evaluateSharedSupport({THREE, loader, createRockSurface, motion, assets, sharedAssets, recipes, firstPlacement}) {
+  const placements = {original: firstPlacement, rotated: rotatedPlacement};
+  const tests = {};
+  let originalStep;
+  for (const [name, specimen] of Object.entries(recipes)) {
+    const shared = generateRockGeometry({...specimen, resolution: SHARED_ROCK_SUPPORT.coarse, support: SHARED_ROCK_SUPPORT.mode});
+    const support = contactGeometry(THREE, shared);
+    const shape = Object.fromEntries(await Promise.all(
+      Object.entries({
+        legacyCoarse: assets.get(`${name}-coarse.glb`),
+        legacyFine: assets.get(`${name}-fine.glb`),
+        sharedCoarse: sharedAssets.get(`${name}-shared-coarse.glb`),
+        sharedFine: sharedAssets.get(`${name}-shared-fine.glb`),
+      }).map(async ([name, bytes]) => [name, await importedGeometry(loader, bytes)]),
+    ));
+    assert.deepEqual(shape.sharedCoarse.attributes.position.array, shared.positions);
+    assert.deepEqual(shape.sharedCoarse.index.array, shared.indices);
+    assert.deepEqual(shape.sharedFine.boundingBox, shape.sharedCoarse.boundingBox);
+    shape.previousCollider = buildContactProxy(THREE, specimen).geometry;
+    shape.collider = support;
+    tests[name] = {places: {}, collider: {triangles: shared.indices.length / 3, vertices: shared.positions.length / 3,
+      bounds: shared.bounds, pivot: [0, 0, 0], params: shared.params}};
+    for (const [place, spec] of Object.entries(placements)) {
+      const matrix = contactPlacement(THREE, spec);
+      const surfaces = Object.fromEntries(Object.entries(shape).map(([key, mesh]) => [key, contactAt(mesh, spec, matrix, createRockSurface)]));
+      const heights = Object.fromEntries(Object.entries(surfaces).map(([key, surface]) => [key, rangeProbe(spec, surface)]));
+      const oldMisses = [];
+      for (let i = 0; i < heights.legacyFine.length; i++) {
+        if (heights.legacyFine[i] <= supportEpsilon || heights.previousCollider[i] > supportEpsilon) continue;
+        const x = round(spec.center[0] + (i % side - halfGrid) * step);
+        const z = round(spec.center[2] + (Math.floor(i / side) - halfGrid) * step);
+        oldMisses.push(replaySharedEdge(motion, spec, surfaces, x, z));
+      }
+      tests[name].places[place] = {
+        comparedToCollider: Object.fromEntries(['sharedCoarse', 'sharedFine'].map(key => [key, compareSupport(heights.collider, heights[key])])),
+        preservedSupportFromOldFine: compareFields(heights.legacyFine, heights.collider),
+        colliderUpwardFaces: surfaces.collider.upwardFaces,
+        oldMisses,
+      };
+      if (name === 'woodland' && place === 'original') {
+        originalStep = replaySharedEdge(motion, spec, surfaces, 13.66, 11.66, originalApproach);
+      }
+    }
+    for (const mesh of Object.values(shape)) mesh.dispose();
+  }
+  assert.equal(originalStep.outcomes.legacyCoarse.walk.blocked, false);
+  assert.equal(originalStep.outcomes.legacyFine.walk.blocked, true);
+  assert.equal(originalStep.outcomes.collider.walk.blocked, false);
+  return {placement: placements, samplesPerPlacement: side * side, stepMeters: step, originalStep, tests};
 }

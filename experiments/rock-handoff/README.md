@@ -50,6 +50,30 @@ The original transform uses yaw 0.51 rad, scale (0.83, 1.24, 1.07) and 12 cm bur
 
 All sampled inside and outside points agreed on the presence or absence of support. At the original 4477 point (13.66, 11.66), the coarse mesh returned floor, the fine mesh returned 0.979 m and the proxy returned 0.982 m above the floor. The actual Cajas guided walking step traveled all 0.165 m with the coarse collider. The fine collider and proxy both blocked the same step from ground level. The gate here is an observed behavioral difference in the pinned game code. This flat-ground fixture leaves real trail and uneven-terrain acceptance open.
 
+## Shared-support candidate
+
+Turn on **Shared support for both tiers** in [Boulder surfaces](../../lab/rock-surface/index.html). Both tiers and the collider use the same resolution-24 shape, snapped to a binary grid with roughly 4 µm spacing. The resolution-48 visual tier splits every triangle into four coplanar pieces with welded midpoints and resamples the existing stone and growth colors. The two visual bounds and the collider bounds are identical. The game can take positions and indices directly from the shared coarse geometry, with the same placement and Y-up, ground-level local pivot.
+
+![The same boulder shapes rendered at both shared-support detail tiers](shared-support.webp)
+
+The pinned Cajas movement and contact modules were byte-for-byte identical to the files read from checkout `a6b5e134`. The coarse, fine and collider surfaces agreed on presence of support at **all 14,884 samples** across the original and rotated transforms of seeds 4477 and 12913. The largest top-height difference between shared tiers and the collider was **2.84 × 10⁻¹⁴ m**, from floating-point height evaluation.
+
+| Seed | Current shared dimensions, X × Y × Z | Previous fine dimensions, X × Y × Z | Upward faces in the shared collider |
+| --- | --- | --- | ---: |
+| 4477 | 2.042 × 1.582 × 2.323 m | 2.046 × 1.582 × 2.329 m | 3,571 |
+| 12913 | 2.560 × 1.524 × 1.964 m | 2.569 × 1.529 × 1.970 m | 3,661 |
+
+At (13.66, 11.66) the earlier fine boulder raised the contact surface by 0.979 m and blocked the guided step. In the new variant, both visuals and the collider left the floor exposed there. Cajas completed the full 0.165 m move for all three. It also completed the move at each of the six sites where the rejected proxy had missed old fine support. Those sites had old fine contact 0.248–0.889 m above the floor. Choosing the coarse footprint removes **25** old fine-only edge samples over the four placements. Among points still supported by both the old fine mesh and the shared collider, the largest height change was **0.296 m at an edge** and **0.231 m inside**. The small change in overall dimensions understates those local changes.
+
+The fine shared export uses **27,648 triangles** instead of the independent fine tier’s 49,152. Coarse and collision each use 6,912 triangles. Both shared visual tiers still use indexed meshes, so the previous Canvas limitation applies. The result supports a targeted WebGL and contact trial on a chosen boulder site. The fixture uses a flat floor and two placements, with no stream bank, uneven terrain, full-world performance or walkability check.
+
+| Seed and shared tier | Bytes | SHA-256 |
+| --- | ---: | --- |
+| 4477 coarse | 167,524 | `494a8246103e46e245c2173ded59f58443a40d31e482b02f6250fe5bd5143888` |
+| 4477 fine | 665,196 | `512e70a697e61b2260fe4fb146281a757fae2961674e3dd0e036a04300d1cc08` |
+| 12913 coarse | 167,528 | `cfc457c0dba2447bc92d7606ccd4c95b70b210040332a22469ca9a1c79845f1e` |
+| 12913 fine | 665,200 | `e8d3006519e02bba5a9ad6f29e0dccb21d4a3ef68ba74c9ff352030c9a2787c8` |
+
 ## Render budget and visual comparison
 
 ![Cajas WebGL and Canvas outputs comparing the native rock, authored boulder GLBs and index expansion](./cajas-render-handoff.webp)
@@ -76,5 +100,7 @@ node experiments/rock-handoff/verify-cajas.mjs ../cajas-expedition \
 To repeat the renderer comparison, append `--playwright playwright` if Playwright and its Chromium are already installed. An absolute path to Playwright’s `index.mjs` also works. Use `--chrome "/path/to/chrome"` for an existing browser executable. The temporary loopback server serves the run’s candidates and the game’s manifest-listed flight files and DEM rendering module. It builds Cajas’s world once to obtain the existing split-rock material and then renders a fixed field-height fixture with that material and the GLB’s own material. The fixture also calls the Cajas software renderer.
 
 Append `--collision` for the fixed-proxy sweep and guided-step replay. The `collision` report includes both transforms, exact local bounds, support counts and shared-top height statistics. This check runs through the pinned Cajas geometry and movement functions in Node without a browser.
+
+For the shared-support candidate, run the same command with `--shared-support`. Pass the original checkout revision or a later one with matching pinned movement, contact and loader module bytes. The `sharedSupport` report records the exact module hashes, sampled contact comparisons, seven guided-step replays and four new GLB hashes. For the fixed-camera plate, open each shared tier in Surface view at azimuth 40° and elevation 17° with seed 4477’s defaults, or with seed 12913 at 24% rounding, 83% joint depth, 69% dampness and 79% exposure.
 
 Read `report.json` for the imported attribute checks, hashes, contact measurements and hardware details. `cajas-render-handoff.png` is the generated composite. The same files can be regenerated without applying a game patch. The original generated assets have no blanket reuse license. [Taller credits](../../CREDITS.md)

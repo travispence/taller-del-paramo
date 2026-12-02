@@ -1,5 +1,5 @@
 import * as THREE from '../../vendor/three/three.module.js';
-import {generateRockGeometry, growRockSurface, ROCK_DEFAULTS, rockColors} from './rock.mjs';
+import {generateRockGeometry, growRockSurface, ROCK_DEFAULTS, rockColors, rockGeometryMatches, SHARED_ROCK_SUPPORT} from './rock.mjs';
 import {encodeRockGLB} from './export.mjs';
 
 const byId = id => document.getElementById(id);
@@ -10,6 +10,10 @@ const download = byId('download');
 const stages = Array.from(document.querySelectorAll('[name="view"]'));
 const plates = Array.from(document.querySelectorAll('.plate'));
 const percentKeys = ['rounding', 'jointDepth', 'dampness', 'exposure'];
+const resolutionChoices = {
+  '': [[24, '24 · coarse'], [48, '48 · medium'], [64, '64 · fine'], [80, '80 · extra fine']],
+  [SHARED_ROCK_SUPPORT.mode]: [[SHARED_ROCK_SUPPORT.coarse, '24 · coarse'], [SHARED_ROCK_SUPPORT.fine, '48 · fine surface']],
+};
 const presets = {
   woodland: {dampness: 0.54, exposure: 0.56},
   shore: {dampness: 0.69, exposure: 0.79},
@@ -47,12 +51,13 @@ const state = {
   elevation: Math.round(queryNumber('elevation', -10, 75, defaultCamera.elevation)),
   view: ['compare', 'bare', 'surface', 'mask'].includes(locationSettings.get('view')) ? locationSettings.get('view') : 'compare',
   mask: Object.hasOwn(masks, locationSettings.get('mask')) ? locationSettings.get('mask') : 'joint',
+  support: locationSettings.get('support') === SHARED_ROCK_SUPPORT.mode ? SHARED_ROCK_SUPPORT.mode : '',
 };
 for (const key of percentKeys) state[key] = queryNumber(key, 0, 100, state[key] * 100) / 100;
 const requestedResolution = queryNumber('resolution', 8, 96, state.resolution);
-if (Array.from(byId('resolution').options).some(option => Number(option.value) === requestedResolution)) {
-  state.resolution = requestedResolution;
-}
+const resolutionFits = resolution => resolutionChoices[state.support].some(([number]) => number === resolution);
+const defaultResolution = () => state.support ? SHARED_ROCK_SUPPORT.fine : ROCK_DEFAULTS.resolution;
+state.resolution = resolutionFits(requestedResolution) ? requestedResolution : defaultResolution();
 let rock, graphics, attributes, worker, pendingFrame, pendingBuild, drag;
 let buildVersion = 0, building = false;
 const stageMeshes = new Map();
@@ -121,6 +126,13 @@ function updateRecipeControls() {
   }
 }
 
+function updateShapeControls() {
+  byId('support').checked = Boolean(state.support);
+  byId('resolution').replaceChildren(...resolutionChoices[state.support].map(([resolution, text]) => new Option(text, resolution)));
+  byId('resolution').value = state.resolution;
+  byId('contact-link').hidden = !state.support;
+}
+
 function updateView() {
   for (const input of stages) input.checked = input.value === state.view;
   byId('mask').value = state.mask;
@@ -151,6 +163,7 @@ function storeRecipe() {
     const value = percentKeys.includes(key) ? Math.round(state[key] * 100) : state[key];
     query.set(key, value);
   }
+  if (state.support) query.set('support', state.support);
   history.replaceState(null, '', `?${query}`);
 }
 
@@ -213,17 +226,13 @@ function draw() {
   }
 }
 
-function shapeMatches(geometry, params) {
-  return geometry && Object.keys(geometry.params).every(key => geometry.params[key] === params[key]);
-}
-
 function applyBuild({id, geometry, ecology}) {
   building = false;
   if (id !== buildVersion) {
     requestBuild();
     return;
   }
-  const geometryChanged = !shapeMatches(rock?.geometry, geometry.params);
+  const geometryChanged = !rockGeometryMatches(rock?.geometry, geometry.params);
   rock = {geometry, ecology};
   if (graphics) {
     if (geometryChanged) {
@@ -252,7 +261,9 @@ function applyBuild({id, geometry, ecology}) {
       }
     }
   }
-  byId('mesh-stats').value = `Seed ${state.seed} · ${integer.format(geometry.indices.length / 3)} triangles`;
+  const count = integer.format(geometry.indices.length / 3);
+  const support = geometry.params.support ? ' · Shared support' : '';
+  byId('mesh-stats').value = `Seed ${state.seed} · ${count} triangles${support}`;
   download.disabled = false;
   viewer.removeAttribute('aria-busy');
   if (graphics) message.hidden = true;
@@ -264,11 +275,12 @@ function requestBuild() {
   building = true;
   const id = buildVersion;
   const params = Object.fromEntries(Object.keys(ROCK_DEFAULTS).map(key => [key, state[key]]));
+  params.support = state.support;
   if (worker) {
     worker.postMessage({id, params});
     return;
   }
-  const geometry = shapeMatches(rock?.geometry, params) ? rock.geometry : generateRockGeometry(params);
+  const geometry = rockGeometryMatches(rock?.geometry, params) ? rock.geometry : generateRockGeometry(params);
   applyBuild({id, geometry, ecology: growRockSurface(geometry, params)});
 }
 
@@ -321,6 +333,15 @@ byId('next').addEventListener('click', () => {
   byId('seed').value = (state.seed + 1) >>> 0;
   applySeed();
 });
+byId('support').addEventListener('change', event => {
+  state.support = event.target.checked ? SHARED_ROCK_SUPPORT.mode : '';
+  if (!resolutionFits(state.resolution)) state.resolution = defaultResolution();
+  updateShapeControls();
+  if (state.support) byId('tuning').open = true;
+  storeRecipe();
+  queueBuild();
+});
+byId('contact-link').addEventListener('click', () => { byId('walk-contact').open = true; });
 byId('resolution').addEventListener('change', event => {
   state.resolution = Number(event.target.value);
   storeRecipe();
@@ -375,7 +396,8 @@ download.addEventListener('click', () => {
   const url = URL.createObjectURL(new Blob([bytes], {type: 'model/gltf-binary'}));
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = `cajas-boulder-${state.seed}-${mode}.glb`;
+  const shape = state.support ? `-shared-${state.resolution}` : '';
+  anchor.download = `cajas-boulder-${state.seed}${shape}-${mode}.glb`;
   document.body.append(anchor);
   anchor.click();
   anchor.remove();
@@ -410,7 +432,9 @@ try {
 } catch {
   worker = null;
 }
+updateShapeControls();
 updateRecipeControls();
+if (state.support) byId('tuning').open = true;
 updateOrbitControls();
 updateView();
 queueBuild();

@@ -6,17 +6,18 @@ import {createServer} from 'node:http';
 import {extname, isAbsolute, relative, resolve, sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {parseArgs} from 'node:util';
-import {generateRock, ROCK_VERSION} from '../../lab/rock-surface/rock.mjs';
+import {generateRock, ROCK_VERSION, SHARED_ROCK_SUPPORT} from '../../lab/rock-surface/rock.mjs';
 import {encodeRockGLB} from '../../lab/rock-surface/export.mjs';
-import {contactPlacement, evaluateContactProxy} from './contact-proxy.mjs';
+import {contactPlacement, evaluateContactProxy, evaluateSharedSupport} from './contact-proxy.mjs';
 
 const {positionals, values} = parseArgs({
   allowPositionals: true,
-  options: {playwright: {type: 'string'}, chrome: {type: 'string'}, revision: {type: 'string'}, collision: {type: 'boolean'}},
+  options: {playwright: {type: 'string'}, chrome: {type: 'string'}, revision: {type: 'string'},
+    collision: {type: 'boolean'}, 'shared-support': {type: 'boolean'}},
 });
 const [checkoutArg, outputArg] = positionals;
 if (positionals.length !== 2) {
-  throw new Error('Usage: node verify-cajas.mjs <Cajas checkout> <output folder> [--revision commit] [--playwright module] [--chrome executable] [--collision]');
+  throw new Error('Usage: node verify-cajas.mjs <Cajas checkout> <output folder> [--revision commit] [--playwright module] [--chrome executable] [--collision] [--shared-support]');
 }
 
 const flight = 'experiments/flight';
@@ -27,11 +28,15 @@ const corePaths = [
   `${flight}/js/software-renderer.js`, `${flight}/vendor/three.module.js`,
   `${flight}/vendor/addons/loaders/GLTFLoader.js`,
 ];
+const movementPaths = ['js/scenery.js', 'js/motion.js', 'js/flight-dynamics.js', 'vendor/three.core.js', 'vendor/three.module.js',
+  'vendor/addons/loaders/GLTFLoader.js', 'vendor/addons/utils/BufferGeometryUtils.js'].map(file => `${flight}/${file}`);
 const git = (...args) => execFileSync('git', ['-C', checkout, ...args], {encoding: 'utf8'}).trim();
 const revision = git('rev-parse', 'HEAD');
 if (values.revision) assert.equal(revision, git('rev-parse', values.revision), 'Cajas revision differs from requested pin');
 const dirty = git('status', '--porcelain', '--', flight, 'files.json', 'studio/dem-render.js');
-assert.equal(dirty, '', 'The Cajas fixture reads the flight subtree and manifest. Use a clean copy of those inputs.');
+const nodeOnlyShared = values['shared-support'] && !values.playwright;
+const modifiedInputs = nodeOnlyShared ? git('status', '--porcelain', '--', ...corePaths, ...movementPaths) : dirty;
+assert.equal(modifiedInputs, '', 'Use a clean copy of the Cajas sources evaluated by this fixture.');
 function checkOutput(path) {
   const location = relative(checkout, path);
   assert.ok(location.startsWith('..' + sep) || isAbsolute(location), 'Choose an output folder outside the Cajas checkout');
@@ -205,7 +210,7 @@ const base = createRockGeometry('split');
 const baseline = {triangles: base.attributes.position.count / 3, vertices: base.attributes.position.count};
 base.dispose();
 const report = {
-  source: {revision, cleanFlightTree: true, threeRevision: THREE.REVISION, generatorVersion: ROCK_VERSION,
+  source: {revision, cleanFlightTree: !dirty, threeRevision: THREE.REVISION, generatorVersion: ROCK_VERSION,
     files: Object.fromEntries(await Promise.all(corePaths.map(async path => [path, sha256(await readFile(resolve(checkout, path)))])))},
   placements,
   baseline,
@@ -214,10 +219,31 @@ const report = {
   browser: null,
 };
 
-if (values.collision) {
+if (values.collision || values['shared-support']) {
   const motion = await moduleFromGame('js/motion.js');
   report.source.files[`${flight}/js/motion.js`] = sha256(await readFile(resolve(checkout, flight, 'js/motion.js')));
-  report.collision = await evaluateContactProxy({THREE, loader, createRockSurface, motion, assets, recipes, firstPlacement: placements});
+  const contact = {THREE, loader, createRockSurface, motion, assets, recipes, firstPlacement: placements};
+  if (values.collision) report.collision = await evaluateContactProxy(contact);
+  if (values['shared-support']) {
+    const movementPin = 'ca75b3f80c323daa2617e9f687a5f7e441b68ab8';
+    git('diff', '--exit-code', movementPin, revision, '--', ...movementPaths);
+    const movementFiles = Object.fromEntries(await Promise.all(
+      movementPaths.map(async path => [path, sha256(await readFile(resolve(checkout, path)))]),
+    ));
+    const sharedAssets = new Map(), exports = {};
+    for (const [name, recipe] of Object.entries(recipes)) {
+      exports[name] = {};
+      for (const [tier, resolution] of Object.entries({coarse: SHARED_ROCK_SUPPORT.coarse, fine: SHARED_ROCK_SUPPORT.fine})) {
+        const rock = generateRock({...recipe, resolution, support: SHARED_ROCK_SUPPORT.mode});
+        const bytes = encodeRockGLB(rock);
+        const file = `${name}-shared-${tier}.glb`;
+        sharedAssets.set(file, bytes);
+        exports[name][tier] = {file, bytes: bytes.byteLength, sha256: sha256(bytes), triangles: rock.geometry.indices.length / 3};
+        await writeFile(resolve(output, file), bytes, {flag: 'wx'});
+      }
+    }
+    report.sharedSupport = {movementPin, movementFiles, exports, ...await evaluateSharedSupport({...contact, sharedAssets})};
+  }
 }
 
 if (values.playwright) {

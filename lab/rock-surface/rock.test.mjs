@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {generateRock, generateRockGeometry, growRockSurface, rockColors, ROCK_VERSION} from './rock.mjs';
+import {generateRock, generateRockGeometry, growRockSurface, rockColors, rockGeometryMatches, ROCK_VERSION, SHARED_ROCK_SUPPORT} from './rock.mjs';
 import {encodeRockGLB} from './export.mjs';
 
 const sample = {seed: 4477, resolution: 19};
@@ -84,6 +84,36 @@ test('a coarse export retains the specimen bounds and broad surface signal', () 
   assert.ok(Math.abs(coarse.ecology.metrics.mossMean - fine.ecology.metrics.mossMean) < 0.07);
   assert.ok(Math.abs(coarse.ecology.metrics.lichenMean - fine.ecology.metrics.lichenMean) < 0.04);
   assert.ok(encodeRockGLB(coarse).byteLength < encodeRockGLB(fine).byteLength * 0.15);
+});
+
+test('the shared fine mesh subdivides the exact coarse surface and exports its recipe', async () => {
+  const shared = SHARED_ROCK_SUPPORT;
+  const coarse = generateRock({...sample, support: shared.mode, resolution: shared.coarse});
+  const fine = generateRock({...sample, support: shared.mode, resolution: shared.fine});
+  const {positions, indices, normals} = fine.geometry;
+  const original = coarse.geometry;
+  assert.equal(indices.length, original.indices.length * 4);
+  assert.equal(positions.length / 3, 6 * shared.fine * shared.fine + 2);
+  assert.deepEqual(fine.geometry.bounds, original.bounds);
+  assert.deepEqual(fine.geometry.contact, original.contact);
+  assert.deepEqual(positions.slice(0, original.positions.length), original.positions);
+  for (let i = 0; i < original.indices.length; i += 3) {
+    const [a, b, c] = original.indices.subarray(i, i + 3);
+    const [left, ab, ca, , , bc] = indices.subarray(i * 4, i * 4 + 6);
+    assert.equal(left, a);
+    for (const [m, u, v] of [[ab, a, b], [bc, b, c], [ca, c, a]]) {
+      for (let axis = 0; axis < 3; axis++) {
+        assert.equal(positions[m * 3 + axis], (positions[u * 3 + axis] + positions[v * 3 + axis]) / 2);
+      }
+      assert.ok(Math.abs(Math.hypot(...normals.subarray(m * 3, m * 3 + 3)) - 1) < 1e-6);
+    }
+  }
+  assert.equal(rockGeometryMatches(original, {...original.params, support: ''}), false);
+  assert.equal(rockGeometryMatches(original, original.params), true);
+  assert.throws(() => generateRockGeometry({support: shared.mode, resolution: 64}), RangeError);
+  const {asset} = await new GLTFLoader().parseAsync(encodeRockGLB(fine).buffer, '');
+  assert.equal(asset.extras.parameters.support, shared.mode);
+  assert.equal(asset.extras.parameters.resolution, shared.fine);
 });
 
 test('GLB imports with positions, normals, colors, indices and an exact recipe', async () => {

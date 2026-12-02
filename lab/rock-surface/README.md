@@ -24,6 +24,12 @@ The photographed rock type, species, water content and measured dimensions are u
 
 Try a single seed in Compare, then select Joint recesses or Unpainted shape. Adjust joint depth with the camera locked. Compare the Moisture and Moss masks at opposite ends of the Dampness slider next. Repeat at coarse and fine resolution to see which narrow features survive.
 
+## Shared support
+
+Enable **Shared support for both tiers** to hold the visible shape and a possible collider on the same resolution-24 mesh. Resolution 48 subdivides those faces without moving them. The extra samples improve the color pattern and smooth shading. Choose the tier under **Mesh resolution** and use **Walk-contact results** to see the Cajas fixture. The default independent meshes suit close-up shape detail. The shared option is a candidate for stable contact where visual detail can switch.
+
+[Cajas contact comparisons, replay and export hashes](../../experiments/rock-handoff/README.md#shared-support-candidate)
+
 ## Reuse
 
 `rock.mjs` has no dependencies or browser globals. Use the geometry stage independently for a silhouette, an occluder, or a simplified scene prop. The surface stage can be recomputed with the positions, normals and indices held fixed.
@@ -42,6 +48,8 @@ const colors = rockColors(rock, 'surface');
 ```
 
 `generateRock(options)` combines the two calls. `geometry.positions` and `geometry.normals` are packed `Float32Array` XYZ values. `geometry.indices` is a `Uint16Array` of outward-wound triangles. The axes are right-handed and Y up, the lowest point has y=0, and scale is in nominal meters. `geometry.bounds` is the three-axis bounding box and `geometry.contact` the XZ bounding box of the ground plane vertices. Geometry fields are `joint`, `shoulder`, `edge`, and signed `curvature`. Ecology fields are `moisture`, `exposure`, `lichen`, and `moss`. `rockColors` returns linear-sRGB `Float32Array` RGB values for those fields, `shape`, `bare`, or `surface`. Vertex colors carry the appearance directly into the GLB, without UVs or texture files.
+
+Pass `support: 'shared-v1'` with `resolution: 24` for the shared coarse mesh or `resolution: 48` for the shared fine surface. The exporter embeds the recipe. For a collision-only geometry, take positions and indices from the shared coarse tier and retain its local origin and the instance transform used for either visual.
 
 The integer seed range is 0 to 4,294,967,295. Resolution ranges from 8 to 96. The four shape and surface controls use the 0–1 interval in code. Both generation passes scale with the square of the resolution. The browser builds them in a worker and keeps the current specimen visible during rebuilds. Ecology changes reuse the previous geometry. Resolution 24 is a starting point for distant props. It retains the broad silhouette and habitat patches on the default seed, with less detail on narrow fissures. Check close-up joint definition before replacing a fine mesh.
 

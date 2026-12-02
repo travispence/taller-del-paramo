@@ -12,6 +12,7 @@ export const ROCK_DEFAULTS = Object.freeze({
   dampness: 0.54,
   exposure: 0.56,
 });
+export const SHARED_ROCK_SUPPORT = Object.freeze({mode: 'shared-v1', coarse: 24, fine: 48});
 
 const limit = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const mix = (a, b, t) => a + (b - a) * t;
@@ -181,8 +182,7 @@ function surfaceVectors(positions, indices) {
   return {normals, curvature};
 }
 
-/** Build a closed, Y-up mesh in modeled meters, with its lowest point at y=0. */
-export function generateRockGeometry(options = {}) {
+function sampledRockGeometry(options) {
   const params = {
     seed: parameter(options.seed, 'seed', 0, 4294967295, true),
     resolution: parameter(options.resolution, 'resolution', 8, 96, true),
@@ -250,6 +250,68 @@ export function generateRockGeometry(options = {}) {
     version: ROCK_VERSION, params, positions, normals, indices,
     fields: {joint, shoulder, edge, curvature}, bounds: {min, max}, contact,
   };
+}
+
+function subdivideSupport(base) {
+  const baseCount = base.positions.length / 3;
+  // Each edge is shared by two triangles on the closed base mesh.
+  const count = baseCount + base.indices.length / 2;
+  const positions = new Float32Array(count * 3);
+  const normals = new Float32Array(count * 3);
+  const indices = new Uint16Array(base.indices.length * 4);
+  const fields = Object.fromEntries(Object.keys(base.fields).map(key => [key, new Float32Array(count)]));
+  const samples = Object.entries(base.fields).map(([key, source]) => [source, fields[key]]);
+  positions.set(base.positions);
+  normals.set(base.normals);
+  for (const [source, target] of samples) target.set(source);
+  const edges = new Map();
+  let next = baseCount;
+  function midpoint(a, b) {
+    const key = Math.min(a, b) * baseCount + Math.max(a, b);
+    if (edges.has(key)) return edges.get(key);
+    const vertex = next++;
+    edges.set(key, vertex);
+    for (let j = 0; j < 3; j++) positions[vertex * 3 + j] = (positions[a * 3 + j] + positions[b * 3 + j]) / 2;
+    normals.set(norm(normals[a * 3] + normals[b * 3], normals[a * 3 + 1] + normals[b * 3 + 1],
+      normals[a * 3 + 2] + normals[b * 3 + 2]), vertex * 3);
+    for (const [source, target] of samples) target[vertex] = (source[a] + source[b]) / 2;
+    return vertex;
+  }
+  for (let t = 0; t < base.indices.length; t += 3) {
+    const a = base.indices[t], b = base.indices[t + 1], c = base.indices[t + 2];
+    const ab = midpoint(a, b), bc = midpoint(b, c), ca = midpoint(c, a);
+    indices.set([a, ab, ca, ab, b, bc, ca, bc, c, ab, bc, ca], t * 4);
+  }
+  return {...base, positions, normals, indices, fields,
+    params: {...base.params, resolution: SHARED_ROCK_SUPPORT.fine}};
+}
+
+/** Build a closed Y-up mesh in nominal metres, with its lowest point at y=0. */
+export function generateRockGeometry(options = {}) {
+  if (!options.support) return sampledRockGeometry(options);
+  const {mode, coarse, fine} = SHARED_ROCK_SUPPORT;
+  if (options.support !== mode) throw new RangeError('Unknown rock support recipe');
+  const resolution = options.resolution ?? fine;
+  if (resolution !== coarse && resolution !== fine) {
+    throw new RangeError(`Shared rock support resolution must be ${coarse} or ${fine}`);
+  }
+  const base = sampledRockGeometry({...options, resolution: coarse});
+  // Snap only the shared version to a sub-millimetre binary grid. In this
+  // specimen scale every midpoint is then exactly representable in Float32.
+  const snap = value => Math.round(value * 2 ** 18) / 2 ** 18;
+  for (let i = 0; i < base.positions.length; i++) base.positions[i] = snap(base.positions[i]);
+  for (const limits of [base.bounds, base.contact]) {
+    limits.min = limits.min.map(snap);
+    limits.max = limits.max.map(snap);
+  }
+  base.params.support = mode;
+  return resolution === fine ? subdivideSupport(base) : base;
+}
+
+/** Compare the shape recipe used by the interactive preview and its worker. */
+export function rockGeometryMatches(geometry, options) {
+  return Boolean(geometry) && (geometry.params.support ?? '') === (options.support ?? '')
+    && Object.entries(geometry.params).every(([key, value]) => value === options[key]);
 }
 
 const linear = (value) => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
