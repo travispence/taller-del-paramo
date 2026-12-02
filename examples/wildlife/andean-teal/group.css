@@ -1,0 +1,167 @@
+.group-study {
+  width: min(100% - 48px, 1160px);
+  margin: 20px auto 48px;
+}
+
+.study-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.study-title {
+  margin-block: 2px 18px;
+}
+
+.study-title h1 {
+  font-size: clamp(2rem, 4vw, 3.45rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+
+.study-title p {
+  color: var(--muted);
+  font-size: 1.03rem;
+  margin-block-start: 5px;
+}
+
+.shore-view {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(420px, 62svh, 650px);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--stage);
+}
+
+.shore-view canvas, .group-poster {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.group-poster { object-fit: cover; }
+#group-overlay { pointer-events: none; }
+
+.shore-view figcaption {
+  position: absolute;
+  background: var(--stage);
+  color: var(--ink);
+  border-radius: 3px;
+  inset: auto auto 12px 14px;
+  padding: 5px 8px;
+  font-size: .84rem;
+}
+
+.group-status {
+  margin-block: 12px 8px;
+  color: var(--muted);
+}
+
+.playback {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) max-content max-content;
+  align-items: center;
+  gap: 8px 12px;
+  padding-block: 12px 8px;
+}
+
+.scrub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(65px, auto);
+  gap: 8px;
+  align-items: center;
+}
+
+#group-time { width: 100%; min-height: 44px; margin: 0; accent-color: var(--accent); }
+
+@supports not (accent-color: auto) {
+  #group-time { appearance: none; -webkit-appearance: none; background: transparent; }
+  #group-time::-webkit-slider-runnable-track {
+    height: 5px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--accent) var(--group-progress, 0%), var(--muted) 0%);
+  }
+  #group-time::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 17px;
+    height: 17px;
+    margin-top: -6px;
+    border-radius: 50%;
+    border: 1px solid var(--accent-ink);
+    background: var(--accent);
+  }
+}
+
+#time-label { text-align: end; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+#overlay[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
+.seed-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.seed-picker select {
+  min-height: 44px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raised);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.field-readings {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding-block: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.field-readings dl, .field-readings dl > div { display: flex; align-items: baseline; }
+.field-readings dl { flex-wrap: wrap; gap: 2px 18px; }
+.field-readings dl > div { gap: 7px; }
+.field-readings dt, .field-readings p { color: var(--muted); }
+.field-readings dd { min-width: 4.2ch; font-variant-numeric: tabular-nums; font-weight: 600; }
+.field-readings p { font-size: .88rem; }
+
+.field-notes { max-width: 78ch; margin-top: 4px; }
+.field-notes summary {
+  min-height: 44px;
+  align-content: center;
+  font-weight: 600;
+}
+
+.field-notes p, .proof-sequence { margin-block: 8px 14px; }
+.field-notes p { color: var(--muted); }
+.proof-sequence img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.proof-sequence figcaption { padding-top: 6px; color: var(--muted); font-size: .9rem; }
+.measurements { width: 100%; border-collapse: collapse; text-align: left; }
+.measurements caption { text-align: left; font-weight: 600; padding-block: 10px; }
+.measurements th, .measurements td { padding-block: 4px; border-bottom: 1px solid var(--line); }
+.measurements td { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 620px) {
+  .group-study { width: calc(100% - 24px); margin-block: 8px 32px; }
+  .study-title { margin-block: 2px 12px; }
+  .shore-view { height: clamp(350px, 51svh, 480px); }
+  .playback { gap: 6px 8px; grid-template-columns: 104px minmax(0, 1fr); }
+  #overlay, .seed-picker { justify-self: start; }
+  .seed-picker { justify-self: end; }
+  .field-readings { padding-block: 6px 9px; }
+}
+
+@media (max-width: 370px) {
+  .field-readings dl { gap: 2px 11px; }
+  .field-readings dt, .field-readings dd { font-size: .9rem; }
+}

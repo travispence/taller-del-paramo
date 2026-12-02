@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andean teal in the shallows · Taller del Páramo</title>
+  <link rel="stylesheet" href="../../../studio/styles.css">
+  <link rel="stylesheet" href="./group.css">
+  <script type="module" src="./group.js"></script>
+</head>
+<body>
+  <main class="group-study">
+    <a class="study-back" href="./">← Andean teal viewer</a>
+    <header class="study-title">
+      <h1>Andean teal in the shallows</h1>
+      <p><i>Anas andium</i> · Cerceta andina</p>
+    </header>
+
+    <figure class="shore-view">
+      <img id="group-poster" class="group-poster" src="./group-poster.webp" alt="Three speckled brown Andean teal paddle next to a grassy bank. One follows close behind another near shore while the third swims farther out.">
+      <canvas id="group-scene" role="img" aria-label="Three animated Andean teal on a shallow páramo pond, with paths and spacing available below" hidden></canvas>
+      <canvas id="group-overlay" aria-hidden="true" hidden></canvas>
+      <figcaption>Modeled encounter</figcaption>
+    </figure>
+    <p id="group-status" class="group-status" role="status" hidden></p>
+    <noscript><p class="group-status">Enable JavaScript to play the study.</p></noscript>
+
+    <section aria-label="Replay controls" id="group-controls" hidden>
+      <div class="playback">
+        <button class="button primary" id="play" type="button">Play replay</button>
+        <div class="scrub">
+          <label class="visually-hidden" for="group-time">Replay time</label>
+          <input type="range" id="group-time" min="0" value="0" max="12" step=".05" aria-valuetext="0.0 seconds of 12">
+          <span id="time-label" aria-hidden="true">0.0 / 12 s</span>
+        </div>
+        <button class="button secondary" id="overlay" type="button" aria-pressed="false">Show paths</button>
+        <div class="seed-picker">
+          <label for="replay-seed">Seed</label>
+          <select id="replay-seed">
+            <option value="2611">2611</option>
+            <option value="7319">7319</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-readings">
+        <dl aria-label="Model distances at the current time">
+          <div><dt>Closest pair</dt><dd id="pair-gap">—</dd></div>
+          <div><dt>To shallow edge</dt><dd id="shallow-gap">—</dd></div>
+        </dl>
+        <p id="overlay-key" hidden>The paths trace 2.5 s. Dots follow the shallow edge. Dashes join the closest pair.</p>
+      </div>
+    </section>
+
+    <details class="field-notes" id="run-evidence">
+      <summary>Field references and replay measurements</summary>
+      <p>Astudillo, Tinoco and Siddons recorded Andean teal in lakes and streams of Cajas National Park and Mazán Reserve. Roger Ahlman photographed two teal on the water in Azuay in August 2007. <a href="https://neotropicalbirdingandconservation.org/wp-content/uploads/2025/07/37-cotinga-01-the-avifauna-of-cajas-national-park-and-mazan-reserve-southern-ecuador-with-notes-on-new-records.pdf#page=3">Cajas and Mazán survey</a> · <a href="https://macaulaylibrary.org/asset/204996891">Ahlman field photograph</a></p>
+      <p>Three starting positions, a synthetic bank and short-range steering make up this modeled encounter. Spacing is measured from the rig origins. The shallow edge is an offset set for this scene. The speeds, turn timing and clearances are model results. Field sources establish the setting and the presence of birds together.</p>
+      <figure class="proof-sequence">
+        <img src="./group-sequence.webp" loading="lazy" width="1200" height="670" alt="Four frames from seed 2611, tracing birds at the start, approaching the shallow edge, adjusting to a nearby bird, and spreading out at the end of the replay.">
+        <figcaption>Seed 2611, four frames from the 12-second replay.</figcaption>
+      </figure>
+      <div id="replay-measurements" hidden>
+        <table class="measurements">
+          <caption>Minimum center distances over the selected replay</caption>
+          <thead><tr><th scope="col">Distance</th><th scope="col">Steering on</th><th scope="col">Steering off</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Closest pair</th><td id="min-pair"></td><td id="free-pair"></td></tr>
+            <tr><th scope="row">To shoreline</th><td id="min-bank"></td><td id="free-bank"></td></tr>
+            <tr><th scope="row">To shallow edge</th><td id="min-shallows"></td><td id="free-shallows"></td></tr>
+          </tbody>
+        </table>
+        <p>Both passes start from the same seeded positions and speeds. Turning off steering removes pair and shallows avoidance together.</p>
+      </div>
+    </details>
+  </main>
+</body>
+</html>

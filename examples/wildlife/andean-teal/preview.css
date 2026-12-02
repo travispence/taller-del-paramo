@@ -103,6 +103,7 @@
 
 .recording h2 { font-size: 1.15rem; }
 .recording .credit { font-size: .9rem; }
+.viewer-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
 .studio-return { display: inline-flex; align-items: center; min-height: 44px; }
 .recording > a { margin-inline-start: auto; }
 

@@ -27,6 +27,25 @@ Run `node examples/wildlife/andean-teal/check-landing.mjs` from the repository r
 
 Use `--game-detail` for the close-range mesh, `--flock-detail` for larger flocks, or `--canvas-detail` for the software renderer.
 
+## Shoreline group study
+
+Open **Shoreline group study** from the viewer or go to [the replay](group.html). Press **Play replay** or scrub to a frame. **Show paths** draws each duck’s recent track, the shallow edge and the closest pair. The seed selector restarts the sequence. Links with `?seed=2611` or `?seed=7319` open the corresponding run.
+
+The same adult GLB and its `Swim` clip provide the three articulated bodies. Each bird has a different starting position, cruise speed and stroke phase. Pair steering uses projected distances over 0.65 seconds. The shore response steers away from a shallow boundary set 0.24 m into the water in the positive Z direction. Fixed 60 Hz steps provide the trajectories. Rendering interpolates between steps and seeks the original clip directly. The wake is drawn from each bird’s pose.
+
+The Cajas and Mazán survey records teal in lakes and streams. Roger Ahlman’s photograph records two birds together on the water in Azuay. The bank, swim speeds, turns and clearances belong to this simulation. The group size was chosen to show how three tracks develop. [Astudillo, Tinoco and Siddons, 2015, Table 1](https://neotropicalbirdingandconservation.org/wp-content/uploads/2025/07/37-cotinga-01-the-avifauna-of-cajas-national-park-and-mazan-reserve-southern-ecuador-with-notes-on-new-records.pdf#page=3) · [Ahlman, Macaulay Library ML204996891](https://macaulaylibrary.org/asset/204996891)
+
+| Seed | Closest pair | Shoreline | Shallow edge | Closest pair, steering off | Shoreline, steering off | Shallow edge, steering off |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2611 | 0.493 m | 0.574 m | 0.340 m | 0.120 m | 0.477 m | 0.237 m |
+| 7319 | 0.490 m | 0.575 m | 0.340 m | 0.108 m | 0.435 m | 0.206 m |
+
+Distances run from the rig origins to each other or to the nearest point on the modeled boundary. Each minimum spans all 12 seconds and may occur at a different time. The steering-off control preserves the seed, initial states and cruise inputs.
+
+![Four frames from the seeded group replay](group-sequence.webp)
+
+Run `node examples/wildlife/andean-teal/check-group.mjs` to repeat the two-seed check and compare seeking, interpolated clearances and the steering-off controls.
+
 ## References and audio credit
 
 - Field photographs informed the swimming posture and proportions. A Cajas photo by Frank Dietze, helped establish the dark head, spotted breast, and buff-edged folded wing feathers. The plumage was authored as vertex colours. [Reference observation](https://www.inaturalist.org/observations/257496582)
