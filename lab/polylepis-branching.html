@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polylepis branching study · Taller del Páramo</title>
+<style>
+*{box-sizing:border-box}body{max-width:1220px;margin:auto;padding:clamp(16px,3vw,40px);background:#faf9f3;color:#263b30;font:16px/1.5 system-ui,sans-serif;accent-color:#40694c}
+a{color:#305940}h1,h2{font-family:Georgia,serif;line-height:1.1}h1{font-size:clamp(32px,4.3vw,54px);margin:.35em 0 .45em}h2{font-size:clamp(18px,2.1vw,28px);margin:0}p{margin:.5em 0}
+.plates{display:grid;grid-template-columns:1fr 1fr;background:#eef1e7;border-block:1px solid #c9d1c2}
+figure{display:grid;grid-row:span 3;grid-template-rows:subgrid;min-width:0;margin:0;padding:clamp(8px,2vw,22px)}figure+figure{box-shadow:inset 1px 0 #c9d1c2}
+canvas{display:block;width:100%;aspect-ratio:1.2}figcaption{font-size:.85rem;color:#4b604c;font-variant-numeric:tabular-nums}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;border-bottom:1px solid #c9d1c2;padding:12px 0}
+label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:.9rem}select{font:inherit;color:inherit;background:#fff;border:1px solid #99a894;border-radius:4px;padding:8px;min-height:44px}
+input[type=range]{width:100px;min-height:44px}output{font-weight:400;font-variant-numeric:tabular-nums;min-width:4ch}details{margin-top:16px;max-width:78ch}summary{cursor:pointer;min-height:44px;color:#305940;font-weight:600}details img{width:min(100%,300px);max-height:330px;object-fit:contain;object-position:left}small{color:#4b604c}noscript{color:#6c3723}
+@media(max-width:600px){.controls{gap:2px 16px}figure{padding:8px}canvas{aspect-ratio:.80}figcaption{font-size:.76rem}}
+</style></head>
+<body><nav><a href="./">Algorithm laboratory</a> / <a href="./polylepis.html">Polylepis field study</a></nav>
+<main><h1>Polylepis branching study</h1>
+<div class="plates">
+<figure><h2>Recursive forks</h2><canvas id="fork" role="img" aria-label="Bare Polylepis grown with the studio’s fork rule"></canvas><figcaption id="fork-stats"></figcaption></figure>
+<figure><h2>Space colonization</h2><canvas id="attraction" role="img" aria-label="The same trunk with branches grown toward a lopsided crown"></canvas><figcaption id="attraction-stats"></figcaption></figure>
+</div>
+<noscript>Enable JavaScript to grow the two trees.</noscript>
+<div class="controls">
+<label>Trunk <select id="habit"><option value="leaning">Leaning</option><option value="zigzag">Elbowed</option></select></label>
+<label>Seed <select id="seed"><option>40</option><option>28</option><option>55</option><option>3</option></select></label>
+<label>View <select id="view"><option value="0">Front</option><option value="45">45°</option><option value="90">Quarter turn</option></select></label>
+<label>Growth <input id="growth" type="range" min="0" max="100" value="100"><output for="growth" id="value">100%</output></label>
+<label><input type="checkbox" id="targets"> Show crown targets</label>
+</div>
+<details open><summary>Field reference and method</summary>
+<p>Look for the open space between the main limbs. Switch seeds to see whether the same branching rule keeps that shape.</p>
+<a id="photo-link"><img id="photo" alt=""></a>
+<p><small>Field photograph by Travis Pence. Each trunk is sampled from the first stem of Taller’s illustrated growth habit and lies in a single plane. The crowns grow in three dimensions.</small></p>
+<p>The left crown uses the studio’s Polylepis fork rule. On the right, nearby attraction points steer new branches into three overlapping, uneven volumes. Filled dots show available targets and rings mark reached ones. Both crowns start at the same trunk tip and use the same scale and branch-thickening rule. Growth shows the fraction of each rule’s own steps.</p>
+<p><a href="https://algorithmicbotany.org/papers/colonization.egwnp2007.pdf#page=2">Runions, Lane &amp; Prusinkiewicz (2007), §2 and Figs. 1–2</a> · <a href="./#colonization">Try the 2D study</a></p></details>
+</main><script type="module" src="polylepis-view.mjs"></script></body></html>

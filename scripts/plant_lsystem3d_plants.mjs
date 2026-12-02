@@ -1081,10 +1081,7 @@ function cerastioides(options) {
 // leaves of three leaflets (dull green above, silvery beneath) crowded at the
 // branch tips. A young 3 m tree; segments kink and twist at each step (§1.6–1.7),
 // and a sideways tropism gives the lean.
-function polylepis(options) {
-  const o = plantSettings('polylepis', options);
-  const c = {bark: hex('#755044'), leaf: hex('#5e6345'), under: hex('#95988a')};
-  const rng = random(o.seed);
+export function polylepisWord(o, rng) {
   const productions = {
     B: () => Array.from({length: o.trunks}, (_, k) => [m('['), m('/', k * 160 + lerp(-30, 30, rng())), m('&', lerp(10, 30, rng())), m('!', 0.12), m('T', o.depth), m(']')]).flat(),
     // T(n): a kinked, twisting segment, then two or three branches; tips carry leaf clusters.
@@ -1097,6 +1094,13 @@ function polylepis(options) {
       return out;
     }
   };
+  return derive([m('B')], productions, o.depth + 2, rng);
+}
+
+function polylepis(options) {
+  const o = plantSettings('polylepis', options);
+  const c = {bark: hex('#755044'), leaf: hex('#5e6345'), under: hex('#95988a')};
+  const rng = random(o.seed);
   const surfaces = {
     // A tuft of compound leaves, each three leaflets on a short rachis.
     tuft(mesh, frame, _, rng) {
@@ -1107,7 +1111,7 @@ function polylepis(options) {
       }
     }
   };
-  const word = derive([m('B')], productions, o.depth + 2, rng);
+  const word = polylepisWord(o, rng);
   return interpret(word, {surfaces, rng, width: 0.12, colour: c.bark, e: o.lean * 0.15, tropism: [0.8, 0.6, 0], sides: 6});
 }
 

@@ -1,0 +1,35 @@
+{
+  "viewport": {
+    "width": 1330,
+    "height": 980
+  },
+  "tree": {
+    "seed": 40,
+    "yaw": 20,
+    "view": "foliage",
+    "age": 0.8,
+    "habit": "leaning"
+  },
+  "specimen": {
+    "scale": 3200,
+    "seed": 9
+  },
+  "species": [
+    {
+      "id": "reticulata",
+      "description": "Generalmente 5–7 folíolos, extremos de 3–9. Ápice profundamente escotado y envés con tomento blanquecino."
+    },
+    {
+      "id": "simpsoniae",
+      "description": "5–7 folíolos, generalmente 5 en HA 314. Lámina corta y ancha, escotada, con margen entero o con 2–4 crenas."
+    },
+    {
+      "id": "incana",
+      "description": "3 folíolos estrechos, con 5–9 crenas. Envés con pelos blancos muy cortos y exudado resinoso."
+    },
+    {
+      "id": "lanuginosa",
+      "description": "5–7 folíolos grandes, con 8–9 crenas. Envés recubierto de lana amarillenta."
+    }
+  ]
+}

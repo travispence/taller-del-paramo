@@ -1,0 +1,113 @@
+{
+  "title": "Cajas field habit",
+  "defaults": {
+    "seed": 40,
+    "habit": "reclining",
+    "age": 0.95,
+    "exposure": 0.55,
+    "view": "tree",
+    "yaw": 0
+  },
+  "panels": [
+    {
+      "id": "reclining",
+      "label": "Reclining · 40 · front",
+      "save": true
+    },
+    {
+      "id": "field-reclining",
+      "label": "Field reference · reclining tree",
+      "fieldPhoto": "field-01"
+    },
+    {
+      "id": "reclining-side",
+      "label": "Reclining · 40 · quarter turn",
+      "yaw": 90
+    },
+    {
+      "id": "field-reclining-wood",
+      "label": "Field reference · ground-level limbs",
+      "fieldPhoto": "field-05"
+    },
+    {
+      "id": "reclining-structure",
+      "label": "Reclining structure · 40",
+      "view": "structure",
+      "yaw": 25
+    },
+    {
+      "id": "reclining-bark",
+      "label": "Bark · reclining 40",
+      "view": "bark",
+      "yaw": 10,
+      "save": true
+    },
+    {
+      "id": "field-texture",
+      "label": "Field reference · wood and surface",
+      "fieldPhoto": "field-03"
+    },
+    {
+      "id": "field-bark",
+      "label": "Field reference · bark",
+      "fieldPhoto": "field-06"
+    },
+    {
+      "id": "edge",
+      "label": "Woodland edge · 40",
+      "view": "edge",
+      "yaw": 0,
+      "save": true,
+      "fromStage": 16
+    },
+    {
+      "id": "field-edge",
+      "label": "Field reference · woodland edge",
+      "fieldPhoto": "field-02",
+      "fromStage": 16
+    },
+    {
+      "id": "edge-oblique",
+      "label": "Woodland edge · oblique",
+      "view": "edge",
+      "yaw": 25,
+      "fromStage": 16
+    },
+    {
+      "id": "field-crown",
+      "label": "Field reference · woodland crown",
+      "fieldPhoto": "field-04",
+      "fromStage": 16
+    },
+    {
+      "id": "beam28",
+      "label": "Reclining · 28 · front",
+      "seed": 28,
+      "age": 0.83,
+      "save": true,
+      "fromStage": 24
+    },
+    {
+      "id": "beam28-side",
+      "label": "Reclining · 28 · quarter turn",
+      "seed": 28,
+      "age": 0.83,
+      "yaw": 90,
+      "fromStage": 24
+    },
+    {
+      "id": "beam28-back",
+      "label": "Reclining · 28 · rear",
+      "seed": 28,
+      "age": 0.83,
+      "yaw": 180,
+      "fromStage": 24
+    },
+    {
+      "id": "field-beam",
+      "label": "Field reference · low axis",
+      "fieldPhoto": "field-01",
+      "fromStage": 24
+    }
+  ]
+}

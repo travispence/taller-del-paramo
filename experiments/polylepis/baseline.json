@@ -1,0 +1,16 @@
+{
+  "source": "Original Taller branching comparison before field-model experiments",
+  "sourcePage": "lab/polylepis-branching.html",
+  "fallbackPage": "lab/polylepis.html",
+  "capture": "Browser canvas and workshop screenshot",
+  "firstCaptureBase": "http://127.0.0.1:8897",
+  "localTreeState": "Prior uncommitted leaning/zigzag study above main 6666f0a",
+  "camera": "Original study framing; source fits both crown algorithms together",
+  "growth": 100,
+  "attractionTargets": false,
+  "panels": [
+    {"seed":40,"habit":"leaning","yaw":0}, {"seed":40,"habit":"leaning","yaw":90},
+    {"seed":28,"habit":"leaning","yaw":45}, {"seed":55,"habit":"zigzag","yaw":0}
+  ],
+  "renders": ["renders/00-baseline/workshop.png","renders/00-baseline/review.jpg"]
+}

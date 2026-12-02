@@ -2,6 +2,10 @@
 
 Open `lab/index.html` through GitHub Pages or any local static HTTP server. No build, external libraries or new dependencies are required beyond the existing plant generator. The studies are deliberately small and independent; they do not change exported plants or Cajas Expedition.
 
+## Polylepis workshop
+
+Open the [field study](polylepis.html) to rotate a seeded tree, inspect its wood and leaves, or view it among neighboring trees. The [original branching experiment](polylepis-branching.html) compares the fork generator with attraction-guided branching on the same trunk. [Field photographs, experiments and render history](../experiments/polylepis/iteration-log.md) · [Taxonomic comparison for Ecuador](../experiments/polylepis/references/ecuador-species.md)
+
 ## Learning guide
 
 Read [Field guide to procedural worlds](learn.html) for graphics foundations, math intuition, exercises and all 19 experiment explanations. It is ordinary HTML, works offline via the local HTTP server, and uses stable experiment IDs. When adding or changing a study, keep its corresponding lesson, limits, research link and exercise synchronized. Use `npm start` and open `/lab/learn.html` or `/lab/`.

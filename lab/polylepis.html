@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polylepis field study · Taller del Páramo</title>
+  <link rel="stylesheet" href="./polylepis-workshop.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Breadcrumb"><a href="../">Taller del Páramo</a><span aria-hidden="true">/</span><a href="./">Algorithm laboratory</a></nav>
+    <h1><i>Polylepis</i> field study</h1>
+  </header>
+  <main>
+    <section class="specimen" aria-label="Procedural specimen">
+      <fieldset class="views">
+        <legend class="visually-hidden">Study view</legend>
+        <input type="radio" name="view" id="view-tree" value="tree" checked><label for="view-tree">Tree</label>
+        <input type="radio" name="view" id="view-structure" value="structure"><label for="view-structure">Structure</label>
+        <input type="radio" name="view" id="view-bark" value="bark"><label for="view-bark">Bark</label>
+        <input type="radio" name="view" id="view-foliage" value="foliage"><label for="view-foliage">Foliage</label>
+        <input type="radio" name="view" id="view-woodland" value="woodland"><label for="view-woodland">Woodland</label>
+        <input type="radio" name="view" id="view-edge" value="edge" disabled><label for="view-edge" title="Woodland edge">Edge</label>
+      </fieldset>
+      <div class="plate">
+        <canvas id="field" role="img" aria-label="Generated Polylepis tree"></canvas>
+        <p id="render-state" role="status">Growing the specimen…</p>
+        <noscript>JavaScript is required to grow and rotate the specimen.</noscript>
+      </div>
+      <div class="rotation">
+        <label for="yaw">Rotate</label>
+        <input id="yaw" name="yaw" type="range" min="-180" max="180" step="1" value="0">
+        <output for="yaw" id="yaw-value">0°</output>
+        <a class="reference-jump" href="#field-reference">Field photo</a>
+      </div>
+      <section id="leaf-controls" hidden aria-label="Botanical leaf comparison">
+        <div class="leaf-choice">
+          <label for="leafProfile">Leaf comparator</label>
+          <select id="leafProfile" name="leafProfile" aria-describedby="leaf-traits">
+            <option value="reticulata">Polylepis reticulata</option>
+            <option value="simpsoniae">Polylepis simpsoniae</option>
+            <option value="incana">Polylepis incana</option>
+            <option value="lanuginosa">Polylepis lanuginosa</option>
+          </select>
+        </div>
+        <p id="leaf-traits"></p>
+        <p class="leaf-source">The field trees are identified to genus. <a href="../experiments/polylepis/renders/30/leaf-profiles.jpg">Compare all four profiles</a> · <a href="https://doi.org/10.3897/phytokeys.203.83529">Botanical reference</a></p>
+      </section>
+    </section>
+    <aside aria-label="Specimen settings and field photograph">
+      <section class="settings">
+        <h2>Specimen</h2>
+        <div class="setting">
+          <label for="seed">Seed</label>
+          <div class="seed-row">
+            <input id="seed" name="seed" type="number" inputmode="numeric" min="0" max="4294967295" step="1" value="40" required>
+            <button id="new-seed" type="button">New seed</button>
+          </div>
+        </div>
+        <div class="setting">
+          <label for="habit">Growth habit</label>
+          <select id="habit" name="habit">
+            <option value="leaning">Leaning</option>
+            <option value="zigzag">Elbowed</option>
+            <option value="reclining" disabled>Reclining</option>
+          </select>
+        </div>
+        <div class="setting">
+          <div class="range-row"><label for="age">Maturity</label><output for="age" id="age-value"></output></div>
+          <input id="age" name="age" type="range" min="0" max="1" step=".01" value=".72">
+        </div>
+        <div class="setting">
+          <div class="range-row"><label for="exposure">Wind exposure</label><output for="exposure" id="exposure-value"></output></div>
+          <input id="exposure" name="exposure" type="range" min="0" max="1" step=".01" value=".55">
+        </div>
+      </section>
+      <figure class="reference" id="field-reference">
+        <figcaption><h2>Field photograph</h2></figcaption>
+        <label class="visually-hidden" for="reference">Choose field photograph</label>
+        <select id="reference" name="reference"></select>
+        <a id="photo-link" href="../examples/plants/polylepis-leaning-40/reference.webp">
+          <img id="photo" src="../examples/plants/polylepis-leaning-40/reference.webp" alt="Leaning red-barked trunks beside a woodland path">
+        </a>
+        <p id="photo-credit">Photograph by Travis Pence</p>
+      </figure>
+    </aside>
+  </main>
+  <footer>
+    <span id="edition"></span>
+    <a href="./polylepis-branching.html">Original branching comparison</a>
+  </footer>
+  <script type="module" src="./polylepis-workshop.mjs"></script>
+</body>
+</html>

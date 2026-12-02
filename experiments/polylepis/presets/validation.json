@@ -1,0 +1,176 @@
+{
+  "defaults": {
+    "seed": 40,
+    "habit": "leaning",
+    "age": 0.8,
+    "exposure": 0.55,
+    "view": "tree",
+    "yaw": 0
+  },
+  "panels": [
+    {
+      "id": "mature-a",
+      "label": "Mature leaning · 7019 · front",
+      "seed": 7019,
+      "age": 0.9,
+      "exposure": 0.68,
+      "save": true
+    },
+    {
+      "id": "mature-b",
+      "label": "Mature leaning · 7019 · quarter turn",
+      "seed": 7019,
+      "age": 0.9,
+      "exposure": 0.68,
+      "yaw": 90
+    },
+    {
+      "id": "young-a",
+      "label": "Young leaning · 8441 · oblique",
+      "seed": 8441,
+      "age": 0.15,
+      "exposure": 0.35,
+      "yaw": 28
+    },
+    {
+      "id": "ref-leaning",
+      "label": "Field reference · leaning stems",
+      "photo": "polylepis-leaning-40"
+    },
+    {
+      "id": "open-a",
+      "label": "Mature elbowed · 217 · front",
+      "seed": 217,
+      "habit": "zigzag",
+      "exposure": 0.28,
+      "age": 0.75
+    },
+    {
+      "id": "open-b",
+      "label": "Mature elbowed · 217 · quarter turn",
+      "seed": 217,
+      "habit": "zigzag",
+      "exposure": 0.28,
+      "age": 0.75,
+      "yaw": 90
+    },
+    {
+      "id": "exposed-a",
+      "label": "High exposure · 9527 · oblique",
+      "seed": 9527,
+      "habit": "zigzag",
+      "exposure": 0.96,
+      "age": 0.58,
+      "yaw": -45
+    },
+    {
+      "id": "ref-elbow",
+      "label": "Field reference · low limbs",
+      "photo": "polylepis-zigzag-55"
+    },
+    {
+      "id": "bark",
+      "label": "Bark detail · 7019",
+      "view": "bark",
+      "seed": 7019,
+      "age": 0.9,
+      "exposure": 0.68,
+      "yaw": 75,
+      "save": true
+    },
+    {
+      "id": "foliage",
+      "label": "Leaf detail · 217",
+      "view": "foliage",
+      "seed": 217,
+      "habit": "zigzag",
+      "age": 0.75,
+      "yaw": -55,
+      "save": true
+    },
+    {
+      "id": "woodland",
+      "label": "Woodland · 9527",
+      "view": "woodland",
+      "seed": 9527,
+      "age": 0.58,
+      "exposure": 0.96,
+      "yaw": -35,
+      "save": true
+    },
+    {
+      "id": "ref-bark",
+      "label": "Field reference · woodland trunks",
+      "photo": "polylepis-3d"
+    },
+    {
+      "id": "young-elbow",
+      "label": "Young elbowed · 5113 · quarter turn",
+      "seed": 5113,
+      "habit": "zigzag",
+      "age": 0.19,
+      "exposure": 0.51,
+      "yaw": 90
+    },
+    {
+      "id": "old-rec",
+      "label": "Mature reclining · 2407 · oblique",
+      "seed": 2407,
+      "habit": "reclining",
+      "age": 0.97,
+      "exposure": 0.67,
+      "yaw": 38,
+      "save": true
+    },
+    {
+      "id": "young-rec",
+      "label": "Young reclining · 7869 · front",
+      "seed": 7869,
+      "habit": "reclining",
+      "age": 0.22,
+      "exposure": 0.51,
+      "yaw": 0
+    },
+    {
+      "id": "rec-field",
+      "label": "Field reference · reclining tree",
+      "fieldPhoto": "field-01"
+    },
+    {
+      "id": "new-edge",
+      "label": "Unseen stand · 10961 · front",
+      "seed": 10961,
+      "habit": "leaning",
+      "age": 0.74,
+      "view": "edge",
+      "yaw": 0,
+      "save": true
+    },
+    {
+      "id": "new-edge-oblique",
+      "label": "Unseen stand · 10961 · oblique",
+      "seed": 10961,
+      "habit": "leaning",
+      "age": 0.74,
+      "view": "edge",
+      "yaw": 55
+    },
+    {
+      "id": "held-bark",
+      "label": "Bark · reclining 2407",
+      "seed": 2407,
+      "habit": "reclining",
+      "age": 0.97,
+      "exposure": 0.67,
+      "view": "bark",
+      "yaw": -20,
+      "save": true
+    },
+    {
+      "id": "edge-field",
+      "label": "Field reference · woodland edge",
+      "fieldPhoto": "field-02"
+    }
+  ],
+  "title": "unseen seeds"
+}

@@ -1,0 +1,84 @@
+{
+  "defaults": {
+    "seed": 40,
+    "habit": "leaning",
+    "age": 0.8,
+    "exposure": 0.55,
+    "view": "tree",
+    "yaw": 0
+  },
+  "panels": [
+    {
+      "id": "front",
+      "label": "Leaning · 40 · front",
+      "save": true
+    },
+    {
+      "id": "side",
+      "label": "Leaning · 40 · quarter turn",
+      "yaw": 90
+    },
+    {
+      "id": "structure",
+      "label": "Branch structure · 40",
+      "view": "structure",
+      "yaw": 25
+    },
+    {
+      "id": "ref-leaning",
+      "label": "Field reference · leaning stems",
+      "photo": "polylepis-leaning-40"
+    },
+    {
+      "id": "three-quarter",
+      "label": "Leaning · 28 · oblique",
+      "seed": 28,
+      "yaw": 35
+    },
+    {
+      "id": "elbowed",
+      "label": "Elbowed · 55 · front",
+      "seed": 55,
+      "habit": "zigzag"
+    },
+    {
+      "id": "held-out",
+      "label": "Younger individual · 6328 · oblique",
+      "seed": 6328,
+      "age": 0.37,
+      "exposure": 0.3,
+      "yaw": -38
+    },
+    {
+      "id": "ref-elbow",
+      "label": "Field reference · low limbs",
+      "photo": "polylepis-zigzag-55"
+    },
+    {
+      "id": "bark",
+      "label": "Bark detail · 40",
+      "view": "bark",
+      "yaw": 15,
+      "save": true
+    },
+    {
+      "id": "foliage",
+      "label": "Foliage detail · 40",
+      "view": "foliage",
+      "yaw": 20,
+      "save": true
+    },
+    {
+      "id": "woodland",
+      "label": "Woodland · 40",
+      "view": "woodland",
+      "yaw": 20,
+      "save": true
+    },
+    {
+      "id": "ref-bark",
+      "label": "Field reference · woodland trunks",
+      "photo": "polylepis-3d"
+    }
+  ]
+}
