@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Model collection · Taller del Páramo</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: auto; max-width: 76rem; padding: 1rem clamp(1rem,4vw,3rem); color: #263b30; background: #faf9f3; font: 1rem/1.5 system-ui,sans-serif }
+    a { color: #305940; text-underline-offset: .2em }
+    h1, h2 { font-family: Georgia,serif; font-weight: 500; line-height: 1.12 }
+    h1 { margin: .1rem 0 .3rem; font-size: clamp(1.8rem,4.5vw,2.8rem) }
+    h2 { font-size: 1.5rem; margin: 0 0 .6rem }
+    [hidden] { display: none !important }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-bottom: .5rem; border-bottom: 1px solid #bfc7ba }
+    nav { display: flex; flex-wrap: wrap; gap: .2rem 1.15rem }
+    nav a { display: inline-flex; align-items: center; min-height: 44px }
+    nav [aria-current] { font-weight: 700; text-decoration-thickness: 3px }
+    nav small { margin-inline-start: .3rem; color: #52634e; font-weight: 400 }
+    .also { font-size: .9rem; color: #52634e }
+    .eyebrow { margin: 1rem 0 0; color: #52634e; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase }
+    .picker { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .4rem 0 .8rem }
+    .picker label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+    select, button, .picker .step { min-height: 44px; font: inherit; padding: .35rem .8rem; border: 1px solid #7e8b7b; border-radius: .4rem; background: white; color: inherit }
+    select { flex: 1 1 14rem; min-width: 0; max-width: 28rem }
+    button { cursor: pointer }
+    button.primary { background: #304f3b; color: white; border-color: #304f3b }
+    .picker .step { display: inline-flex; align-items: center; gap: .35rem; max-width: 13rem; overflow: hidden; white-space: nowrap; text-decoration: none }
+    .picker .step span { overflow: hidden; text-overflow: ellipsis }
+    .picker .step:hover { border-color: #305940 }
+    #position { color: #52634e; font-size: .9rem; font-variant-numeric: tabular-nums }
+    .viewer { display: grid; grid-template-columns: minmax(0,1fr) 18rem; gap: 1.2rem; align-items: start }
+    figure { margin: 0; display: grid; grid-template-columns: minmax(0,1fr); gap: 2px; background: #eeefe6; border-radius: .6rem; overflow: hidden }
+    figure.compare { grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
+    figure[aria-busy="true"] .stage { opacity: .55; transition: opacity .2s }
+    .stage, .reference { position: relative; margin: 0; background: #eeefe6 }
+    canvas, .stage img, .reference img { display: block; width: 100%; height: clamp(20rem,57svh,38rem); object-fit: contain }
+    canvas { touch-action: none; cursor: grab }
+    canvas:focus-visible { outline-offset: -4px }
+    .reference figcaption { position: absolute; left: .5rem; bottom: .5rem; right: .5rem; padding: .2rem .5rem; background: #faf9f3e6; border-radius: .3rem; font-size: .8rem }
+    #status { grid-column: 1 / -1; margin: 0; padding: .55rem 1rem; font-size: .9rem; background: #eeefe6 }
+    .info { display: grid; gap: .7rem; font-size: .95rem }
+    .info p { margin: 0 }
+    .info .detail { font-size: 1.05rem }
+    .info .actions { display: grid; gap: .3rem }
+    .info .actions a, .info .actions button { display: inline-flex; align-items: center; min-height: 40px; justify-self: start }
+    .info .thread { padding: .7rem .8rem; background: #e8ede2; border-radius: .5rem }
+    .info .hint { color: #52634e; font-size: .85rem }
+    .browse { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #bfc7ba }
+    .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem,1fr)); gap: .6rem; margin: 0; padding: 0; list-style: none }
+    .thumbs button { display: grid; width: 100%; height: 100%; padding: .35rem; gap: .3rem; text-align: left; background: white; border: 1px solid #d0d9ca; border-radius: .5rem; font-size: .82rem; line-height: 1.25 }
+    .thumbs button:hover { border-color: #7e8b7b }
+    .thumbs button[aria-current="true"] { border: 2px solid #305940; background: #e8ede2 }
+    .thumbs img, .thumbs .scene { width: 100%; aspect-ratio: 1; object-fit: contain; background: #f4f5ee; border-radius: .3rem }
+    .thumbs .scene { display: grid; place-items: center; font: italic 1.5rem Georgia, serif; color: #6b7d68 }
+    .thumbs .badge { font-size: .7rem; color: #2f6a4a; font-weight: 700 }
+    footer { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; padding-block: 2rem 1rem; font-size: .9rem }
+    @media (max-width: 52rem) { .viewer { grid-template-columns: minmax(0,1fr) } }
+    @media (max-width: 36rem) { figure.compare { grid-template-columns: minmax(0,1fr) } .picker .step { max-width: 9rem } }
+  </style>
+  <link rel="stylesheet" href="site-nav.css">
+</head>
+<body>
+<div class="taller-bar" role="navigation" aria-label="Taller del Páramo">
+  <a class="taller-bar-brand" href="./">Taller del Páramo</a>
+  <a href="./#threads">Experiments</a>
+  <a href="lab/learn.html">Learn</a>
+  <a href="lab/">Algorithm lab</a>
+  <a href="lab/field-notebook/">Field Notebook</a>
+  <a href="lab/research/">Research log</a>
+  <a href="collection.html" aria-current="page">Collection</a>
+  <a class="taller-bar-play" href="https://travispence.github.io/cajas-expedition/">Play Cajas ↗</a>
+</div>
+  <header>
+    <nav aria-label="Collection">
+      <a href="?group=plants">Plants</a>
+      <a href="?group=insects">Insects</a>
+      <a href="?group=landscapes">Landscapes</a>
+      <a href="?group=studies">Built environment</a>
+    </nav>
+    <span class="also">Also: <a href="plant-studio.html">Plant studio</a> · <a href="examples/wildlife/andean-teal/">Andean teal</a> · <a href="examples/wildlife/spectacled-bear-puya/">Oso de anteojos</a></span>
+  </header>
+  <main>
+    <p class="eyebrow" id="group-name">Plants</p>
+    <h1 id="name">Collection</h1>
+    <form class="picker" method="get" action="collection.html">
+      <a class="step" id="prev" href="#" title="Previous ( [ )">‹ <span></span></a>
+      <label for="item">Specimen or scene</label>
+      <select id="item" name="item"></select>
+      <a class="step" id="next" href="#" title="Next ( ] )"><span></span> ›</a>
+      <span id="position" aria-live="polite"></span>
+      <noscript><button class="primary">Open</button></noscript>
+    </form>
+    <div class="viewer">
+      <figure id="figure">
+        <div class="stage">
+          <canvas id="model" tabindex="0" aria-describedby="status" hidden></canvas>
+          <img id="illustration" hidden alt="">
+        </div>
+        <figure class="reference" id="reference" hidden>
+          <img id="reference-image" alt="">
+          <figcaption id="reference-caption"></figcaption>
+        </figure>
+        <p id="status" role="status">Loading…</p>
+      </figure>
+      <aside class="info" aria-label="About this item">
+        <p class="detail" id="detail"></p>
+        <div class="actions">
+          <button type="button" id="compare" hidden aria-pressed="false">Compare with field photo</button>
+          <button type="button" id="replay" hidden>Replay animation</button>
+          <a id="edit" hidden>Regrow in the plant studio</a>
+          <a id="download" download hidden>Download SVG</a>
+        </div>
+        <p class="thread" id="thread" hidden></p>
+        <p class="hint">Use [ and ] or the arrows above to step through. Pick a thumbnail below to jump.</p>
+      </aside>
+    </div>
+    <section class="browse" aria-labelledby="browse-heading">
+      <h2 id="browse-heading">All plants</h2>
+      <ul class="thumbs" id="thumbs"></ul>
+    </section>
+  </main>
+  <footer><a href="https://github.com/travispence/taller-del-paramo/blob/main/CREDITS.md">Collection credits</a><a href="./#threads">How these fit into Cajas Expedition</a></footer>
+  <script type="module" src="./collection.js"></script>
+<script type="module" src="workshop-nav.js"></script>
+</body>
+</html>

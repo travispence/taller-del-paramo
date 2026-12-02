@@ -1,0 +1,42 @@
+/* Shared workshop bar: the same way back to the map from every reading page. */
+.taller-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.1rem;
+  margin: 0;
+  padding: .25rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid #d0d9ca;
+  margin-bottom: .75rem;
+  background: #f1f2e9;
+  color: #263b30;
+  font: .9rem/1.4 system-ui, sans-serif;
+}
+.taller-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  color: #305940;
+  font-size: inherit;
+  text-underline-offset: .2em;
+}
+.taller-bar .taller-bar-brand {
+  margin-inline-end: auto;
+  color: #263b30;
+  font: 600 1.05rem Georgia, serif;
+  text-decoration: none;
+}
+.taller-bar [aria-current] {
+  font-weight: 700;
+  text-decoration-thickness: 3px;
+}
+.taller-bar .taller-bar-play {
+  font-weight: 600;
+}
+@media (max-width: 40rem) {
+  .taller-bar { gap: 0 .8rem; }
+  .taller-bar .taller-bar-brand { flex-basis: 100%; min-height: 40px; }
+  .taller-bar a { min-height: 40px; }
+}
+@media print { .taller-bar { display: none; } }

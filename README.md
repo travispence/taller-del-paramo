@@ -8,7 +8,7 @@ A local field-art studio for the plants, wildlife and landscapes of the Ecuadori
   <img src="examples/plants/oreocallis-racemes/master.svg" width="190" alt="Oreocallis flowering branch">
 </p>
 
-[Explore the plants, insects, landscapes, built environment and animated Andean teal on GitHub Pages](https://travispence.github.io/taller-del-paramo/).
+**[Open the workshop map](https://travispence.github.io/taller-del-paramo/)** to read every experiment in one place. It groups the studies by where they belong in Cajas Expedition (field notebook, Ruta 1 and the Polylepis grove, the botanical walk, lake shores and streams, wildlife encounters). Each one shows what it taught us, whether it is already in the game, and which lesson explains the technique. A learning path ties the 19 algorithm lessons to the experiments they feed. The [collection viewer](https://travispence.github.io/taller-del-paramo/collection.html) still opens the plants, insects, landscapes and built environment.
 
 ## Work from a field observation
 

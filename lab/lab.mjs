@@ -135,7 +135,68 @@ function showFieldExample(id) {
     container.append(link);
   }
 }
-function select(id){stop();active=experiments.find(x=>x.id===id)||experiments[0];$('experiment').value=active.id;$('title').textContent=active.title;$('explain').textContent=active.explain;$('limits').textContent=active.limits;$('application').textContent=active.application;$('lesson').href='learn.html#'+active.id;$('paper').href=active.paper;$('paper').textContent='Research reference · '+active.year;$('parameter-label').textContent=active.param;Object.assign($('parameter'),{min:active.min,max:active.max,step:active.initial%1?'.5':'1',value:active.initial});$('progress').value=70;brush=[];$('clear').disabled=active.id!=='sketch';for(const b of $('catalog').children)b.setAttribute('aria-current',String(b.dataset.id===active.id));history.replaceState(null,'','#'+active.id);showFieldExample(active.id);
+// Studies grouped as in the workshop map's learning path, with the experiment each group feeds.
+const STUDY_GROUPS = [
+  ['Branches and crowns', 'polylepis', 'Polylepis woodland', ['colonization', 'selforg', 'environment', 'variation', 'sketch']],
+  ['Leaves, flowers and surfaces', 'plant-library', 'Plant library', ['phyllotaxis', 'flowers', 'hair', 'leaf', 'venation', 'pigment', 'development', 'illustration']],
+  ['Many plants on screen', 'puya', 'Puya detail switching', ['rendering', 'ecosystems']],
+  ['Land and water', 'streams', 'Streams near Toreadora', ['terrain', 'community']],
+  ['Motion and contact', 'teal', 'Andean teal', ['physics', 'interaction']],
+];
+const STUDY_THREADS = { hair: ['puya', 'Woolly Puya'], community: ['communities', 'Where plants grow'], physics: ['bear', 'Bear and Puya encounter'] };
+const studyOrder = STUDY_GROUPS.flatMap(group => group[3]).filter(id => experiments.some(e => e.id === id));
+for (const e of experiments) if (!studyOrder.includes(e.id)) studyOrder.push(e.id);
+const studyById = id => experiments.find(e => e.id === id);
+
+function buildCatalog() {
+  const picker = $('experiment');
+  const catalog = $('catalog');
+  for (const [title, , feeds, ids] of STUDY_GROUPS) {
+    const group = document.createElement('optgroup');
+    group.label = title;
+    const section = document.createElement('section');
+    section.className = 'catalog-group';
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+    const note = document.createElement('small');
+    note.textContent = ' · feeds ' + feeds;
+    heading.append(note);
+    const grid = document.createElement('div');
+    grid.className = 'catalog';
+    for (const id of ids) {
+      const e = studyById(id);
+      if (!e) continue;
+      group.append(new Option(e.title, e.id));
+      const button = document.createElement('button');
+      button.dataset.id = e.id;
+      button.textContent = e.title + ' · ' + e.year;
+      button.onclick = () => { select(e.id); $('title').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      grid.append(button);
+    }
+    picker.append(group);
+    section.append(heading, grid);
+    catalog.append(section);
+  }
+}
+
+function neighbour(step) {
+  const at = studyOrder.indexOf(active.id);
+  return studyById(studyOrder[(at + step + studyOrder.length) % studyOrder.length]);
+}
+
+function showPosition() {
+  const prev = neighbour(-1), next = neighbour(1);
+  $('prev-study').querySelector('span').textContent = prev.title;
+  $('next-study').querySelector('span').textContent = next.title;
+  $('study-position').textContent = `${studyOrder.indexOf(active.id) + 1} of ${studyOrder.length}`;
+  const group = STUDY_GROUPS.find(g => g[3].includes(active.id));
+  const [thread, name] = STUDY_THREADS[active.id] ?? (group ? [group[1], group[2]] : ['threads', 'the workshop map']);
+  const link = $('thread-link');
+  link.href = '../#' + thread;
+  link.textContent = 'Used in Cajas: ' + name;
+}
+
+function select(id){stop();active=experiments.find(x=>x.id===id)||experiments[0];$('experiment').value=active.id;$('title').textContent=active.title;$('explain').textContent=active.explain;$('limits').textContent=active.limits;$('application').textContent=active.application;$('lesson').href='learn.html#'+active.id;$('paper').href=active.paper;$('paper').textContent='Research reference · '+active.year;$('parameter-label').textContent=active.param;Object.assign($('parameter'),{min:active.min,max:active.max,step:active.initial%1?'.5':'1',value:active.initial});$('progress').value=70;brush=[];$('clear').disabled=active.id!=='sketch';for(const b of $('catalog').querySelectorAll('button'))b.setAttribute('aria-current',String(b.dataset.id===active.id));history.replaceState(null,'','#'+active.id);showPosition();showFieldExample(active.id);
 communitySynthetic.checked = true;
 communityTrials.checked = false;
 communityError = false;
@@ -154,4 +215,15 @@ parameter.addEventListener('input', () => {
   }
 });
 
-for(const e of experiments){$('experiment').add(new Option(e.title,e.id));const b=document.createElement('button');b.dataset.id=e.id;b.textContent=e.title+' · '+e.year;b.onclick=()=>select(e.id);$('catalog').append(b)}$('experiment').onchange=()=>select($('experiment').value);for(const id of ['parameter','progress','seed'])$(id).oninput=queue;$('reset').onclick=()=>{select(active.id);$('seed').value=4477;queue()};$('shuffle').onclick=()=>{$('seed').value=Math.floor(Math.random()*100000);queue()};$('clear').onclick=()=>{brush=[];queue()};$('play').onclick=()=>{if(timer!==null){stop();return}if(Number($('progress').value)>=100)$('progress').value=0;$('play').textContent='Pause';timer=setInterval(()=>{const p=Number($('progress').value);if(p>=100){stop();return}$('progress').value=p+2;queue()},150)};function paint(e){if(active.id!=='sketch'||brush.length>=300)return;const b=canvas.getBoundingClientRect(),x=(e.clientX-b.left)*800/b.width,y=(e.clientY-b.top)*480/b.height,r=seeded(Number($('seed').value)+brush.length);for(let i=0;i<5&&brush.length<300;i++){const a=r()*Math.PI*2,d=r()*Number($('parameter').value);brush.push([x+Math.cos(a)*d,y+Math.sin(a)*d])}queue()}canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);paint(e)};canvas.onpointermove=e=>{if(e.buttons)paint(e)};select(location.hash.slice(1));
+buildCatalog();$('experiment').onchange=()=>select($('experiment').value);for(const id of ['parameter','progress','seed'])$(id).oninput=queue;$('reset').onclick=()=>{select(active.id);$('seed').value=4477;queue()};$('shuffle').onclick=()=>{$('seed').value=Math.floor(Math.random()*100000);queue()};$('clear').onclick=()=>{brush=[];queue()};$('play').onclick=()=>{if(timer!==null){stop();return}if(Number($('progress').value)>=100)$('progress').value=0;$('play').textContent='Pause';timer=setInterval(()=>{const p=Number($('progress').value);if(p>=100){stop();return}$('progress').value=p+2;queue()},150)};function paint(e){if(active.id!=='sketch'||brush.length>=300)return;const b=canvas.getBoundingClientRect(),x=(e.clientX-b.left)*800/b.width,y=(e.clientY-b.top)*480/b.height,r=seeded(Number($('seed').value)+brush.length);for(let i=0;i<5&&brush.length<300;i++){const a=r()*Math.PI*2,d=r()*Number($('parameter').value);brush.push([x+Math.cos(a)*d,y+Math.sin(a)*d])}queue()}canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);paint(e)};canvas.onpointermove=e=>{if(e.buttons)paint(e)};select(location.hash.slice(1));
+$('prev-study').onclick = () => select(neighbour(-1).id);
+$('next-study').onclick = () => select(neighbour(1).id);
+addEventListener('hashchange', () => {
+  const id = location.hash.slice(1);
+  if (id !== active.id && studyById(id)) select(id);
+});
+addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest?.('input, select, textarea')) return;
+  if (event.key === '[' || event.code === 'BracketLeft') select(neighbour(-1).id);
+  else if (event.key === ']' || event.code === 'BracketRight') select(neighbour(1).id);
+});

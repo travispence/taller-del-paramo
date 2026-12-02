@@ -3,65 +3,519 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Model collection · Taller del Páramo</title>
+  <title>Taller del Páramo · the workshop behind Cajas Expedition</title>
+  <meta name="description" content="Procedural plants, stones, water and wildlife from the Ecuadorian páramo: every experiment, what it taught us, and where it fits in Cajas Expedition.">
+  <link rel="stylesheet" href="site-nav.css">
+  <script>
+    // The collection viewer used to live at this address: keep old ?group=, ?item= and ?plant= links working.
+    if (/[?&](group|item|plant)=/.test(location.search)) location.replace('collection.html' + location.search + location.hash);
+  </script>
   <style>
     * { box-sizing: border-box }
-    body { margin: auto; max-width: 68rem; padding: 1rem clamp(1rem,4vw,3rem); color: #263b30; background: #faf9f3; font: 1rem/1.5 system-ui,sans-serif }
-    header,footer,form { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem }
-    header,footer { justify-content: space-between; padding-block: 1rem }
-    header { border-bottom: 1px solid #bfc7ba }
-    header strong,h1 { font-family: Georgia,serif }
-    header strong { font-size: 1.35rem }
-    a { color: #305940; text-underline-offset: .2em }
-    h1 { margin: 1.25rem 0 .6rem; font-size: clamp(2rem,5vw,3.4rem); font-weight: 500; line-height: 1.12 }
-    select,button { max-width: 100%; min-height: 48px; font: inherit; padding: .4rem .8rem; border: 1px solid #7e8b7b; border-radius: .4rem }
-    select { background: white; color: inherit }
-    button { background: #304f3b; color: white; cursor: pointer }
-    figure { margin: 1rem 0 0; background: #eeefe6; border-radius: .6rem; overflow: hidden }
-    canvas,img { display: block; width: 100%; height: clamp(20rem,57svh,38rem); object-fit: contain }
-    canvas { touch-action: none; cursor: grab }
-    canvas:focus-visible { outline-offset: -4px }
-    [hidden] { display: none }
-    figcaption { padding: .6rem 1rem; font-size: .9rem }
-    @media (max-width: 32rem) { label { width: 100% } select { flex: 1; min-width: 0 } }
-    nav { display: flex; flex-wrap: wrap; gap: .45rem 1.15rem }
-    nav [aria-current] { font-weight: 700; text-decoration-thickness: 3px }
-    figcaption button { margin-inline-start: .75rem }
+    :root { --ink: #263b30; --soft: #52634e; --line: #d0d9ca; --paper: #faf9f3; --card: #f1f2e9; --link: #305940;
+      --game: #2f6a4a; --game-bg: #dcebdf; --cand: #8a5a12; --cand-bg: #f4e6c8; --study: #4d5f7a; --study-bg: #e2e8f1; --tool: #6b4d73; --tool-bg: #ece2ee }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.6 system-ui, sans-serif }
+    a { color: var(--link); text-underline-offset: .2em }
+    h1, h2, h3 { font-family: Georgia, serif; font-weight: 500; line-height: 1.15 }
+    .wrap { width: min(100% - 2rem, 72rem); margin-inline: auto }
+    section { padding-block: 2.5rem; border-bottom: 1px solid var(--line) }
+    section > .wrap > h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); margin: 0 0 .4rem }
+    .intro { max-width: 68ch; color: var(--soft); margin: 0 0 1.5rem }
+
+    /* Hero */
+    .hero { padding-block: 3rem 2.5rem }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); margin: 0 0 .3rem }
+    .hero .tag { font: italic 1.3rem Georgia, serif; color: var(--soft); margin: 0 0 1rem }
+    .hero p { max-width: 64ch }
+    .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem }
+    .button { display: inline-flex; align-items: center; min-height: 48px; padding: .4rem 1rem; border-radius: .4rem; border: 1px solid var(--link); text-decoration: none; font-weight: 600 }
+    .button.primary { background: var(--link); color: white }
+    .glance { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 1.8rem 0 0; padding: 0; list-style: none; color: var(--soft); font-size: .95rem }
+    .glance strong { display: block; color: var(--ink); font: 1.7rem Georgia, serif }
+
+    /* Pipeline */
+    .pipeline { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; counter-reset: step }
+    .pipeline li:last-child { grid-column: 1 / -1 }
+    @media (min-width: 66rem) { .pipeline { grid-template-columns: repeat(7, minmax(0, 1fr)) } .pipeline li:last-child { grid-column: auto } }
+    .pipeline li { position: relative; padding: .9rem .9rem 1rem; background: var(--card); border-radius: .5rem; counter-increment: step }
+    .pipeline li::before { content: counter(step); display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; margin-bottom: .35rem; border-radius: 50%; background: var(--ink); color: white; font-size: .85rem; font-weight: 700 }
+    .pipeline li:last-child { background: var(--game-bg) }
+    .pipeline h3 { margin: 0 0 .25rem; font-size: 1.1rem }
+    .pipeline p { margin: 0 0 .4rem; font-size: .9rem }
+    .pipeline .lvl { font-size: .78rem; color: var(--soft); font-weight: 600; letter-spacing: .02em }
+    .pipeline a { font-size: .9rem }
+    .owners { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem 2rem; margin-top: 1.5rem; font-size: .95rem }
+    .owners h3 { font-size: 1.15rem; margin: 0 0 .2rem }
+    .owners p { margin: 0 }
+    details.scale { margin-top: 1.2rem; font-size: .92rem }
+    details.scale summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--link) }
+    details.scale table { border-collapse: collapse; margin-top: .4rem }
+    details.scale td { padding: .25rem .8rem .25rem 0; vertical-align: top; border-bottom: 1px solid var(--line) }
+    details.scale td:first-child { font-weight: 700; font-variant-numeric: tabular-nums }
+
+    /* Status chips */
+    .status { display: inline-block; padding: .05rem .55rem; border-radius: 1rem; font-size: .78rem; font-weight: 700; letter-spacing: .02em; white-space: nowrap }
+    .status.game { color: var(--game); background: var(--game-bg) }
+    .status.cand { color: var(--cand); background: var(--cand-bg) }
+    .status.study { color: var(--study); background: var(--study-bg) }
+    .status.tool { color: var(--tool); background: var(--tool-bg) }
+    .legend { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: 0 0 1rem; padding: 0; list-style: none; font-size: .9rem; color: var(--soft) }
+    .jump { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin: 0 0 1.5rem; padding: 0; list-style: none; font-size: .95rem }
+    .jump a { display: inline-flex; min-height: 44px; align-items: center }
+
+    /* Threads */
+    .place { margin-top: 2.2rem }
+    .place > h3 { font-size: 1.5rem; margin: 0 0 .2rem }
+    .place > p { margin: 0 0 1rem; max-width: 70ch; color: var(--soft) }
+    .thread { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.3rem; padding: 1.2rem; margin-bottom: 1rem; background: white; border: 1px solid var(--line); border-radius: .6rem; scroll-margin-top: 1rem }
+    .thread:target { outline: 3px solid #567957; outline-offset: 2px }
+    .thread.noimg { grid-template-columns: minmax(0, 1fr) }
+    .thread img { width: 100%; height: auto; aspect-ratio: 424 / 240; object-fit: cover; border-radius: .4rem; background: var(--card) }
+    .thread img.plate { object-fit: contain; padding: .3rem }
+    .thread h4 { font: 500 1.35rem/1.2 Georgia, serif; margin: .35rem 0 .3rem }
+    .thread .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin: 0; font-size: .82rem; color: var(--soft) }
+    .thread .lede { margin: 0 0 .6rem }
+    .thread dl { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: .35rem 1rem; margin: 0; font-size: .94rem }
+    .thread dt { font-weight: 700; color: var(--soft) }
+    .thread dd { margin: 0 }
+    .thread .links { margin: .8rem 0 0; display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; font-size: .94rem }
+    .thread .links a { display: inline-flex; align-items: center; min-height: 44px }
+    .thread .links a.go { font-weight: 700 }
+
+    /* Learning path */
+    .path { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none }
+    .path > li { padding: 1rem 1.1rem; background: white; border: 1px solid var(--line); border-radius: .6rem }
+    .path h3 { margin: 0 0 .2rem; font-size: 1.2rem }
+    .path .feeds { margin: 0 0 .5rem; font-size: .85rem; color: var(--soft) }
+    .path ul { margin: 0; padding: 0; list-style: none; font-size: .93rem }
+    .path ul li { display: flex; justify-content: space-between; gap: .6rem; padding: .3rem 0; border-top: 1px solid #eceee6 }
+    .path ul li span { white-space: nowrap; font-size: .85rem }
+
+    /* Log */
+    .log { margin: 0; padding: 0; list-style: none }
+    .log li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: .8rem; padding: .7rem 0; border-top: 1px solid var(--line) }
+    .log .n { font: 1.2rem Georgia, serif; color: var(--soft) }
+    .log p { margin: 0 }
+    .log strong a { color: var(--ink) }
+    .docs { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .6rem 1.5rem; margin-top: 1.4rem; font-size: .94rem }
+    .docs p { margin: 0 }
+
+    /* Tools */
+    .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none }
+    .tools li { padding: 1rem 1.1rem; background: var(--card); border-radius: .6rem }
+    .tools h3 { margin: 0 0 .25rem; font-size: 1.15rem }
+    .tools p { margin: 0; font-size: .93rem }
+
+    footer { padding-block: 2rem 3rem; font-size: .9rem; color: var(--soft) }
+    footer p { max-width: 75ch }
+
+    @media (max-width: 44rem) {
+      .thread { grid-template-columns: minmax(0, 1fr); padding: 1rem }
+      .thread dl { grid-template-columns: minmax(0, 1fr); gap: 0 }
+      .thread dd { margin-bottom: .5rem }
+      .log li { grid-template-columns: minmax(0, 1fr); gap: 0 }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <strong>Taller del Páramo</strong>
-    <nav aria-label="Collection">
-      <a href="?group=plants">Plants</a>
-      <a href="?group=insects">Insects</a>
-      <a href="?group=landscapes">Landscapes</a>
-      <a href="?group=studies">Built environment</a>
-      <a href="plant-studio.html">Plant studio</a>
-      <a href="lab/field-notebook/">Field Notebook</a>
-      <a href="lab/research/">Research waves</a>
-      <a href="lab/">Algorithm laboratory</a>
-      <a href="lab/learn.html">Learn</a>
-      <a href="examples/wildlife/andean-teal/">Andean teal</a>
-      <a href="examples/wildlife/spectacled-bear-puya/">Oso de anteojos</a>
-    </nav>
+  <div class="taller-bar" role="navigation" aria-label="Taller del Páramo">
+    <a class="taller-bar-brand" href="./" aria-current="page">Taller del Páramo</a>
+    <a href="#threads">Experiments</a>
+    <a href="lab/learn.html">Learn</a>
+    <a href="lab/">Algorithm lab</a>
+    <a href="lab/field-notebook/">Field Notebook</a>
+    <a href="lab/research/">Research log</a>
+    <a href="collection.html">Collection</a>
+    <a class="taller-bar-play" href="https://travispence.github.io/cajas-expedition/">Play Cajas ↗</a>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <h1>Taller del Páramo</h1>
+      <p class="tag">The workshop behind Cajas Expedition</p>
+      <p>Field photographs from the Cajas massif become procedural plants, stones, streams and wildlife here. Each experiment is a small study with an honest verdict: what it reproduces, what it doesn't yet, and whether it's ready to walk past in the game.</p>
+      <p>This page gathers every experiment in one place. Read it by <a href="#threads">where it belongs in the game</a>, follow the <a href="#learn">learning path</a> to understand the techniques, or check the <a href="#log">research log</a> for what changed most recently.</p>
+      <div class="actions">
+        <a class="button primary" href="#threads">Browse the experiments</a>
+        <a class="button" href="lab/learn.html">Start learning</a>
+        <a class="button" href="https://travispence.github.io/cajas-expedition/">Play Cajas Expedition ↗</a>
+      </div>
+      <ul class="glance" aria-label="At a glance">
+        <li><strong>11</strong> experiment threads</li>
+        <li><strong>5</strong> already in the game</li>
+        <li><strong>2</strong> exports waiting for a game trial</li>
+        <li><strong>19</strong> algorithm lessons</li>
+        <li><strong>8</strong> research waves</li>
+      </ul>
+    </div>
   </header>
-  <main>
-    <h1>Plants</h1>
-    <form method="get" action="./">
-      <label for="item">Specimen or scene</label>
-      <select id="item" name="item"></select>
-      <button>Open</button>
-    </form>
-    <figure>
-      <canvas id="model" tabindex="0" aria-describedby="status" hidden></canvas>
-      <img id="illustration" hidden alt="">
-      <figcaption><span id="status" role="status">Loading…</span>
-        <button type="button" id="replay" hidden>Replay</button>
-      </figcaption>
-    </figure>
-  </main>
-  <footer><a id="edit" hidden>Edit growth parameters</a><a id="download" download hidden>Download SVG</a><a href="https://github.com/travispence/taller-del-paramo/blob/main/CREDITS.md">Collection credits</a></footer>
-  <script type="module" src="./collection.js"></script>
+
+  <section id="pipeline" aria-labelledby="pipeline-heading">
+    <div class="wrap">
+      <h2 id="pipeline-heading">From a field photo to the game</h2>
+      <p class="intro">Every thread below moves along the same path. The level numbers come from the workshop's <a href="#scale">maturity scale</a>, so a teaching sketch and a game-ready export are never confused.</p>
+      <ol class="pipeline">
+        <li><h3>Observe</h3><p>Photograph a plant, shore or stone and mark the landmarks that matter.</p><p class="lvl">Levels 0–1</p><a href="lab/field-notebook/local/">Mark a field photo</a></li>
+        <li><h3>Learn</h3><p>Understand the technique with a small interactive study.</p><p class="lvl">Level 2</p><a href="lab/learn.html">Learning guide</a></li>
+        <li><h3>Generate</h3><p>Build a seeded procedural model that can be regrown and varied.</p><p class="lvl">Level 3</p><a href="plant-studio.html">Plant growth studio</a></li>
+        <li><h3>Compare</h3><p>Line the render up with the photo and judge the resemblance.</p><p class="lvl">Levels 4–5</p><a href="lab/field-notebook/">Field Notebook</a></li>
+        <li><h3>Test in a scene</h3><p>Walk past it, measure frame cost, watch detail switch.</p><p class="lvl">Level 6</p><a href="experiments/puya/woodland.html">Woodland walk</a></li>
+        <li><h3>Export</h3><p>A file with a runtime contract: scale, axes, budget, fallbacks.</p><p class="lvl">Level 7</p><a href="https://github.com/travispence/taller-del-paramo/blob/main/lab/research/asset-handoff.md#promotion-procedure">Promotion procedure</a></li>
+        <li><h3>In the game</h3><p>Cajas copies the asset at a pinned revision and checks it in play.</p><p class="lvl">Level 8</p><a href="https://travispence.github.io/cajas-expedition/">Cajas Expedition ↗</a></li>
+      </ol>
+      <div class="owners">
+        <div><h3>Taller owns the experiments</h3><p>Procedural generators, editable artwork, presets, reference comparisons and candidate exports. Nothing here is a validated botanical or ecological model.</p></div>
+        <div><h3>Cajas owns the playable world</h3><p>Terrain, placement, controls, wildlife behavior, budgets and fallbacks. The game keeps its own copies: its importer is pinned to Taller <a href="https://github.com/travispence/taller-del-paramo/tree/48d1203547de6a6bff50ae16e4fa2548635089a0"><code>48d1203</code></a> and rebuilds 49 files from it.</p></div>
+      </div>
+      <details class="scale" id="scale">
+        <summary>The maturity scale, level by level</summary>
+        <table>
+          <tbody>
+            <tr><td>0</td><td>Reference collected.</td></tr>
+            <tr><td>1</td><td>Research and a documented concept.</td></tr>
+            <tr><td>2</td><td>Runnable teaching experiment.</td></tr>
+            <tr><td>3</td><td>Functional procedural implementation.</td></tr>
+            <tr><td>4</td><td>Recognizable visual approximation, supported by a rendered review.</td></tr>
+            <tr><td>5</td><td>Reference-reviewed generator with controlled variation.</td></tr>
+            <tr><td>6</td><td>Asset inspected in a representative environment.</td></tr>
+            <tr><td>7</td><td>Exportable, optimized candidate with an explicit runtime contract and budget.</td></tr>
+            <tr><td>8</td><td>Validation in a particular downstream implementation and revision.</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </div>
+  </section>
+
+  <section id="threads" aria-labelledby="threads-heading">
+    <div class="wrap">
+      <h2 id="threads-heading">Experiments, by where they belong in the game</h2>
+      <p class="intro">Each thread collects one subject's studies, renders and notes. Open it to try the experiment, read the lesson behind it, or check the evidence.</p>
+      <ul class="legend" aria-label="Status key">
+        <li><span class="status game">In the game</span> Cajas ships an asset from this thread</li>
+        <li><span class="status cand">Candidate</span> an export is ready for a game trial</li>
+        <li><span class="status study">Study</span> learning and reference, no game asset yet</li>
+        <li><span class="status tool">Method</span> a workshop tool every thread uses</li>
+      </ul>
+      <ul class="jump" aria-label="Jump to a place">
+        <li><a href="#place-field">Field notebook</a></li>
+        <li><a href="#place-ruta">Ruta 1 and the Polylepis grove</a></li>
+        <li><a href="#place-slopes">Botanical walk and slopes</a></li>
+        <li><a href="#place-shores">Lake shores and streams</a></li>
+        <li><a href="#place-encounters">Wildlife encounters</a></li>
+      </ul>
+
+      <div class="place" id="place-field">
+        <h3>The field notebook</h3>
+        <p>In the game you photograph a plant or bird and it opens a notebook page. The workshop's Field Notebook is the same habit turned into a method: every reconstruction starts from a photo and a few named landmarks.</p>
+
+        <article class="thread" id="field-notebook">
+          <img src="lab/research/previews/alignment.webp" width="424" height="240" loading="lazy" alt="Paired markers show the bank, rock and reed fringe in the blended inlet images.">
+          <div>
+            <p class="meta"><span class="status tool">Method</span><span>Level 3 workshop tool</span></p>
+            <h4>Observation records and photo alignment</h4>
+            <p class="lede">Mark features on a field photo, attach a render, and fit one to the other from paired landmarks. Records save as small JSON files; your photos never leave the device.</p>
+            <dl>
+              <dt>What we learned</dt><dd>At Taitachugo, aligning the bank and an exposed rock leaves the held-back reed point 4.60 px off. Keeping one landmark in reserve turns "looks close" into a number.</dd>
+              <dt>In Cajas</dt><dd>Mirrors the in-game field camera and notebook. It is a workshop tool, not a game asset.</dd>
+              <dt>Still open</dt><dd>A photo from another viewpoint still needs manual camera matching.</dd>
+            </dl>
+            <p class="links"><a class="go" href="lab/field-notebook/local/?example=inlet">Try the Taitachugo alignment</a><a href="lab/field-notebook/">Open the Field Notebook</a><a href="lab/learn.html#field-comparison">Lesson: photo to reconstruction</a><a href="https://github.com/travispence/taller-del-paramo/blob/main/lab/field-notebook/README.md">Method notes</a></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="place" id="place-ruta">
+        <h3>Ruta 1 and the Polylepis grove</h3>
+        <p>The guided walk follows a kilometre of mapped trail from Toreadora. The grove's trees and the stones underfoot come from these two threads.</p>
+
+        <article class="thread" id="polylepis">
+          <img src="lab/research/previews/upper-crown.webp" width="424" height="240" loading="lazy" alt="The model tree has sloping sprays above an open fork.">
+          <div>
+            <p class="meta"><span class="status game">In the game</span><span>Stage 34 in Cajas · stage 39 study at level 4</span></p>
+            <h4>Polylepis woodland</h4>
+            <p class="lede">Twisted paper-bark trees grown from trunk, fork and shoot rules, reviewed over 39 numbered stages against field photos.</p>
+            <dl>
+              <dt>What we learned</dt><dd>Stage 37 carries foliage sprays along their real supporting twigs; stage 39 keeps the fork occupied and lets the upper-left crown slope outward. The higher right tuft on seed 5113 still reads too round.</dd>
+              <dt>In Cajas</dt><dd>The Ruta 1 grove instances three stage 34 habits (zigzag, leaning, reclining; 5,838–9,002 triangles each) with field-photo bark and moss, fading to simpler trees at 16–27 m.</dd>
+              <dt>Still open</dt><dd>The game bundle was a one-time bake: there is no checked-in exporter yet, so it can't be rebuilt from the pin and seeds alone.</dd>
+            </dl>
+            <p class="links"><a class="go" href="lab/polylepis.html?stage=39&amp;seed=5113&amp;habit=zigzag&amp;age=.19&amp;exposure=.51&amp;yaw=90">Rotate the stage 39 tree</a><a href="lab/polylepis-forest.html">Walk the forest</a><a href="lab/learn.html#colonization">Lesson: space colonization</a><a href="https://github.com/travispence/taller-del-paramo/blob/main/experiments/polylepis/upper-crown.md">Upper-crown notes</a><a href="https://travispence.github.io/cajas-expedition/experiments/flight/?practice=polylepis&amp;walkView=follow&amp;walkPace=2&amp;walkDistance=7">Walk the grove in Cajas ↗</a></p>
+          </div>
+        </article>
+
+        <article class="thread" id="boulders">
+          <img src="lab/research/previews/boulder.webp" width="424" height="240" loading="lazy" alt="A squat angular boulder has bare stone shoulders and green lower seams.">
+          <div>
+            <p class="meta"><span class="status cand">Candidate</span><span>Level 7 export candidate</span></p>
+            <h4>Boulders and foot contact</h4>
+            <p class="lede">Seeded stones with bare shoulders, moss in the recesses and a footprint shadow, exported as matching coarse and fine meshes that share one walking surface.</p>
+            <dl>
+              <dt>What we learned</dt><dd>A separate collider was rejected: at the edges it blocked a 16.5 cm step the visible rock left clear. The shared-surface version agreed at all 14,884 sampled positions. On Ruta 1 the gentle placement seats within 14.4 cm; the steep one leaves a 36.9 cm gap.</dd>
+              <dt>In Cajas</dt><dd>Not placed yet. The gentle Ruta 1 site is ready for an off-trail WebGL visual trial.</dd>
+              <dt>Still open</dt><dd>A re-seated steep placement and a look from the walking camera in a real scene.</dd>
+            </dl>
+            <p class="links"><a class="go" href="lab/rock-surface/?seed=4477&amp;support=shared-v1&amp;resolution=48">Inspect the boulder</a><a href="experiments/rock-handoff/terrain-contact.webp">Compare the two slopes</a><a href="lab/learn.html#terrain">Lesson: terrain</a><a href="https://github.com/travispence/taller-del-paramo/blob/main/experiments/rock-handoff/README.md">Handoff record</a></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="place" id="place-slopes">
+        <h3>The botanical walk and páramo slopes</h3>
+        <p>The game's Botanical Walk and field notebook plant pages draw on the workshop's plant library. These threads cover the plants themselves and where they should grow.</p>
+
+        <article class="thread" id="puya">
+          <img src="lab/research/previews/woodland.webp" width="424" height="240" loading="lazy" alt="A pale flowering Puya stands beside a trail sheltered by branching trees.">
+          <div>
+            <p class="meta"><span class="status game">In the game</span><span class="status cand">Candidate</span><span>Close-up at level 4 · detail switching at level 7</span></p>
+            <h4>Woolly Puya</h4>
+            <p class="lede">The giant woolly rosette near Estrellascocha: brown bracts, blue flowers and pale felt, rebuilt from one field photo and tested at walking distance.</p>
+            <dl>
+              <dt>What we learned</dt><dd>Shorter fibers over the bract faces made the head legible. A mid-detail export saves 38% of triangles and still holds its outline at 3 m. On a woodland walk, switching by distance cut Puya triangles by about 27%.</dd>
+              <dt>In Cajas</dt><dd>The ordinary Puya is part of the Botanical Walk. The woolly close-up and the distance-switching rule are waiting for a frame-cost trial in a real Cajas scene.</dd>
+              <dt>Still open</dt><dd>The lower head is too narrow, and some wool thins in shadow at the switch.</dd>
+            </dl>
+            <p class="links"><a class="go" href="experiments/puya/woodland.html?route=trail&amp;policy=distance&amp;sample=159">Walk past three Puya</a><a href="experiments/puya/">Compare with the photo</a><a href="lab/learn.html#hair">Lesson: hairy plants</a><a href="lab/learn.html#performance">Lesson: level of detail</a><a href="https://github.com/travispence/taller-del-paramo/blob/main/experiments/puya/README.md">Study notes</a></p>
+          </div>
+        </article>
+
+        <article class="thread" id="tucshi">
+          <img src="experiments/gynoxys/renders/8127-shoots-candidate.webp" loading="lazy" alt="Silvery paired leaves and small yellow flower heads crowd the tips of a tucshi shrub.">
+          <div>
+            <p class="meta"><span class="status study">Study</span><span>Level 4 visual study</span></p>
+            <h4>Tucshi shrubs (Gynoxys)</h4>
+            <p class="lede">Compact silver-green shrubs, modeled from field photos as tucshi and tucshi hembra, with compact, mature and exposed forms.</p>
+            <dl>
+              <dt>What we learned</dt><dd>Short side shoots with opposite leaf pairs and grouped yellow heads fill out the tips on both test seeds, but the whole shrub still shows more open wood than the compact reference.</dd>
+              <dt>In Cajas</dt><dd>Not yet. The game's plant importer predates these three Gynoxys field entries; promoting them means moving the pin.</dd>
+              <dt>Still open</dt><dd>Branching lower in the crown, and the species identifications are provisional.</dd>
+            </dl>
+            <p class="links"><a class="go" href="experiments/gynoxys/">Compare the shoots</a><a href="plant-studio.html?plant=gynoxys-miniphylla">Grow tucshi hembra</a><a href="lab/learn.html#variation">Lesson: variation through growth</a><a href="https://github.com/travispence/taller-del-paramo/blob/main/experiments/gynoxys/README.md">Study notes</a></p>
+          </div>
+        </article>
+
+        <article class="thread" id="plant-library">
+          <img class="plate" src="examples/plants/oreocallis-racemes/master.svg" loading="lazy" alt="Botanical illustration of an Oreocallis flowering branch.">
+          <div>
+            <p class="meta"><span class="status game">In the game</span><span>Shipped through the pinned importer</span></p>
+            <h4>Plant library and growth studio</h4>
+            <p class="lede">98 botanical illustrations and variants, 21 of which regrow in 3D with adjustable stage, density, flowering and wind.</p>
+            <dl>
+              <dt>What we learned</dt><dd>Every model writes a portable SVG and a GLB with its height, generator command and settings inside, so the game can regenerate it and confirm an exact match.</dd>
+              <dt>In Cajas</dt><dd>18 Botanical Walk models, 7 SVG plant illustrations, and a 36-tile atlas (two forms of each walk plant) for distant plants and the Canvas renderer.</dd>
+              <dt>Still open</dt><dd>A single baked view still differs from the 3D plant as the camera moves.</dd>
+            </dl>
+            <p class="links"><a class="go" href="plant-studio.html">Open the growth studio</a><a href="collection.html?group=plants">Browse the plants</a><a href="lab/learn.html#lsystem">Lesson: L-systems</a><a href="lab/learn.html#triangles">Lesson: meshes</a><a href="https://github.com/travispence/taller-del-paramo/blob/main/lab/research/asset-handoff.md#botany-and-teal">Handoff notes</a></p>
+          </div>
+        </article>
+
+        <article class="thread" id="communities">
+          <img src="lab/community-evidence/toreadora-phone.jpg" style="object-position: 50% 74%" loading="lazy" alt="Map of Laguna Toreadora with wet-margin and upland plant placements shaded by suitability.">
+          <div>
+            <p class="meta"><span class="status study">Study</span><span>Level 2 teaching study</span></p>
+            <h4>Where plants grow</h4>
+            <p class="lede">Habitat and spacing rules that decide which plant form belongs where: wet margins by the water, upland forms on drier ground.</p>
+            <dl>
+              <dt>What we learned</dt><dd>The rules behave differently on a real 64 × 53 window of Laguna Toreadora than on the synthetic wet band they were designed on, and you can see each rejected placement.</dd>
+              <dt>In Cajas</dt><dd>The game owns habitat and placement. This study is a sketchpad for the rules it might adopt.</dd>
+              <dt>Still open</dt><dd>Inferring positions from field density rather than hand-set suitability.</dd>
+            </dl>
+            <p class="links"><a class="go" href="lab/index.html#community">Try it on Toreadora</a><a href="lab/learn.html#community">Lesson: plant communities</a><a href="https://github.com/travispence/taller-del-paramo/blob/main/lab/community-study.md">Study notes</a></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="place" id="place-shores">
+        <h3>Lake shores and streams</h3>
+        <p>The expedition runs from Laguna Toreadora to Lagunas Unidas. These threads reconstruct shores, trace water across the terrain and bring ducks to the shallows.</p>
+
+        <article class="thread" id="teal">
+          <img src="lab/research/previews/teal.webp" width="424" height="240" loading="lazy" alt="Three brown ducks leave wakes along the edge of a shallow pond.">
+          <div>
+            <p class="meta"><span class="status game">In the game</span><span>Landing and group swim at level 6</span></p>
+            <h4>Andean teal</h4>
+            <p class="lede">A rigged duck with swim, takeoff, flight and landing clips, plus studies of how it touches down and how a small group shares the shallows.</p>
+            <dl>
+              <dt>What we learned</dt><dd>Both feet meet the water about 0.44 s into the landing. With steering on, three swimming teal kept at least 0.49 m apart; without it they closed to 0.11 m.</dd>
+              <dt>In Cajas</dt><dd>Three detail levels ship to the Toreadora lagoon: close (14,660 triangles), flock (4,720) and Canvas (1,600).</dd>
+              <dt>Still open</dt><dd>Speeds and spacing are authored. A filmed time sequence would let them be tuned to real behavior.</dd>
+            </dl>
+            <p class="links"><a class="go" href="examples/wildlife/andean-teal/group.html">Replay the swimming group</a><a href="examples/wildlife/andean-teal/">Scrub the landing</a><a href="lab/learn.html#interaction">Lesson: plant–animal interaction</a><a href="https://github.com/travispence/taller-del-paramo/blob/main/examples/wildlife/andean-teal/README.md">Model notes</a></p>
+          </div>
+        </article>
+
+        <article class="thread" id="inlet">
+          <img src="lab/research/previews/reeds.webp" width="424" height="240" loading="lazy" alt="Small adjacent rectangles sample the reed strip on the modeled shore.">
+          <div>
+            <p class="meta"><span class="status study">Study</span><span>Level 4 reconstruction</span></p>
+            <h4>Taitachugo inlet and reeds</h4>
+            <p class="lede">A shore rebuilt from one photograph: bank, exposed rock, open water and reed fringe, with a water level you can raise and lower.</p>
+            <dl>
+              <dt>What we learned</dt><dd>Six landmarks fit within 5.1 px. Clustered reeds match 11 of 12 clear sections of the shoreline, but leave the longest open-water gap twice as wide as the photo shows.</dd>
+              <dt>In Cajas</dt><dd>Not a game asset. It is the testbed for how shoreline vegetation should be distributed around the game's lakes.</dd>
+              <dt>Still open</dt><dd>Does the reed model transfer? The next step is an independently annotated second shore.</dd>
+            </dl>
+            <p class="links"><a class="go" href="lab/inlet/?view=transect">Compare reeds and open water</a><a href="lab/inlet/">Change the water level</a><a href="lab/learn.html#field-comparison">Lesson: photo to reconstruction</a><a href="https://github.com/travispence/taller-del-paramo/blob/main/lab/inlet/transect-study.md">Transect notes</a></p>
+          </div>
+        </article>
+
+        <article class="thread" id="streams">
+          <img src="lab/research/previews/stream.webp" width="424" height="240" loading="lazy" alt="Solid and dashed stream traces run from a small lake across a slope toward Toreadora.">
+          <div>
+            <p class="meta"><span class="status study">Study</span><span>Level 2 terrain study</span></p>
+            <h4>Streams near Laguna Toreadora</h4>
+            <p class="lede">Water routed downhill across the same 40 m elevation grid the game uses, then compared with two mapped streams.</p>
+            <dl>
+              <dt>What we learned</dt><dd>On the west reach the predicted route stays within one cell of the mapped stream at 50 of 55 stations. On the northwest reach only 6 of 33 agree, and the route stalls in a small lake.</dd>
+              <dt>In Cajas</dt><dd>Same terrain source as the game. A future input for stream placement and the plants that follow water.</dd>
+              <dt>Still open</dt><dd>Flats, lake outlets and real channel positions; a lake-outlet experiment is next.</dd>
+            </dl>
+            <p class="links"><a class="go" href="lab/drainage/?view=mapped&amp;reach=west">Compare the west reach</a><a href="lab/drainage/?view=mapped&amp;reach=northwest">Compare the northwest reach</a><a href="lab/learn.html#terrain">Lesson: terrain and rivers</a><a href="https://github.com/travispence/taller-del-paramo/blob/main/lab/drainage/study.md">Study notes</a></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="place" id="place-encounters">
+        <h3>Wildlife encounters</h3>
+        <p>Staged moments the player can watch from a distance.</p>
+
+        <article class="thread noimg" id="bear">
+          <div>
+            <p class="meta"><span class="status game">In the game</span><span>Staged encounter</span></p>
+            <h4>Oso de anteojos and the flowering Puya</h4>
+            <p class="lede">A 22-second encounter: the spectacled bear grips, breaks and eats a flowering Puya. Orbit it or scrub the timeline.</p>
+            <dl>
+              <dt>What we learned</dt><dd>The animated Puya needs its own geometry and grip points, separate from the Botanical Walk Puya.</dd>
+              <dt>In Cajas</dt><dd>A staged encounter with its own bear model. The game controls motion, aligns the grip to the bear and shows six progressive bites.</dd>
+              <dt>Still open</dt><dd>The standalone viewer and the game encounter have no shared, reproducible exporter.</dd>
+            </dl>
+            <p class="links"><a class="go" href="examples/wildlife/spectacled-bear-puya/">Watch the encounter</a><a href="lab/learn.html#physics">Lesson: plant mechanics</a><a href="https://github.com/travispence/taller-del-paramo/blob/main/lab/research/asset-handoff.md#bear-and-flowering-puya">Handoff notes</a><a href="https://travispence.github.io/cajas-expedition/experiments/flight/gameplay-lab/">Find it in the gameplay lab ↗</a></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="learn" aria-labelledby="learn-heading">
+    <div class="wrap">
+      <h2 id="learn-heading">Learning path</h2>
+      <p class="intro">The <a href="lab/learn.html">field guide to procedural worlds</a> explains each technique without assuming advanced math, and every lesson has a live study in the <a href="lab/">algorithm lab</a>. Grouped here by the experiments they feed. These are teaching prototypes, not reproductions of the papers.</p>
+      <ol class="path">
+        <li>
+          <h3>1 · Foundations</h3>
+          <p class="feeds">Read first: how rules become pixels</p>
+          <ul>
+            <li><a href="lab/learn.html#pipeline">From growth rules to pixels</a></li>
+            <li><a href="lab/learn.html#lsystem">L-systems and the turtle</a></li>
+            <li><a href="lab/learn.html#triangles">Triangles, vertices and meshes</a></li>
+            <li><a href="lab/learn.html#graphics">The rendering pipeline</a></li>
+            <li><a href="lab/learn.html#performance">Rendering an entire páramo</a></li>
+          </ul>
+        </li>
+        <li>
+          <h3>2 · Branches and crowns</h3>
+          <p class="feeds">Feeds <a href="#polylepis">Polylepis</a> and <a href="#tucshi">tucshi</a></p>
+          <ul>
+            <li><a href="lab/learn.html#colonization">Space colonization</a><span><a href="lab/#colonization">try</a></span></li>
+            <li><a href="lab/learn.html#selforg">Self-organizing trees</a><span><a href="lab/#selforg">try</a></span></li>
+            <li><a href="lab/learn.html#environment">Environmental growth</a><span><a href="lab/#environment">try</a></span></li>
+            <li><a href="lab/learn.html#variation">Variation through growth</a><span><a href="lab/#variation">try</a></span></li>
+            <li><a href="lab/learn.html#sketch">Tree sketching</a><span><a href="lab/#sketch">try</a></span></li>
+          </ul>
+        </li>
+        <li>
+          <h3>3 · Leaves, flowers and surfaces</h3>
+          <p class="feeds">Feeds <a href="#puya">woolly Puya</a> and the <a href="#plant-library">plant library</a></p>
+          <ul>
+            <li><a href="lab/learn.html#phyllotaxis">Spirals and phyllotaxis</a><span><a href="lab/#phyllotaxis">try</a></span></li>
+            <li><a href="lab/learn.html#flowers">Dense inflorescences</a><span><a href="lab/#flowers">try</a></span></li>
+            <li><a href="lab/learn.html#hair">Hairy plants</a><span><a href="lab/#hair">try</a></span></li>
+            <li><a href="lab/learn.html#leaf">Leaf shape</a><span><a href="lab/#leaf">try</a></span></li>
+            <li><a href="lab/learn.html#venation">Leaf venation</a><span><a href="lab/#venation">try</a></span></li>
+            <li><a href="lab/learn.html#pigment">Reaction–diffusion</a><span><a href="lab/#pigment">try</a></span></li>
+            <li><a href="lab/learn.html#development">Plant development</a><span><a href="lab/#development">try</a></span></li>
+            <li><a href="lab/learn.html#illustration">Scientific illustration</a><span><a href="lab/#illustration">try</a></span></li>
+          </ul>
+        </li>
+        <li>
+          <h3>4 · Many plants on screen</h3>
+          <p class="feeds">Feeds detail switching for <a href="#puya">Puya</a> and the <a href="#polylepis">grove</a></p>
+          <ul>
+            <li><a href="lab/learn.html#rendering">Mesh and rendering</a><span><a href="lab/#rendering">try</a></span></li>
+            <li><a href="lab/learn.html#ecosystems">Ecosystem rendering</a><span><a href="lab/#ecosystems">try</a></span></li>
+          </ul>
+        </li>
+        <li>
+          <h3>5 · Land and water</h3>
+          <p class="feeds">Feeds <a href="#streams">streams</a>, <a href="#communities">plant placement</a> and <a href="#boulders">boulders</a></p>
+          <ul>
+            <li><a href="lab/learn.html#terrain">Terrain and rivers</a><span><a href="lab/#terrain">try</a></span></li>
+            <li><a href="lab/learn.html#community">Plant communities</a><span><a href="lab/#community">try</a></span></li>
+          </ul>
+        </li>
+        <li>
+          <h3>6 · Motion and contact</h3>
+          <p class="feeds">Feeds the <a href="#teal">teal</a> and the <a href="#bear">bear encounter</a></p>
+          <ul>
+            <li><a href="lab/learn.html#physics">Plant mechanics</a><span><a href="lab/#physics">try</a></span></li>
+            <li><a href="lab/learn.html#interaction">Plant–animal interaction</a><span><a href="lab/#interaction">try</a></span></li>
+          </ul>
+        </li>
+        <li>
+          <h3>7 · Field studies</h3>
+          <p class="feeds">Feeds every thread through the <a href="#field-notebook">Field Notebook</a></p>
+          <ul>
+            <li><a href="lab/learn.html#field-comparison">From photo to reconstruction</a></li>
+            <li><a href="lab/learn.html#glossary">Math and graphics glossary</a></li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="log" aria-labelledby="log-heading">
+    <div class="wrap">
+      <h2 id="log-heading">Research log</h2>
+      <p class="intro">Studies are published in numbered waves. Newest first; each links to its full write-up and back to its thread above.</p>
+      <ol class="log" reversed>
+        <li><span class="n">Wave 8</span><p><strong><a href="lab/research/#wave-8">Align a photograph and a reconstruction</a></strong> · Least-squares fit from paired landmarks, with one held back to measure the error. <a href="#field-notebook">Field notebook thread</a></p></li>
+        <li><span class="n">Wave 7</span><p><strong><a href="lab/research/#wave-7">Woolly Puya on a woodland walk</a></strong> · Distance switching used about 27% fewer Puya triangles on two camera paths. <a href="#puya">Puya thread</a></p></li>
+        <li><span class="n">Wave 6</span><p><strong><a href="lab/research/#wave-6">Three Andean teal in the shallows</a></strong> · Steering keeps the closest pair 0.49 m apart on two seeded replays. <a href="#teal">Teal thread</a></p></li>
+        <li><span class="n">Wave 5</span><p><strong><a href="lab/research/#wave-5">Reed patches at the Taitachugo inlet</a></strong> · Clustered reeds match 11 of 12 sections but double the widest gap. <a href="#inlet">Inlet thread</a></p></li>
+        <li><span class="n">Wave 4</span><p><strong><a href="lab/research/#wave-4">Two streams near Laguna Toreadora</a></strong> · The west reach tracks the terrain; the northwest reach stalls in a lake. <a href="#streams">Streams thread</a></p></li>
+        <li><span class="n">Wave 3</span><p><strong><a href="lab/research/#wave-3">Boulder shape and foot contact</a></strong> · Shared walking surface for both meshes; one of two Ruta 1 placements seats well. <a href="#boulders">Boulders thread</a></p></li>
+        <li><span class="n">Wave 2</span><p><strong><a href="lab/research/#wave-2">Polylepis crowns and tucshi shoots</a></strong> · Stage 39 crown and denser tucshi shoot tips. <a href="#polylepis">Polylepis</a> · <a href="#tucshi">Tucshi</a></p></li>
+        <li><span class="n">Wave 1</span><p><strong><a href="lab/research/#wave-1">Field observation records</a></strong> · Several named landmarks per photo, reopened on another device. <a href="#field-notebook">Field notebook thread</a></p></li>
+      </ol>
+      <div class="docs">
+        <p><a href="https://github.com/travispence/taller-del-paramo/blob/main/lab/research/manager.md">Research record</a><br>Every accepted and rejected trial, with decisions.</p>
+        <p><a href="https://github.com/travispence/taller-del-paramo/blob/main/lab/research/capabilities.md">Capability inventory</a><br>Each artifact's maturity level and evidence.</p>
+        <p><a href="https://github.com/travispence/taller-del-paramo/blob/main/lab/research/asset-handoff.md">Asset handoff to Cajas</a><br>Exactly what the game imports, and how to promote more.</p>
+        <p><a href="https://github.com/travispence/taller-del-paramo/blob/main/lab/README.md">Algorithm roadmap</a><br>The 19 papers behind the lab and the order to study them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" aria-labelledby="tools-heading">
+    <div class="wrap">
+      <h2 id="tools-heading">Collection and tools</h2>
+      <p class="intro">Everything the experiments produce, ready to open on its own.</p>
+      <ul class="tools">
+        <li><h3><a href="collection.html?group=plants">Plants</a></h3><p>98 illustrations and variants; 21 turn in 3D and link to their growth settings.</p></li>
+        <li><h3><a href="collection.html?group=insects">Insects</a></h3><p>Fifteen animated clips: antennae, walks and wing motion, from ututo to moths.</p></li>
+        <li><h3><a href="collection.html?group=landscapes">Landscapes</a></h3><p>Seeded scenes like <i>Wind over Lagunas</i>; change the seed for another view.</p></li>
+        <li><h3><a href="collection.html?group=studies">Built environment</a></h3><p>Cuenca's cathedral, tram and the blue footbridge.</p></li>
+        <li><h3><a href="plant-studio.html">Plant growth studio</a></h3><p>Regrow any of the 21 models and keep your settings in the browser.</p></li>
+        <li><h3><a href="lab/">Algorithm lab</a></h3><p>All 19 interactive studies, each stating what it implements and what it doesn't.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>To edit artwork and save models locally, run the studio from a checkout with <code>npm ci</code> and <code>npm start</code>. <a href="https://github.com/travispence/taller-del-paramo">Source on GitHub</a> · <a href="https://github.com/travispence/taller-del-paramo/blob/main/CREDITS.md">Credits, photo sources and terms</a> · <a href="https://github.com/travispence/cajas-expedition">Cajas Expedition source</a></p>
+      <p>Field forms are interpretations of photographs, not confirmed identifications. The studies are research-inspired prototypes, not validated botanical or ecological models.</p>
+    </div>
+  </footer>
+<script type="module" src="workshop-nav.js"></script>
 </body>
 </html>

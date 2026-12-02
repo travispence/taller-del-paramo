@@ -64,8 +64,8 @@ staticFile('/lab/polylepis-forest.css', css);
 staticFile('/lab/polylepis-crossing.html', html);
 staticFile('/lab/polylepis-crossing.css', css);
 for (const part of ['crossing', 'timber', 'physics']) staticFile('/lab/polylepis-' + part + '.mjs', js);
-route('/vendor/ammo/ammo.wasm.js', 'node_modules/three/examples/jsm/libs/ammo.wasm.js', js);
-route('/vendor/ammo/ammo.wasm.wasm', 'node_modules/three/examples/jsm/libs/ammo.wasm.wasm', 'application/wasm');
+staticFile('/vendor/ammo/ammo.wasm.js', js);
+staticFile('/vendor/ammo/ammo.wasm.wasm', 'application/wasm');
 staticFile('/lab/polylepis-workshop.css', css);
 staticFile('/experiments/polylepis/best.json', 'application/json');
 staticFile('/experiments/polylepis/renders/30/leaf-profiles.jpg', 'image/jpeg');
@@ -89,6 +89,11 @@ for (const view of ['synthetic-desktop', 'toreadora-desktop', 'toreadora-phone']
   staticFile(`/lab/community-evidence/${view}.jpg`, researchTypes.jpg);
 }
 staticFile('/plant-studio.html', html);
+staticFile('/index.html', html);
+staticFile('/collection.html', html);
+staticFile('/collection.js', js);
+staticFile('/site-nav.css', css);
+staticFile('/workshop-nav.js', js);
 staticFile('/plant-studio.js', js);
 staticFile('/studio/styles.css', css);
 staticFile('/studio/icons.svg', 'image/svg+xml');

@@ -27,9 +27,19 @@
     article { max-width: 72ch; margin-block: 2rem }
     @media(max-width: 48rem) { .workspace { grid-template-columns: 1fr } canvas { height: 40svh } }
   </style>
+  <link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
-  <header><a href="./">← Taller del Páramo collection</a></header>
+<div class="taller-bar" role="navigation" aria-label="Taller del Páramo">
+  <a class="taller-bar-brand" href="./">Taller del Páramo</a>
+  <a href="./#threads">Experiments</a>
+  <a href="lab/learn.html">Learn</a>
+  <a href="lab/">Algorithm lab</a>
+  <a href="lab/field-notebook/">Field Notebook</a>
+  <a href="lab/research/">Research log</a>
+  <a href="collection.html">Collection</a>
+  <a class="taller-bar-play" href="https://travispence.github.io/cajas-expedition/">Play Cajas ↗</a>
+</div>
   <main>
     <h1>Plant growth studio</h1>
     <form action="./plant-studio.html">
@@ -67,5 +77,6 @@
     </article>
   </main>
   <script type="module" src="./plant-studio.js"></script>
+<script type="module" src="workshop-nav.js"></script>
 </body>
 </html>

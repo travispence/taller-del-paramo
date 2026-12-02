@@ -20,6 +20,6 @@ Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defenc
 
 ## Software and reuse
 
-Three.js renders the models. VTracer traces reference images and SVGO optimizes SVG exports. Their licenses ship with the respective npm packages. [Three.js](https://github.com/mrdoob/three.js) · [VTracer](https://github.com/visioncortex/vtracer) · [SVGO](https://github.com/svg/svgo)
+Three.js renders the models. VTracer traces reference images and SVGO optimizes SVG exports. Their licenses ship with the respective npm packages. The ravine crossing's ammo.js physics (zlib license, a port of Bullet) is vendored from the Three.js package with its notice in `vendor/ammo/LICENSE`. [Three.js](https://github.com/mrdoob/three.js) · [VTracer](https://github.com/visioncortex/vtracer) · [SVGO](https://github.com/svg/svgo)
 
 The studio’s original code, photographs and artwork have no blanket reuse license. Contact the project owner for reuse permissions beyond the terms stated for individual items.

@@ -19,9 +19,28 @@
 .community-rejected { color: #81493c; }
 #community-rejections { margin-top: -.45rem; color: #52634e; font-size: .9rem; }
 .field-work { margin-block: 1.5rem; border-top: 1px solid #d3d8c9; }
+.study-nav { display: flex; align-items: center; gap: .5rem; margin: 0 0 .25rem; flex-wrap: wrap; }
+.study-nav button { display: inline-flex; gap: .3rem; align-items: center; min-height: 40px; margin: 0; max-width: 40%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.study-nav button span { overflow: hidden; text-overflow: ellipsis; }
+#next-study { margin-inline-start: auto; }
+#study-position { color: #52634e; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.all-studies { margin-block: 1.5rem; border-top: 1px solid #d3d8c9; }
+.catalog-group h3 { margin: 1rem 0 .1rem; font-size: 1.05rem; }
+.catalog-group small { font-weight: 400; color: #52634e; }
+.catalog { margin-top: .4rem !important; }
 .field-work ul { padding-left: 1.25rem; max-width: 78ch; }
 .field-work li { margin-block: .45rem; }
-</style></head><body><header><a href="../">Taller del Páramo</a> · <a href="../plant-studio.html">Plant studio</a> · <a href="learn.html">Learning guide</a> · <a href="field-notebook/">Field Notebook</a> · <a href="https://algorithmicbotany.org/papers/">Research index</a><h1>Algorithm laboratory</h1><p>Small, interactive studies of natural form. Each experiment states what it implements and what it does not.</p></header><main><section><h2 id="title"></h2><p id="explain"></p><fieldset id="community-options" class="community-options" hidden>
+</style><link rel="stylesheet" href="../site-nav.css"></head><body>
+<div class="taller-bar" role="navigation" aria-label="Taller del Páramo">
+  <a class="taller-bar-brand" href="../">Taller del Páramo</a>
+  <a href="../#threads">Experiments</a>
+  <a href="../lab/learn.html">Learn</a>
+  <a href="../lab/" aria-current="page">Algorithm lab</a>
+  <a href="../lab/field-notebook/">Field Notebook</a>
+  <a href="../lab/research/">Research log</a>
+  <a href="../collection.html">Collection</a>
+  <a class="taller-bar-play" href="https://travispence.github.io/cajas-expedition/">Play Cajas ↗</a>
+</div><header><h1>Algorithm laboratory</h1><p>Small, interactive studies of natural form. Each experiment states what it implements and what it does not. Every study has a lesson in the <a href="learn.html">learning guide</a>, and the <a href="../#learn">learning path</a> shows which game experiments each one feeds. Papers: <a href="https://algorithmicbotany.org/papers/">Algorithmic Botany index</a>.</p></header><main><section><div class="study-nav" aria-label="Move between studies"><button type="button" id="prev-study" title="Previous study ( [ )">‹ <span></span></button><span id="study-position" aria-live="polite"></span><button type="button" id="next-study" title="Next study ( ] )"><span></span> ›</button></div><h2 id="title"></h2><p id="explain"></p><fieldset id="community-options" class="community-options" hidden>
   <legend>Plant communities terrain</legend>
   <label for="community-synthetic"><input type="radio" name="community-source" id="community-synthetic" checked> Synthetic patch</label>
   <label for="community-toreadora"><input type="radio" name="community-source" id="community-toreadora"> Laguna Toreadora</label>
@@ -39,7 +58,8 @@
   <span>Greener ground = higher wet-form suitability</span>
   <span id="community-trials-key" hidden><i class="community-rejected" aria-hidden="true">×</i> Recently rejected</span>
 </div>
-<p id="community-message" role="status" hidden></p><p id="stats" role="status"></p><p id="community-rejections" hidden></p><p id="limits"></p><p>Application: <strong id="application"></strong></p><p id="field-application" hidden></p><a id="lesson" href="learn.html">Learn how this works</a> · <a id="paper" href="#">Read the research</a></section><aside><label for="experiment">Experiment</label><select id="experiment"></select><label for="parameter" id="parameter-label"></label><input id="parameter" type="range"><output id="parameter-value"></output><label for="progress">Progress / view angle</label><input id="progress" type="range" min="0" max="100" value="70"><output id="progress-value"></output><div id="community-proposals" hidden><label for="community-trials"><input type="checkbox" id="community-trials"> Mark recent rejections</label></div><label for="seed">Random seed</label><input type="number" id="seed" min="0" max="999999" value="4477"><div><button id="play">Play</button><button id="reset">Reset</button><button id="shuffle">New seed</button><button id="clear">Clear sketch</button></div><p><small id="lab-help">Play advances progress. Select Tree sketching to paint attraction points. All demonstrations are local, deterministic for a fixed seed, and independent of the game.</small></p></aside></main><section class="field-work" aria-labelledby="field-heading">
+<p id="community-message" role="status" hidden></p><p id="stats" role="status"></p><p id="community-rejections" hidden></p><p id="limits"></p><p>Application: <strong id="application"></strong></p><p id="field-application" hidden></p><a id="lesson" href="learn.html">Learn how this works</a> · <a id="paper" href="#">Read the research</a> · <a id="thread-link" href="../#threads">Where it fits in Cajas</a></section><aside><label for="experiment">Experiment</label><select id="experiment"></select><label for="parameter" id="parameter-label"></label><input id="parameter" type="range"><output id="parameter-value"></output><label for="progress">Progress / view angle</label><input id="progress" type="range" min="0" max="100" value="70"><output id="progress-value"></output><div id="community-proposals" hidden><label for="community-trials"><input type="checkbox" id="community-trials"> Mark recent rejections</label></div><label for="seed">Random seed</label><input type="number" id="seed" min="0" max="999999" value="4477"><div><button id="play">Play</button><button id="reset">Reset</button><button id="shuffle">New seed</button><button id="clear">Clear sketch</button></div><p><small id="lab-help">Play advances progress. Press [ or ] to move between studies. Select Tree sketching to paint attraction points. All demonstrations are local, deterministic for a fixed seed, and independent of the game.</small></p></aside></main><section class="all-studies" aria-labelledby="all-heading"><h2 id="all-heading">All 19 studies, by what they feed</h2><div id="catalog"></div></section>
+<section class="field-work" aria-labelledby="field-heading">
   <h2 id="field-heading">Studies from the field</h2>
   <ul>
     <li><a href="field-notebook/">Field Notebook</a> · Align field photographs and artwork using corresponding landmarks.</li>
@@ -50,4 +70,5 @@
     <li><a href="../experiments/puya/">Estrellascocha Puya</a> · Compare woolly bracts and flower placement against the photographed head.</li>
   </ul>
 </section>
-<h2>Explore all algorithms</h2><div class="catalog" id="catalog"></div><script type="module" src="./lab.mjs"></script></body></html>
+<script type="module" src="./lab.mjs"></script><script type="module" src="../workshop-nav.js"></script>
+</body></html>
