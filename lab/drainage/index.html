@@ -10,9 +10,14 @@
   <header>
     <nav aria-label="Workshop"><a href="../index.html#terrain">Algorithm lab</a> <span aria-hidden="true">/</span> <a href="../learn.html#terrain">Terrain lesson</a></nav>
     <h1>Drainage at Laguna Toreadora</h1>
-    <p>Follow downhill routes across the Cajas 40 m elevation grid.</p>
+    <p>Compare mapped streams with raw downhill routes on the Cajas 40 m grid.</p>
   </header>
   <main>
+    <fieldset id="drainage-view" class="layer-options drainage-views" disabled>
+      <legend class="visually-hidden">Study view</legend>
+      <label><input type="radio" name="drainage-view" value="control" checked><span>Toreadora control</span></label>
+      <label><input type="radio" name="drainage-view" value="comparison"><span>Mapped streams</span></label>
+    </fieldset>
     <div class="workbench">
       <figure>
         <div class="map">
@@ -21,7 +26,8 @@
           </canvas>
           <div class="north" aria-hidden="true">N<br>↑</div>
           <div class="lake-name" id="lake-name" hidden>Laguna Toreadora</div>
-          <div class="scale" aria-hidden="true">400 m</div>
+          <div class="scale" id="scale" aria-hidden="true">400 m</div>
+          <div class="map-credit" id="map-credit" hidden><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>
         </div>
         <figcaption id="map-caption">
           <span id="map-description">Cajas DEM and mapped lake cells.</span>
@@ -29,6 +35,24 @@
         </figcaption>
       </figure>
       <aside>
+        <div id="reach-panel" hidden>
+          <h2>Mapped streams</h2>
+          <label class="reach-label" for="reach">OpenStreetMap reach</label>
+          <select id="reach" disabled></select>
+          <p id="reach-loading" class="quiet" role="status"></p>
+          <div id="reach-results" hidden>
+            <label class="reach-focus"><input type="checkbox" id="focus-reach" checked> Focus on this reach</label>
+            <ul class="map-key" aria-label="Map key">
+              <li><span class="key-mapped" aria-hidden="true"></span>Mapped stream</li>
+              <li><span class="key-trace" aria-hidden="true"></span>Raw D8 trace from first land cell</li>
+              <li><span class="key-direction" aria-hidden="true">↗</span>D8 receiver within 45°</li>
+              <li><span class="key-off" aria-hidden="true">⇢</span>D8 receiver farther off</li>
+              <li><span class="key-end" aria-hidden="true">×</span> Unresolved D8 endpoints</li>
+            </ul>
+            <div id="reach-summary" class="reach-summary" aria-live="polite" aria-atomic="true"></div>
+            <p class="quiet"><a id="osm-way">Open source way</a> · <a href="./mapped-reach.json" download>Download mapped lines</a></p>
+          </div>
+        </div>
         <fieldset class="layers" id="layers" disabled>
           <legend>Map layer</legend>
           <div class="layer-options">

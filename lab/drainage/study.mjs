@@ -1,4 +1,5 @@
 import { decodeTerrain } from '../../studio/dem-render.js';
+import { compareReach } from './channel.mjs';
 import { routeDrainage, terminalKind, terrainWindow, toreadora } from './routing.mjs';
 
 const $ = id => document.getElementById(id);
@@ -33,6 +34,16 @@ let flow;
 let terrainBase;
 let selection;
 let layer = 'accumulation';
+let mode = 'control';
+let viewport;
+let terrainMeta;
+let mappedLake;
+let reachFiles;
+let reachRequest;
+let comparison;
+const reach = $('reach');
+const focusReach = $('focus-reach');
+const ratio = canvas.width / canvas.height;
 
 async function fetchGridFile(file) {
   const response = await fetch(new URL(file, data));
@@ -40,9 +51,15 @@ async function fetchGridFile(file) {
   return response;
 }
 
+function mapPoint([x, y]) {
+  return [
+    (x - viewport.west) / viewport.width * canvas.width,
+    canvas.height - (y - viewport.south) / viewport.height * canvas.height,
+  ];
+}
+
 function point(i) {
-  const unit = canvas.width / grid.width;
-  return [(i % grid.width + .5) * unit, (grid.height - Math.floor(i / grid.width) - .5) * unit];
+  return mapPoint(sourceCoordinates(i));
 }
 
 function sourceCoordinates(i) {
@@ -127,8 +144,8 @@ function directionArrows() {
   }
 }
 
-function drawSelection() {
-  if (layer !== 'relief' && flow.receiver[selection] !== -1) {
+function drawSelection(trace = true) {
+  if (trace && layer !== 'relief' && flow.receiver[selection] !== -1) {
     const route = new Path2D();
     route.moveTo(...point(selection));
     for (let i = flow.receiver[selection]; i !== -1; i = flow.receiver[i]) route.lineTo(...point(i));
@@ -152,9 +169,117 @@ function drawSelection() {
   ctx.stroke();
 }
 
+function drawComparedReach() {
+  const gap = 4;
+  const stroke = (polyline, color, weight, dash = []) => {
+    ctx.beginPath();
+    ctx.moveTo(...mapPoint(polyline[0]));
+    for (const coordinate of polyline.slice(1)) ctx.lineTo(...mapPoint(coordinate));
+    ctx.setLineDash(dash);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#fff9e7';
+    ctx.lineWidth = weight + 2;
+    ctx.stroke();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = weight;
+    ctx.stroke();
+    ctx.setLineDash([]);
+  };
+  ctx.save();
+  for (const { cell, receiver, status } of comparison.cells) {
+    const [x, y] = point(cell);
+    if (status === 'unrouted') {
+      ctx.fillStyle = '#8d1948';
+      ctx.fillRect(x - 3, y - 3, 6, 6);
+      continue;
+    }
+    if (receiver === undefined) continue;
+    const [xx, yy] = point(receiver);
+    const angle = Math.atan2(yy - y, xx - x);
+    const tipX = x + 13 * Math.cos(angle), tipY = y + 13 * Math.sin(angle);
+    ctx.beginPath();
+    ctx.moveTo(x - gap * Math.cos(angle), y - gap * Math.sin(angle));
+    ctx.lineTo(tipX, tipY);
+    ctx.lineTo(tipX - 6 * Math.cos(angle - .57), tipY - 6 * Math.sin(angle - .57));
+    ctx.moveTo(tipX, tipY);
+    ctx.lineTo(tipX - 6 * Math.cos(angle + .57), tipY - 6 * Math.sin(angle + .57));
+    ctx.strokeStyle = status === 'aligned' ? '#334629' : '#693653';
+    ctx.lineWidth = 2.4;
+    ctx.setLineDash(status === 'aligned' ? [] : [3.3, 2.7]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  stroke(comparison.line, '#006478', 3.5);
+  if (comparison.trace.length > 1) stroke(comparison.trace, '#934414', 3.6, [9, 6]);
+  const [endX, endY] = mapPoint(comparison.trace.at(-1));
+  ctx.fillStyle = '#934414';
+  ctx.fillRect(endX - 4, endY - 4, 8, 8);
+  for (const terminal of comparison.unresolvedEnds) {
+    const [x, y] = point(terminal);
+    ctx.beginPath();
+    ctx.moveTo(x - 5, y - 5);
+    ctx.lineTo(x + 5, y + 5);
+    ctx.moveTo(x + 5, y - 5);
+    ctx.lineTo(x - 5, y + 5);
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = '#fff9e7';
+    ctx.stroke();
+    ctx.lineWidth = 2.8;
+    ctx.strokeStyle = '#8d1948';
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function updateViewport() {
+  const west = grid.x - .5, south = grid.y - .5;
+  viewport = { west, south, width: grid.width, height: grid.height };
+  if (mode === 'comparison' && comparison && focusReach.checked) {
+    const landmarks = [...comparison.line, ...comparison.trace, ...[...comparison.unresolvedEnds].map(index => sourceCoordinates(index))];
+    const xs = landmarks.map(point => point[0]), ys = landmarks.map(point => point[1]);
+    const lowX = Math.min(...xs), highX = Math.max(...xs);
+    const lowY = Math.min(...ys), highY = Math.max(...ys);
+    const width = Math.min(grid.width, Math.max(highX - lowX + 10, (highY - lowY + 10) * ratio, 25));
+    const height = width / ratio;
+    viewport = {
+      west: Math.max(west, Math.min(west + grid.width - width, .5 * (lowX + highX - width))),
+      south: Math.max(south, Math.min(south + grid.height - height, .5 * (lowY + highY - height))),
+      width, height,
+    };
+  }
+  $('scale').style.width = 100 * 400 / (viewport.width * grid.cell) + '%';
+  if (mappedLake) {
+    const [x, y] = mapPoint([mappedLake.x, mappedLake.y]);
+    const name = $('lake-name');
+    name.hidden = x < 64 || x > canvas.width - 64 || y < 25 || y > canvas.height - 25;
+    name.style.setProperty('--lake-left', 100 * x / canvas.width + '%');
+    name.style.setProperty('--lake-top', 100 * y / canvas.height + '%');
+  }
+}
+
+function drawBackground() {
+  const left = viewport.west - grid.x + .5;
+  const top = grid.height - (viewport.south - grid.y + .5) - viewport.height;
+  ctx.drawImage(terrainBase, left, top, viewport.width, viewport.height, 0, 0, canvas.width, canvas.height);
+}
+
 function drawMap() {
   ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(terrainBase, 0, 0, canvas.width, canvas.height);
+  updateViewport();
+  drawBackground();
+  $('map-credit').hidden = mode !== 'comparison' || !comparison;
+  if (mode === 'comparison') {
+    if (comparison) {
+      drawComparedReach();
+      drawSelection(false);
+    }
+    $('flow-control').hidden = true;
+    $('map-description').textContent = comparison
+      ? 'Solid line follows the mapped stream. Dashed line follows one raw D8 trace.'
+      : 'Shaded 40 m elevation grid.';
+    return;
+  }
   const minimum = threshold.valueAsNumber;
   if (layer === 'accumulation') {
     const segments = lineNetwork(minimum);
@@ -200,6 +325,45 @@ function select(x, y) {
   drawMap();
 }
 
+function setComparison() {
+  const entry = reachFiles.find(record => String(record.feature.id) === reach.value);
+  comparison = entry.result;
+  const { aligned, divergent, unrouted, water, indeterminate, endsAtPitOrFlat } = comparison.counts;
+  const landCount = aligned + divergent + unrouted + indeterminate;
+  const summary = [];
+  const distance = Math.round(comparison.reachLength);
+  const endpoint = destinations[comparison.traceEnd];
+  summary.push(`${distance} m mapped reach. ${comparison.near} of ${comparison.stations.length} samples within 40 m of the D8 trace. Farthest sample ${Math.round(comparison.maxOffset)} m away.`);
+  summary.push(`${aligned} of ${landCount} land cells point within 45°. ${divergent} point farther off, ${unrouted} have no receiver${indeterminate ? ` and ${indeterminate} have no clear mapped tangent` : ''}.`);
+  summary.push(`The trace stops at a ${endpoint}. Routes from ${endsAtPitOrFlat} of the crossed land cells end in pits or flats.${water ? ` The mapped line also crosses ${water} lake cell.` : ''}`);
+  $('reach-summary').replaceChildren(...summary.map(detail => {
+    const paragraph = document.createElement('p');
+    paragraph.textContent = detail;
+    return paragraph;
+  }));
+  $('osm-way').href = entry.feature.properties.way;
+  gridX.value = comparison.trace[0][0];
+  gridY.value = comparison.trace[0][1];
+  select(gridX.valueAsNumber, gridY.valueAsNumber);
+}
+
+async function showComparedReaches() {
+  if (reachFiles) return;
+  $('reach-loading').textContent = 'Loading mapped streams…';
+  try {
+    const response = await fetch('./mapped-reach.json');
+    if (!response.ok) throw new Error('Missing mapped stream extract.');
+    const source = await response.json();
+    reachFiles = source.features.map(feature => ({ feature, result: compareReach(feature, terrainMeta, grid, flow) }));
+    reach.replaceChildren(...reachFiles.map(record => new Option(record.feature.properties.label, record.feature.id)));
+    reach.disabled = false;
+    $('reach-results').hidden = false;
+    $('reach-loading').textContent = '';
+  } catch {
+    $('reach-loading').textContent = 'The mapped streams are unavailable. Switch to the Toreadora control to continue.';
+  }
+}
+
 async function start() {
   if (!ctx) throw new Error('Canvas is unavailable in this browser.');
   const [meta, buffer] = await Promise.all([
@@ -207,17 +371,11 @@ async function start() {
     fetchGridFile('terrain.bin').then(response => response.arrayBuffer()),
   ]);
   if (buffer.byteLength !== meta.nx * meta.ny * Uint16Array.BYTES_PER_ELEMENT) throw new Error('Elevation grid size does not match its metadata.');
+  terrainMeta = meta;
   grid = terrainWindow(decodeTerrain(buffer, meta), toreadora);
   flow = routeDrainage(grid);
   terrainBase = makeRelief();
-
-  const lake = meta.lakes.find(entry => entry.name === toreadora.lakeName);
-  if (lake) {
-    const name = $('lake-name');
-    name.style.left = 100 * (lake.x - grid.x + .5) / grid.width + '%';
-    name.style.top = 100 * (1 - (lake.y - grid.y + .5) / grid.height) + '%';
-    name.hidden = false;
-  }
+  mappedLake = meta.lakes.find(entry => entry.name === toreadora.lakeName);
   const total = Object.values(flow.budget).reduce((sum, value) => sum + value, 0);
   for (const [end, value] of Object.entries(flow.budget)) {
     $('budget-' + end).textContent = percentage.format(100 * value / total) + '%';
@@ -229,9 +387,32 @@ async function start() {
   gridY.max = grid.y + grid.height - 1;
   select(initial.x, initial.y);
   $('layers').disabled = false;
+  $('drainage-view').disabled = false;
   $('probe-fields').disabled = false;
   threshold.disabled = false;
 
+  let lastControl = selection;
+  async function changeView(value, requestedReach) {
+    if (mode === 'control') lastControl = selection;
+    mode = value;
+    $('reach-panel').hidden = mode !== 'comparison';
+    $('layers').hidden = mode === 'comparison';
+    if (mode === 'comparison') {
+      drawMap();
+      reachRequest ??= showComparedReaches().finally(() => { reachRequest = null; });
+      await reachRequest;
+      if (mode === 'comparison' && reachFiles) {
+        const record = reachFiles.find(entry => entry.feature.properties.key === requestedReach);
+        if (record) reach.value = String(record.feature.id);
+        setComparison();
+      }
+    } else {
+      select(...sourceCoordinates(lastControl));
+    }
+  }
+  $('drainage-view').addEventListener('change', event => changeView(event.target.value));
+  reach.addEventListener('change', setComparison);
+  focusReach.addEventListener('change', drawMap);
   $('layers').addEventListener('change', event => {
     layer = event.target.value;
     drawMap();
@@ -243,12 +424,18 @@ async function start() {
   });
   canvas.addEventListener('click', event => {
     const rect = canvas.getBoundingClientRect();
-    const column = Math.floor((event.clientX - rect.left) / rect.width * grid.width);
-    const row = Math.floor((event.clientY - rect.top) / rect.height * grid.height);
-    if (column >= 0 && column < grid.width && row >= 0 && row < grid.height) {
-      select(grid.x + column, grid.y + grid.height - 1 - row);
+    const column = Math.round(viewport.west + (event.clientX - rect.left) / rect.width * viewport.width);
+    const row = Math.round(viewport.south + (1 - (event.clientY - rect.top) / rect.height) * viewport.height);
+    if (column >= grid.x && column < grid.x + grid.width && row >= grid.y && row < grid.y + grid.height) {
+      select(column, row);
     }
   });
+
+  const search = new URLSearchParams(window.location.search);
+  if (search.get('view') === 'mapped') {
+    $('drainage-view').querySelector('input[value="comparison"]').checked = true;
+    await changeView('comparison', search.get('reach'));
+  }
 }
 
 start().catch(error => { reading.textContent = 'Could not display the Cajas terrain. ' + error.message; });
