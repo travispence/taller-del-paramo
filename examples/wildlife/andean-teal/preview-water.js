@@ -6,6 +6,9 @@ export function makeWater() {
     birdX: { value: 0 },
     wake: { value: 1 },
     splash: { value: 0 },
+    leftContact: { value: new THREE.Vector3(0, 0, -10) },
+    rightContact: { value: new THREE.Vector3(0, 0, -10) },
+    landing: { value: 0 },
   };
   const water = new THREE.Mesh(
     new THREE.PlaneGeometry(3.1, 1.55).rotateX(-Math.PI / 2),
@@ -26,7 +29,18 @@ export function makeWater() {
         uniform float birdX;
         uniform float wake;
         uniform float splash;
+        uniform vec3 leftContact;
+        uniform vec3 rightContact;
+        uniform float landing;
         varying vec2 waterXZ;
+        float landingRing(vec2 point, vec3 contact) {
+          float age = time - contact.z;
+          if (age < 0.0 || age > 1.1) return 0.0;
+          float radius = age * .25;
+          float distanceToRim = abs(length(point - contact.xy) - radius);
+          return (1.0 - smoothstep(.001, .008, distanceToRim))
+              * (1.0 - smoothstep(.04, 1.1, age));
+        }
         void main() {
           vec2 p = waterXZ;
           float x = birdX - p.x;
@@ -41,10 +55,12 @@ export function makeWater() {
           float splashDistance = length(vec2((p.x - .025) * .82, p.y));
           float ring = pow(max(0., cos(splashDistance * 104.0 - time * 19.0)), 12.0);
           ring *= (1.0 - smoothstep(.041, .32, splashDistance)) * splash;
+          ring += .8 * (landingRing(p, leftContact) + landingRing(p, rightContact));
           float fade = 1.0 - smoothstep(.24, 1.0, length((p - vec2(.15, 0.0)) / vec2(1.42, .71)));
-          vec3 colour = vec3(.027, .059, .057) + max(0., ripple) * .015;
+          vec3 colour = vec3(.027, .059, .057) + max(0., ripple) * (.015 + .031 * landing);
+          colour += landing * vec3(.014, .036, .034);
           colour = mix(colour, vec3(.21, .36, .33), clamp(crest + ring, 0., .82));
-          float alpha = fade * (.29 + (crest + ring) * .33);
+          float alpha = fade * (.29 + .19 * landing + (crest + ring) * .33);
           gl_FragColor = vec4(colour, alpha);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
@@ -53,4 +69,25 @@ export function makeWater() {
   );
   water.renderOrder = 3;
   return { water, uniforms };
+}
+
+// Use the final posed position so a folded wing or skinned body crosses the
+// same plane as the feet. Only the landing study enables the underwater tint.
+export function showImmersion(root, enabled) {
+  const materials = new Set();
+  root.traverse(object => { if (object.isMesh) materials.add(object.material); });
+  for (const material of materials) {
+    material.onBeforeCompile = shader => {
+      shader.uniforms.landingWater = enabled;
+      shader.vertexShader = 'varying float waterHeight;\n' + shader.vertexShader.replace(
+        '#include <project_vertex>',
+        '#include <project_vertex>\nwaterHeight = (modelMatrix * vec4(transformed, 1.0)).y;'
+      );
+      shader.fragmentShader = 'varying float waterHeight;\nuniform float landingWater;\n' + shader.fragmentShader.replace(
+        '#include <opaque_fragment>',
+        'float immersed = (1.0 - smoothstep(-.024, .001, waterHeight)) * landingWater;\n' +
+        'outgoingLight = mix(outgoingLight, vec3(.025, .062, .059), .76 * immersed);\n#include <opaque_fragment>'
+      );
+    };
+  }
 }

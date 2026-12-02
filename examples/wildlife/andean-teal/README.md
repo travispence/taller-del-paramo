@@ -15,6 +15,16 @@ Run `npm ci` and `npm start` at the repository root and open the [Andean teal vi
 
 An animated wing morph target opens each set of folded feathers. Importers need both skinning and morph animation. The preview adds the water surface, wake and onward flight path.
 
+## Landing on water
+
+Choose **Land on water** in the viewer. Scrubbing pauses the clip, including the first 0.85 seconds of swimming after the wings fold. The original GLB contributes limb motion. The viewer moves the rig forward and down along a quadratic approach, then checks each transformed foot mesh against the water plane. It brackets the first crossing in 32 intervals and bisects that interval nine times. An expanding ring stays at each contact point while the bird glides ahead. The water tint uses the posed height of each visible surface.
+
+![Six frames from approach through swimming](landing-study.webp)
+
+For this model and approach, the two feet cross at about 0.44 seconds, roughly 0.085 m apart. These are properties of the animated mesh. Field landing speeds, ripple travel and underwater visibility were not measured. A useful exercise is to pause at the first ring and follow its center as you advance the clip. Clear water and the fixed camera keep the legs visible beneath the surface.
+
+Run `node examples/wildlife/andean-teal/check-landing.mjs` from the repository root to check the contacts against the shipped GLB. With the studio running and Playwright available, `node examples/wildlife/andean-teal/capture-landing.mjs` renders the six frames to `out/teal-landing.webp`. Set `PLAYWRIGHT_MODULE` to a local Playwright installation when needed. The published asset and its four clips retain their existing geometry, timings and axes.
+
 Use `--game-detail` for the close-range mesh, `--flock-detail` for larger flocks, or `--canvas-detail` for the software renderer.
 
 ## References and audio credit

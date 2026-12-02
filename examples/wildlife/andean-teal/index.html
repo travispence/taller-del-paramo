@@ -27,10 +27,20 @@
     </figure>
     <div class="motion-controls" id="motion-controls" role="group" aria-label="Animation playback" hidden>
       <button class="button secondary" type="button" data-motion="Swim" aria-pressed="true">Swim</button>
-      <button class="button primary" type="button" data-motion="Takeoff" aria-pressed="false">Take off</button>
+      <button class="button secondary" type="button" data-motion="Takeoff" aria-pressed="false">Take off</button>
       <button class="button secondary" type="button" data-motion="Flight" aria-pressed="false">Flight loop</button>
+      <button class="button secondary" type="button" data-motion="Landing" aria-pressed="false">Land on water</button>
       <button class="button secondary" id="pause" type="button">Pause</button>
       <p class="visually-hidden" id="motion-status" role="status"></p>
+    </div>
+    <div class="landing-inspect" id="landing-inspect" hidden>
+      <label for="landing-time">Landing time</label>
+      <input id="landing-time" type="range" min="0" step="0.01" value="0">
+      <span id="landing-phase"></span>
+      <details class="water-note">
+        <summary>Where do the ripples start?</summary>
+        <p>Scrub past <strong id="contact-time"></strong>. A ring starts where the lowest point of each posed foot first crosses the water surface. It stays at that spot while the bird glides forward. The descent, glide and ripple speed are artistic choices.</p>
+      </details>
     </div>
     <section class="recording" aria-labelledby="recording">
       <div>

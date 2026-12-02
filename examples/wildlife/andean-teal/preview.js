@@ -1,6 +1,7 @@
 import * as THREE from '../../../vendor/three/three.module.js';
 import { readModel } from './read-model.js';
-import { makeWater } from './preview-water.js';
+import { makeWater, showImmersion } from './preview-water.js';
+import { landingFootContacts, landingPath } from './landing.js';
 
 const canvas = document.querySelector('#model');
 const status = document.querySelector('#status');
@@ -9,12 +10,16 @@ const reset = document.querySelector('#reset');
 const motionControls = document.querySelector('#motion-controls');
 const motionStatus = document.querySelector('#motion-status');
 const pause = document.querySelector('#pause');
+const landingInspect = document.querySelector('#landing-inspect');
+const landingTime = document.querySelector('#landing-time');
+const landingPhase = document.querySelector('#landing-phase');
 const restartButtons = [...motionControls.querySelectorAll('[data-motion]')];
 
 function show({ root, bird, clips }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   const scene = new THREE.Scene();
   const { water, uniforms } = makeWater();
+  showImmersion(root, uniforms.landing);
   scene.add(root, water, new THREE.HemisphereLight(0xeef3ff, 0x938778, 2.15));
 
   const key = new THREE.DirectionalLight(0xffead4, 2.4);
@@ -43,6 +48,10 @@ function show({ root, bird, clips }) {
   let swimPhase = 0;
   let launchOffset;
   let blending = false;
+  const landingEnd = durations.Landing + .85;
+  landingTime.max = landingEnd.toFixed(2);
+  let contacts;
+  let firstContactTime = Infinity;
 
   function setAction(name, time, weight = 1) {
     const action = motions[name];
@@ -51,23 +60,49 @@ function show({ root, bird, clips }) {
     action.setEffectiveWeight(weight);
   }
 
+  function poseLanding(time) {
+    const path = landingPath(time, durations.Landing);
+    root.position.set(path.x, path.y, 0);
+    const landed = time >= durations.Landing;
+    setAction('Landing', Math.min(time, durations.Landing), landed ? 0 : 1);
+    setAction('Swim', Math.max(0, time - durations.Landing) % durations.Swim, landed ? 1 : 0);
+  }
+
   function select(name) {
     blending = name === 'Takeoff' && mode === 'Swim';
     if (blending) swimPhase = elapsed;
     mixer.stopAllAction();
     mode = name;
+    if (mode === 'Landing' && !contacts) {
+      contacts = landingFootContacts(root, durations.Landing, time => {
+        poseLanding(time);
+        mixer.update(0);
+      });
+      firstContactTime = Math.min(...contacts.filter(Boolean).map(contact => contact.time));
+      document.querySelector('#contact-time').textContent = Number.isFinite(firstContactTime)
+        ? firstContactTime.toFixed(2) + ' s' : 'outside this clip';
+      mixer.stopAllAction();
+    }
+    for (const [index, uniform] of [uniforms.leftContact, uniforms.rightContact].entries()) {
+      const contact = mode === 'Landing' && contacts[index];
+      if (contact) uniform.value.set(contact.x, contact.z, contact.time);
+      else uniform.value.set(0, 0, -10);
+    }
+    landingInspect.hidden = mode !== 'Landing';
+    uniforms.landing.value = Number(mode === 'Landing');
     elapsed = 0;
     previous = 0;
     launchOffset = undefined;
     root.visible = true;
     status.hidden = true;
-    playing = true;
+    playing = mode !== 'Landing' || !reducedMotion.matches;
     if (mode === 'Flight') Object.assign(view, aerial);
+    if (mode === 'Landing') Object.assign(view, home);
     for (const button of restartButtons) {
       button.setAttribute('aria-pressed', String(button.dataset.motion === name));
     }
-    pause.textContent = 'Pause';
-    motionStatus.textContent = { Swim: 'Swimming', Takeoff: 'Taking off', Flight: 'Flight loop' }[mode];
+    pause.textContent = playing ? 'Pause' : 'Play';
+    motionStatus.textContent = { Swim: 'Swimming', Takeoff: 'Taking off', Flight: 'Flight loop', Landing: 'Landing on water' }[mode];
     redraw();
   }
 
@@ -83,6 +118,14 @@ function show({ root, bird, clips }) {
     } else if (mode === 'Flight') {
       setAction('Flight', elapsed % durations.Flight);
       wake = 0;
+    } else if (mode === 'Landing') {
+      poseLanding(elapsed);
+      wake = Number.isFinite(firstContactTime) ? smooth(elapsed, firstContactTime, durations.Landing + .12) : 0;
+      const phase = elapsed >= durations.Landing ? 'Swimming'
+        : elapsed >= firstContactTime ? 'Water contact' : 'Approach';
+      landingTime.value = elapsed.toFixed(2);
+      landingTime.setAttribute('aria-valuetext', elapsed.toFixed(2) + ' seconds, ' + phase);
+      landingPhase.textContent = elapsed.toFixed(2) + ' s · ' + phase;
     } else if (elapsed < duration) {
       const blend = blending ? smooth(elapsed, 0, .20) : 1;
       setAction('Takeoff', elapsed, blend);
@@ -108,13 +151,15 @@ function show({ root, bird, clips }) {
     mixer.update(0);
     water.visible = mode !== 'Flight';
     uniforms.time.value = elapsed;
-    uniforms.birdX.value = bird.position.x;
+    uniforms.birdX.value = root.position.x + bird.position.x;
     uniforms.wake.value = wake;
     uniforms.splash.value = splash;
     if (mode === 'Swim') {
       target.set(bird.position.x * .2, .050, 0);
     } else if (mode === 'Flight') {
       target.set(.014, .038, 0);
+    } else if (mode === 'Landing') {
+      target.set(root.position.x * .73, .055 + root.position.y * .74, 0);
     } else {
       // Follow the launch, then hold the view as the bird flies out.
       const follow = Math.min(airTime, .62);
@@ -129,6 +174,11 @@ function show({ root, bird, clips }) {
     const { clientWidth: width, clientHeight: height } = canvas;
     if (!width || !height) return;
     if (playing && previous) elapsed += Math.min(.05, (now - previous) / 1000) * .83;
+    if (mode === 'Landing' && elapsed >= landingEnd) {
+      elapsed = landingEnd;
+      playing = false;
+      pause.textContent = 'Replay';
+    }
     previous = now;
     animate();
 
@@ -138,7 +188,8 @@ function show({ root, bird, clips }) {
       renderer.setSize(width, height, false);
     }
     const aspect = width / height;
-    const launchWidth = mode === 'Takeoff' ? smooth(elapsed, .07, .40) : Number(mode === 'Flight');
+    const launchWidth = mode === 'Takeoff' ? smooth(elapsed, .07, .40)
+      : mode === 'Landing' ? 1 - smooth(elapsed, .75, durations.Landing) : Number(mode === 'Flight');
     const radius = .272 + .091 * launchWidth;
     const halfHeight = radius / (view.zoom * Math.min(aspect * .92, 1.42));
     const offset = Math.min(.021, halfHeight * .13) / view.zoom;
@@ -217,11 +268,19 @@ function show({ root, bird, clips }) {
   for (const button of restartButtons) {
     button.addEventListener('click', () => select(button.dataset.motion));
   }
+  landingTime.addEventListener('input', () => {
+    playing = false;
+    elapsed = landingTime.valueAsNumber;
+    previous = 0;
+    pause.textContent = elapsed >= landingEnd ? 'Replay' : 'Play';
+    redraw();
+  });
   pause.addEventListener('click', () => {
     if (!root.visible) {
       select('Takeoff');
       return;
     }
+    if (mode === 'Landing' && elapsed >= landingEnd) elapsed = 0;
     playing = !playing;
     previous = 0;
     pause.textContent = playing ? 'Pause' : 'Play';
@@ -236,6 +295,7 @@ function show({ root, bird, clips }) {
     cancelAnimationFrame(frame);
     frame = 0;
     motionControls.hidden = true;
+    landingInspect.hidden = true;
     status.textContent = 'The 3D view stopped. Reload the page to reopen it.';
     status.hidden = false;
     actions.hidden = true;
