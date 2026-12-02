@@ -18,7 +18,7 @@
   <main>
     <header class="intake-header">
       <h1>Local observation</h1>
-      <p>Save your notes and landmark in a JSON record. The photo stays on your device.</p>
+      <p>Both images stay on your device. Save your notes and landmark in a JSON record.</p>
     </header>
     <noscript><p>Enable JavaScript to open local files and save a record.</p></noscript>
     <fieldset class="intake-layout" id="editor" disabled>
@@ -36,21 +36,52 @@
         </div>
       </details>
       <section class="photo-column" aria-labelledby="photo-heading">
-        <h2 id="photo-heading">Field photo</h2>
-        <div class="field picker">
-          <label for="photo-file" id="photo-label">Choose a photo</label>
-          <input class="visually-hidden" type="file" id="photo-file" name="photo-file" accept="image/*" aria-describedby="photo-status">
-          <p id="photo-status" class="notice" role="status" hidden></p>
+        <h2 id="photo-heading">Images</h2>
+        <div class="image-pickers">
+          <div class="field picker">
+            <label for="photo-file" id="photo-label">Choose a photo</label>
+            <input class="visually-hidden" type="file" id="photo-file" name="photo-file" accept="image/*" aria-describedby="photo-status">
+            <p id="photo-status" class="notice" role="status" hidden></p>
+          </div>
+          <div class="field picker">
+            <label for="artwork-file" id="artwork-label">Choose a reconstruction</label>
+            <input class="visually-hidden" type="file" id="artwork-file" name="artwork-file" accept="image/*" aria-describedby="artwork-status">
+            <p id="artwork-status" class="notice" role="status" hidden></p>
+          </div>
         </div>
         <div id="photo-replace" class="local-actions" hidden>
           <button type="button" id="use-photo">Replace photo and clear landmark</button>
           <button type="button" id="keep-photo">Keep current photo</button>
         </div>
-        <div class="photo-frame" id="photo-frame" hidden>
-          <button type="button" id="photo-target" aria-label="Place a landmark on the photo" aria-describedby="landmark-help landmark-position">
-            <img id="image" alt="">
-            <span id="landmark" class="point" aria-hidden="true" hidden>1</span>
-          </button>
+        <div id="comparison-controls" class="local-actions" hidden>
+          <fieldset class="view-choice">
+            <legend class="visually-hidden">Comparison view</legend>
+            <label><input type="radio" name="comparison-mode" id="mode-pair" value="pair" checked><span>Side by side</span></label>
+            <label><input type="radio" name="comparison-mode" id="mode-overlay" value="overlay"><span>Overlay</span></label>
+          </fieldset>
+          <div class="slider opacity" id="local-opacity-control" hidden>
+            <label for="local-opacity">Reconstruction opacity</label>
+            <output class="value" id="local-opacity-value" for="local-opacity" aria-hidden="true">55%</output>
+            <input type="range" id="local-opacity" name="opacity" min="0" max="100" step="1" value="55">
+          </div>
+          <p id="frame-note" class="notice"></p>
+        </div>
+        <div class="local-plates" id="local-plates">
+          <figure id="photo-frame" hidden>
+            <figcaption class="plate-heading" id="local-photo-caption" hidden>Field photo</figcaption>
+            <div class="photo-frame">
+              <button type="button" id="photo-target" aria-label="Place a landmark on the photo" aria-describedby="landmark-help landmark-position">
+                <img id="image" alt="">
+                <span id="landmark" class="point" aria-hidden="true" hidden>1</span>
+              </button>
+            </div>
+          </figure>
+          <figure id="artwork-frame" hidden>
+            <figcaption class="plate-heading">Reconstruction</figcaption>
+            <div class="photo-frame" id="artwork-pane">
+              <img id="artwork-image" alt="Local reconstruction">
+            </div>
+          </figure>
         </div>
         <p id="landmark-help" class="notice" hidden>Tap the photo to place a landmark. With keyboard focus on the photo, use Enter to place it and the arrow keys to move it.</p>
         <section id="landmark-details" hidden>
@@ -61,7 +92,10 @@
           </div>
           <button id="clear-landmark" type="button">Clear landmark</button>
         </section>
-        <button id="detach-photo" type="button" hidden>Remove photo and landmark</button>
+        <div class="local-actions" id="attachment-actions" hidden>
+          <button id="detach-photo" type="button" hidden>Remove photo and landmark</button>
+          <button id="detach-artwork" type="button" hidden>Remove reconstruction</button>
+        </div>
       </section>
       <section class="notes-column" aria-labelledby="notes-heading">
         <h2 id="notes-heading">Field notes</h2>

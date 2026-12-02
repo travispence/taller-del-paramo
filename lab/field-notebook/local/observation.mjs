@@ -1,6 +1,7 @@
 const kind = 'taller-field-observation';
 const version = 1;
 export const fields = ['title', 'recorded', 'inferred', 'artistic', 'date', 'place', 'precision', 'credit'];
+export const comparisonDefaults = {mode:'pair',opacity:55};
 const limits = {title:120, recorded:6000, inferred:6000, artistic:6000, date:10, place:160, precision:12, credit:160};
 const precision = new Set(['', 'region', 'area', 'exact', 'withheld']);
 
@@ -14,7 +15,15 @@ function optionalText(value, limit) {
   return value;
 }
 
-export function createRecord(source = {}, photo = null, landmark = null, id = crypto.randomUUID()) {
+function imageReference(image, label) {
+  if (!object(image) || ![image.width,image.height].every(n => Number.isSafeInteger(n) && n > 0) ||
+      typeof image.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(image.sha256)) {
+    throw new Error(`The record has an invalid ${label} reference.`);
+  }
+  return {width:image.width,height:image.height,sha256:image.sha256};
+}
+
+export function createRecord(source = {}, photo = null, landmark = null, id = crypto.randomUUID(), comparison = null) {
   if (typeof id !== 'string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(id)) {
     throw new Error('The observation ID is invalid.');
   }
@@ -27,20 +36,23 @@ export function createRecord(source = {}, photo = null, landmark = null, id = cr
       throw new Error('Use a real observation date.');
     }
   }
-  if (photo !== null) {
-    if (!object(photo) || ![photo.width,photo.height].every(n => Number.isSafeInteger(n) && n > 0) ||
-        typeof photo.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(photo.sha256)) {
-      throw new Error('The record has an invalid photo reference.');
-    }
-    photo = {width:photo.width,height:photo.height,sha256:photo.sha256};
-  }
+  if (photo !== null) photo = imageReference(photo,'photo');
   if (landmark !== null) {
     if (!photo || !object(landmark) || ![landmark.x,landmark.y].every(n => Number.isFinite(n) && n >= 0 && n <= 1)) {
       throw new Error('The record has an invalid photo landmark.');
     }
     landmark = {x:landmark.x,y:landmark.y,note:optionalText(landmark.note,240)};
   }
-  return {kind,version,id,notes,photo,landmark};
+  const record = {kind,version,id,notes,photo,landmark};
+  if (comparison !== null) {
+    const reference = imageReference(comparison,'reconstruction');
+    const {mode,opacity} = comparison;
+    if (!['pair','overlay'].includes(mode) || !Number.isInteger(opacity) || opacity < 0 || opacity > 100) {
+      throw new Error('The record has invalid comparison settings.');
+    }
+    record.comparison = {...reference,mode,opacity};
+  }
+  return record;
 }
 
 export function readRecord(text) {
@@ -50,7 +62,7 @@ export function readRecord(text) {
   if (!object(data) || data.kind !== kind || data.version !== version || !object(data.notes)) {
     throw new Error('Open a version 1 Taller field observation file.');
   }
-  return createRecord(data.notes,data.photo ?? null,data.landmark ?? null,data.id);
+  return createRecord(data.notes,data.photo ?? null,data.landmark ?? null,data.id,data.comparison ?? null);
 }
 
 export function samePhoto(a,b) {
