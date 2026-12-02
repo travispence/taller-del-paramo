@@ -1,0 +1,74 @@
+.intake-header { border-bottom: 1px solid var(--line); padding-block-end: .75rem; }
+.intake-header p { margin: .4rem 0 0; color: var(--quiet); }
+.intake-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1rem clamp(1.4rem, 4vw, 4rem);
+  min-inline-size: 0;
+  border: 0;
+  margin: 0;
+  padding: 1rem 0 0;
+}
+.intake-layout section { min-width: 0; }
+.intake-layout h2 { margin-bottom: .7rem; }
+.field { display: grid; gap: .18rem; margin-block: .65rem; }
+.field label { font-weight: 620; font-size: .92rem; }
+.field input:not([type=file]), .field textarea, .field select {
+  font: inherit;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #7a8578;
+  border-radius: .27rem;
+  min-height: 48px;
+  width: 100%;
+  min-width: 0;
+  padding: .42rem .55rem;
+}
+.picker label {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 48px;
+  color: var(--green);
+  background: var(--panel);
+  padding: .4rem .7rem;
+  border: 1px solid #7a8578;
+  border-radius: .2rem;
+  cursor: pointer;
+}
+.picker:has(input:focus-visible) label { outline: 2px solid var(--green); outline-offset: 3px; }
+.picker:has(input:disabled) label { opacity: .56; cursor: default; }
+#record-open { grid-column: 1 / -1; border: 0; margin-block-start: -.65rem; }
+#record-open summary { width: fit-content; color: var(--green); }
+.field textarea { resize: vertical; }
+.notice { margin: .15rem 0; color: var(--quiet); font-size: .875rem; }
+.photo-frame { background: var(--frame); padding: .6rem; }
+#photo-target {
+  display: block;
+  position: relative;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  min-height: 0;
+  max-width: 100%;
+  line-height: 0;
+  cursor: crosshair;
+}
+#photo-target img { display: block; width: auto; height: auto; max-width: 100%; max-height: 60svh; }
+#landmark { pointer-events: none; }
+#landmark-help { margin-block: .45rem .6rem; }
+#detach-photo { margin-block-start: .65rem; }
+.metadata { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .65rem; }
+.metadata .field { margin-block: .35rem; }
+.record-actions { display: grid; gap: .35rem; margin-block-start: 1rem; }
+.local-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: .4rem; }
+.primary { width: fit-content; background: var(--green); color: var(--paper); font-weight: 650; }
+.intake-layout button:not(#photo-target) { min-height: 48px; }
+[data-error] { color: #80372a; }
+@media (max-width: 720px) {
+  .intake-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .metadata { grid-template-columns: 1fr; }
+}

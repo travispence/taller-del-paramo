@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local observation · Taller del Páramo</title>
+  <link rel="stylesheet" href="../notebook.css">
+  <link rel="stylesheet" href="./intake.css">
+  <script type="module" src="./intake.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="../../../">Taller del Páramo</a>
+      <a href="../">Field Notebook</a>
+    </div>
+  </header>
+  <main>
+    <header class="intake-header">
+      <h1>Local observation</h1>
+      <p>Save your notes and landmark in a JSON record. The photo stays on your device.</p>
+    </header>
+    <noscript><p>Enable JavaScript to open local files and save a record.</p></noscript>
+    <fieldset class="intake-layout" id="editor" disabled>
+      <legend class="visually-hidden">Observation editor</legend>
+      <details id="record-open">
+        <summary>Open a saved record</summary>
+        <div class="field picker">
+          <label for="record-file">Choose observation JSON</label>
+          <input class="visually-hidden" type="file" id="record-file" name="record-file" accept=".json,application/json" aria-describedby="record-status">
+        </div>
+        <p id="record-status" role="status" class="notice" hidden></p>
+        <div id="record-replace" class="local-actions" hidden>
+          <button type="button" id="use-record">Open record and replace draft</button>
+          <button type="button" id="keep-record">Keep current draft</button>
+        </div>
+      </details>
+      <section class="photo-column" aria-labelledby="photo-heading">
+        <h2 id="photo-heading">Field photo</h2>
+        <div class="field picker">
+          <label for="photo-file" id="photo-label">Choose a photo</label>
+          <input class="visually-hidden" type="file" id="photo-file" name="photo-file" accept="image/*" aria-describedby="photo-status">
+          <p id="photo-status" class="notice" role="status" hidden></p>
+        </div>
+        <div id="photo-replace" class="local-actions" hidden>
+          <button type="button" id="use-photo">Replace photo and clear landmark</button>
+          <button type="button" id="keep-photo">Keep current photo</button>
+        </div>
+        <div class="photo-frame" id="photo-frame" hidden>
+          <button type="button" id="photo-target" aria-label="Place a landmark on the photo" aria-describedby="landmark-help landmark-position">
+            <img id="image" alt="">
+            <span id="landmark" class="point" aria-hidden="true" hidden>1</span>
+          </button>
+        </div>
+        <p id="landmark-help" class="notice" hidden>Tap the photo to place a landmark. With keyboard focus on the photo, use Enter to place it and the arrow keys to move it.</p>
+        <section id="landmark-details" hidden>
+          <p id="landmark-position" class="notice" aria-live="polite"></p>
+          <div class="field">
+            <label for="landmark-note">Landmark note</label>
+            <input type="text" id="landmark-note" name="landmark-note" maxlength="240">
+          </div>
+          <button id="clear-landmark" type="button">Clear landmark</button>
+        </section>
+        <button id="detach-photo" type="button" hidden>Remove photo and landmark</button>
+      </section>
+      <section class="notes-column" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">Field notes</h2>
+        <div class="field">
+          <label for="title">Title</label>
+          <input name="title" id="title" type="text" maxlength="120" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="recorded">Recorded</label>
+          <textarea name="recorded" id="recorded" rows="2" maxlength="6000" aria-describedby="recorded-help"></textarea>
+          <p class="notice" id="recorded-help">What you saw or documented.</p>
+        </div>
+        <div class="field">
+          <label for="inferred">Inferred</label>
+          <textarea name="inferred" id="inferred" rows="2" maxlength="6000" aria-describedby="inferred-help"></textarea>
+          <p class="notice" id="inferred-help">What you think the evidence suggests.</p>
+        </div>
+        <div class="field">
+          <label for="artistic">Artistic choices</label>
+          <textarea name="artistic" id="artistic" rows="2" maxlength="6000" aria-describedby="artistic-help"></textarea>
+          <p class="notice" id="artistic-help">What you would add or change in an illustration or model.</p>
+        </div>
+        <details id="details">
+          <summary>Observation details</summary>
+          <div class="metadata">
+            <div class="field">
+              <label for="date">Date observed</label>
+              <input name="date" id="date" type="date" min="0001-01-01" max="9999-12-31">
+            </div>
+            <div class="field">
+              <label for="place">Place</label>
+              <input name="place" id="place" type="text" maxlength="160" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="precision">Location precision</label>
+              <select name="precision" id="precision">
+                <option value="">Unspecified</option>
+                <option value="region">Region</option>
+                <option value="area">Area or trail</option>
+                <option value="exact">Exact site</option>
+                <option value="withheld">Withheld</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="credit">Photo credit</label>
+              <input name="credit" id="credit" type="text" maxlength="160" autocomplete="off">
+            </div>
+          </div>
+        </details>
+        <div class="record-actions">
+          <button type="button" id="save-record" class="primary">Save record as JSON</button>
+          <p id="save-status" role="status" class="notice" hidden></p>
+        </div>
+      </section>
+    </fieldset>
+  </main>
+</body>
+</html>
