@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forest Fungi Studio · Taller del Páramo</title>
+<link rel="stylesheet" href="../../site-nav.css">
+<link rel="stylesheet" href="./studio.css">
+<script type="module" src="../../workshop-nav.js"></script>
+<script type="module" src="./view.mjs"></script>
+<body>
+  <header class="taller-bar"><a class="taller-bar-brand" href="../../index.html">Taller del Páramo</a><a href="../../index.html#threads">Experiments</a></header>
+  <main>
+    <header class="intro"><p class="label">Field observation / Forest floor &amp; deadwood</p><h1>Forest Fungi Studio</h1>
+      <p>Grow ruffled shelves, weathered puffballs and silver rosettes from seven field-photo studies. Export the cluster by itself for Cajas Expedition.</p></header>
+    <div class="workspace">
+      <section class="stage" aria-label="3D specimen preview">
+        <canvas id="stage" aria-label="Interactive 3D fungi. Drag to orbit, scroll or pinch to zoom."></canvas>
+        <div class="stage-top"><span>SPECIMEN VIEW</span><output id="stats" aria-live="polite"></output></div>
+        <p id="stage-error" role="alert" hidden>WebGL is unavailable. You can still generate and download the mesh.</p>
+        <div class="stage-bottom"><button id="angle" type="button">Underside view</button><button id="reset-view" type="button">Reset view</button><span>Drag to orbit · scroll or pinch to zoom</span></div>
+      </section>
+      <section class="panel" aria-label="Generator controls">
+        <label for="preset">Photo study</label><select id="preset"></select>
+        <p class="note" id="notes"></p>
+        <div class="row"><div><label for="seed">Seed</label><input type="number" id="seed" min="0" max="4294967295" step="1" value="4182"></div><button id="variant" type="button">New variant</button></div>
+        <div class="row"><div><label for="count">Bodies per cluster</label><input type="number" id="count" min="1" max="16" step="1"></div><div><label for="scale">Size multiplier</label><input type="number" id="scale" min="0.4" max="2.5" step="0.1" value="1"></div></div>
+        <label for="support">Mounting surface</label><select id="support"><option value="trunk">Trunk or log face</option><option value="floor">Forest floor</option><option value="rock">Moss / litter on rock ledge</option></select>
+        <label for="lod">Mesh detail</label><select id="lod"><option value="detail">Close-up</option><option value="game">Game prop (lower triangle count)</option></select>
+        <div class="toggles"><label><input id="context" type="checkbox" checked> Preview surface</label><label><input id="wire" type="checkbox"> Wireframe</label></div>
+        <button class="primary" id="export" type="button">Download GLB</button>
+        <p class="note" id="status" aria-live="polite">Exports the fungi only, in metres, with the recipe embedded.</p>
+      </section>
+    </div>
+    <section class="footnote">
+      <div><h2>Place it in the forest</h2><p>Use shelves on bark seams and deadwood, puffball clusters among moss and litter, and a few silver fans on mossy ledges. The ledge mode is a scenery variant, not evidence of growth on bare rock.</p></div>
+      <div><h2>Field references</h2><p>These are visual studies, not species identifications or measured specimens. The original photos are not included in the site or export.</p></div>
+    </section>
+  </main>
+</body>
+</html>

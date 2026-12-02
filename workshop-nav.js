@@ -11,6 +11,7 @@ const position = () => (narrow.matches && options.get('narrow')) || options.get(
 const THREADS = {
   'field-notebook': ['Observation records and photo alignment', 'Method'],
   polylepis: ['Polylepis woodland', 'In the game'],
+  fungi: ['Forest fungi and placement', 'Study'],
   boulders: ['Boulders and foot contact', 'Candidate'],
   puya: ['Woolly Puya', 'In the game'],
   tucshi: ['Tucshi shrubs', 'Study'],
@@ -38,6 +39,7 @@ export const PLACES = [
     ['lab/polylepis-forest.html', 'Polylepis forest walk', 'polylepis'],
     ['lab/polylepis-crossing.html', 'Ravine crossing', 'polylepis'],
     ['lab/rock-surface/', 'Boulder surfaces', 'boulders'],
+    ['lab/fungi/', 'Forest Fungi Studio', 'fungi'],
   ]],
   ['Botanical walk and slopes', [
     ['experiments/puya/', 'Woolly Puya head', 'puya'],

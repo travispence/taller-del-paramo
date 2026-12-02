@@ -16,6 +16,7 @@ Open the [Field Notebook](https://travispence.github.io/taller-del-paramo/lab/fi
 
 - **Shore and stream.** Vary the water level in the [Taitachugo inlet reconstruction](lab/inlet/), trace contributing land area on the [40 m Toreadora elevation grid](lab/drainage/), or switch the [plant community study](lab/index.html#community) to Laguna Toreadora and see which placements meet the habitat and spacing rules.
 - **Stone and plants.** Compare a bare and overgrown [seeded boulder](lab/rock-surface/), turn a [Polylepis specimen](lab/polylepis.html), or examine two [woolly Puya heads](experiments/puya/) beside the field crop.
+- **Forest fungi.** Grow and export seven photo-inspired [fungal forms](lab/fungi/) for trunks, forest floor, and mossy ledges. See the [Cajas handoff](lab/fungi/README.md).
 - **Wildlife contact.** Choose **Land on water** in the [Andean teal viewer](examples/wildlife/andean-teal/) to scrub through the first foot contact, expanding rings and transition to swimming.
 
 The [research record](lab/research/manager.md) tracks accepted and rejected trials, [current capabilities](lab/research/capabilities.md) and [asset handoff to Cajas Expedition](lab/research/asset-handoff.md).

@@ -1,0 +1,108 @@
+import * as T from '../../vendor/three/three.module.js';
+import {generateFungi, PRESETS} from './model.mjs';
+import {encodeFungiGLB, fungiGeometry} from './export.mjs';
+
+const $=id=>document.getElementById(id);
+const fields=['preset','support','seed','count','scale','lod'];
+const query=new URLSearchParams(location.search);
+for(const [value,p] of Object.entries(PRESETS)) $('preset').add(new Option(p.name,value));
+let model, body, context, renderer, camera, scene;
+let aim=new T.Vector3(), radius=.4, yaw=.48, pitch=.47, distance=1;
+try {
+  renderer=new T.WebGLRenderer({canvas:$('stage'),antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setClearColor('#141b16');
+  scene=new T.Scene();
+  camera=new T.PerspectiveCamera(36,1,.001,100);
+  scene.add(new T.HemisphereLight('#fff2d7','#657a70',1.65));
+  const key=new T.DirectionalLight('#fff2da',2.15);
+  key.position.set(-2,3,4);scene.add(key);
+  const fill=new T.DirectionalLight('#b6c8d3',.65);
+  fill.position.set(3,0,-1);scene.add(fill);
+} catch {
+  renderer=null;
+  $('stage-error').hidden=false;
+}
+function frame(){
+  if(!renderer)return;
+  const c=$('stage'),w=c.clientWidth,h=c.clientHeight;
+  if(!w||!h)return;
+  renderer.setSize(w,h,false);
+  camera.aspect=w/h;camera.updateProjectionMatrix();
+  const d=radius*distance*(w/h<1?1/(w/h):1);
+  camera.position.set(d*Math.cos(pitch)*Math.sin(yaw),d*Math.sin(pitch),d*Math.cos(pitch)*Math.cos(yaw)).add(aim);
+  camera.lookAt(aim);renderer.render(scene,camera);
+}
+function substrate(span, support){
+  const wood=support==='trunk', rock=support==='rock';
+  const geometry=wood?new T.PlaneGeometry(span*1.17,span*1.28,55,35):new T.PlaneGeometry(span*1.44,span*1.38,40,37);
+  if(!wood)geometry.rotateX(-Math.PI/2);
+  const p=geometry.attributes.position, colors=new Float32Array(p.count*3), c=new T.Color();
+  const blend=new T.Color(wood?'#76593d':rock?'#777b65':'#516339');
+  const base=new T.Color(wood?'#261d17':rock?'#333b32':'#241f17');
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i)/span,z=(wood?p.getY(i):p.getZ(i))/span;
+    const f=(Math.sin(x*62+Math.sin(z*7+x*2)*1.9)+Math.sin(z*23+x*20)*.35+Math.sin(x*199-z*49)*.3)*.5;
+    const g=Math.sin(x*32+z*47)*Math.sin(z*41-x*9);
+    const hue=wood?.38+f*.51:.44+f*.25+g*.30;
+    c.copy(base).lerp(blend,Math.max(0,Math.min(1,hue)));
+    c.toArray(colors,i*3);
+    if(wood) p.setZ(i,span*(-.006-Math.abs(f)*.028-(Math.abs(x)**4)*.16));
+    else p.setY(i,span*(-.009-Math.abs(f)*.037-(rock?.13:.025)*(Math.max(Math.abs(x),Math.abs(z))**3)));
+  }
+  geometry.setAttribute('color',new T.BufferAttribute(colors,3));geometry.computeVertexNormals();
+  return new T.Mesh(geometry,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:1}));
+}
+const drop=mesh=>{if(mesh){scene.remove(mesh);mesh.geometry.dispose();mesh.material.dispose();}};
+function regenerate(){
+  model=generateFungi(Object.fromEntries(fields.map(k=>[k,$(k).value])));
+  $('stats').textContent=`${(model.indices.length/3).toLocaleString()} triangles`;
+  $('notes').textContent=PRESETS[model.recipe.preset].note;
+  $('status').textContent='Exports the fungi only, in metres, with the recipe embedded.';
+  if(renderer){
+    drop(body);drop(context);
+    const geometry=fungiGeometry(model);
+    body=new T.Mesh(geometry,new T.MeshStandardMaterial({vertexColors:true,roughness:.86,wireframe:$('wire').checked}));
+    scene.add(body);
+    const size=geometry.boundingBox.getSize(new T.Vector3());
+    geometry.boundingBox.getCenter(aim);
+    const span=Math.max(size.x,size.y,size.z,.04);
+    radius=span*2.25;
+    context=substrate(span,model.recipe.support);context.visible=$('context').checked;scene.add(context);
+    frame();
+  }
+}
+const selectDefaults=()=>{
+  const p=PRESETS[$('preset').value];$('support').value=p.support;$('count').value=p.count;
+};
+if(Object.hasOwn(PRESETS,query.get('preset')))$('preset').value=query.get('preset');
+selectDefaults();
+for(const k of fields.slice(1))if(query.has(k))$(k).value=query.get(k);
+$('preset').addEventListener('change',()=>{selectDefaults();regenerate();});
+for(const k of fields.slice(1))$(k).addEventListener('change',regenerate);
+$('variant').addEventListener('click',()=>{$('seed').value=crypto.getRandomValues(new Uint32Array(1))[0];regenerate();});
+$('context').addEventListener('change',()=>{if(context){context.visible=$('context').checked;frame();}});
+$('wire').addEventListener('change',()=>{if(body){body.material.wireframe=$('wire').checked;frame();}});
+$('angle').addEventListener('click',()=>{pitch=pitch<0?.47:-.34; $('angle').textContent=pitch<0?'Top view':'Underside view';frame();});
+$('reset-view').addEventListener('click',()=>{yaw=.48;pitch=.47;distance=1;$('angle').textContent='Underside view';frame();});
+$('export').addEventListener('click',()=>{
+  const url=URL.createObjectURL(new Blob([encodeFungiGLB(model)],{type:'model/gltf-binary'}));
+  const a=document.createElement('a');a.href=url;
+  a.download=`fungi-${model.recipe.preset}-${model.recipe.seed}-${model.recipe.support}-${model.recipe.lod}.glb`;
+  a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
+  $('status').textContent=`Downloaded ${a.download}`;
+});
+const c=$('stage'), pointers=new Map();
+const separation=()=>{const [a,b]=pointers.values();return a&&b?Math.hypot(a.x-b.x,a.y-b.y):0;};
+c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});});
+c.addEventListener('pointermove',e=>{
+  const last=pointers.get(e.pointerId);if(!last)return;
+  const before=separation();pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(before>0){const now=separation();if(now>0)distance=Math.max(.46,Math.min(4,distance*before/now));}
+  else{yaw-=(e.clientX-last.x)*.009;pitch=Math.max(-1.32,Math.min(1.32,pitch+(e.clientY-last.y)*.009));}
+  frame();
+});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(event,e=>pointers.delete(e.pointerId));
+c.addEventListener('wheel',e=>{e.preventDefault();distance=Math.max(.46,Math.min(4,distance*Math.exp(e.deltaY*.001)));frame();},{passive:false});
+new ResizeObserver(frame).observe(c);
+regenerate();
