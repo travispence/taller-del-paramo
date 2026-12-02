@@ -18,7 +18,7 @@
   <main>
     <header class="intake-header">
       <h1>Local observation</h1>
-      <p>Both images stay on your device. Save your notes and landmark in a JSON record.</p>
+      <p>Both images stay on your device. Save your notes and landmarks in a JSON record.</p>
     </header>
     <noscript><p>Enable JavaScript to open local files and save a record.</p></noscript>
     <fieldset class="intake-layout" id="editor" disabled>
@@ -50,7 +50,7 @@
           </div>
         </div>
         <div id="photo-replace" class="local-actions" hidden>
-          <button type="button" id="use-photo">Replace photo and clear landmark</button>
+          <button type="button" id="use-photo">Replace photo and clear landmarks</button>
           <button type="button" id="keep-photo">Keep current photo</button>
         </div>
         <div id="comparison-controls" class="local-actions" hidden>
@@ -72,7 +72,7 @@
             <div class="photo-frame">
               <button type="button" id="photo-target" aria-label="Place a landmark on the photo" aria-describedby="landmark-help landmark-position">
                 <img id="image" alt="">
-                <span id="landmark" class="point" aria-hidden="true" hidden>1</span>
+                <span id="photo-marks" aria-hidden="true"></span>
               </button>
             </div>
           </figure>
@@ -83,17 +83,24 @@
             </div>
           </figure>
         </div>
-        <p id="landmark-help" class="notice" hidden>Tap the photo to place a landmark. With keyboard focus on the photo, use Enter to place it and the arrow keys to move it.</p>
+        <p id="landmark-help" class="notice" hidden>Tap the photo to place the selected point. Use Enter to place it with the keyboard and the arrow keys to move it.</p>
         <section id="landmark-details" hidden>
+          <div class="landmark-picker">
+            <div class="field">
+              <label for="selected-landmark">Selected landmark</label>
+              <select id="selected-landmark"></select>
+            </div>
+            <button id="add-landmark" type="button">Add landmark</button>
+          </div>
           <p id="landmark-position" class="notice" aria-live="polite"></p>
           <div class="field">
             <label for="landmark-note">Landmark note</label>
             <input type="text" id="landmark-note" name="landmark-note" maxlength="240">
           </div>
-          <button id="clear-landmark" type="button">Clear landmark</button>
+          <button id="clear-landmark" type="button">Remove selected landmark</button>
         </section>
         <div class="local-actions" id="attachment-actions" hidden>
-          <button id="detach-photo" type="button" hidden>Remove photo and landmark</button>
+          <button id="detach-photo" type="button" hidden>Remove photo and landmarks</button>
           <button id="detach-artwork" type="button" hidden>Remove reconstruction</button>
         </div>
       </section>

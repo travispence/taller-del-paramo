@@ -72,6 +72,12 @@ const localComparison = {...localArt,mode:'overlay',opacity:42};
 const comparisonRecord = createRecord(observation.notes,localPhoto,landmark,observation.id,{
   ...localComparison,filename:'ignored.webp',pixels:'ignored',exif:'ignored'
 });
+const points = [landmark,{x:.7,y:.3,note:'Boulder'},{x:.61,y:.71,note:'Reed fringe'}];
+const transect = createRecord(observation.notes,localPhoto,points,observation.id,localComparison);
+assert.deepEqual(transect.landmark,landmark);
+assert.deepEqual(readRecord(JSON.stringify(transect)).landmarks,points);
+assert.throws(() => readRecord(JSON.stringify({...transect,landmarks:[landmark,{x:-.1,y:.2}]})),/invalid/);
+assert.throws(() => readRecord(JSON.stringify({...transect,landmarks:'ridge'})),/invalid/);
 assert.deepEqual(comparisonRecord.comparison,localComparison);
 assert.deepEqual(readRecord(JSON.stringify(comparisonRecord)),comparisonRecord);
 assert.deepEqual(readRecord(JSON.stringify(observation)),observation);

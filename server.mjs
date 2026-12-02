@@ -27,6 +27,7 @@ route('/lab/', 'lab/index.html', html);
 staticFile('/lab/index.html', html);
 staticFile('/lab/learn.html', html);
 const researchPages = {
+  '/lab/research': ['waves.css'],
   '/lab/field-notebook': ['notebook.css', 'notebook.mjs', 'records.mjs', 'comparison.mjs'],
   '/lab/field-notebook/local': ['intake.mjs', 'observation.mjs', 'intake.css'],
   '/lab/drainage': ['drainage.css', 'routing.mjs', 'study.mjs', 'study.md',

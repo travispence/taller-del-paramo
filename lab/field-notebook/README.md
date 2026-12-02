@@ -17,6 +17,8 @@ Use **Choose a reconstruction** to add a local raster and switch between **Side 
 
 ## Verify
 
+The local editor can mark several observations on one photo. Place the first point, name it and use **Add landmark** to mark another. Choose any point by number or note to move or remove it. Each position is a fraction of the original photo's width and height. The portable version 1 record retains the first point in `landmark` for older readers and writes the ordered `landmarks` list when there are two or more.
+
 Run `node lab/field-notebook/verify.mjs` for asset paths, alignment and link state fixtures. In the running notebook, choose each record and check that both plates load. Compare the Puya at 0% and 100% artwork opacity, move the artwork with the keyboard, open a copied comparison link in a clean browser context and reset the alignment there. At phone width, the photograph precedes the artwork and the page reflows in one column.
 
 For the local comparison, choose the original [Taitachugo inlet photo](../../examples/photo-scenes/taitachugo-inlet/reference.webp) and the [fitted reconstruction](../inlet/notebook-fitted-v1-483.webp) from the checkout. Mark the photo, switch to Overlay and set 42% opacity. Save the JSON, reopen it in a fresh tab and reattach each original file. The blend and landmark should return. Try choosing the inlet photo for the reconstruction slot during reattachment. Its dimensions match the reconstruction, but its fingerprint differs. On a narrow phone the side-by-side plates stack in photo-first order.

@@ -74,7 +74,11 @@
   opacity: var(--artwork-opacity, .55);
   pointer-events: none;
 }
-#landmark { pointer-events: none; }
+#photo-marks { pointer-events: none; }
+#photo-marks .selected { outline: 2px solid var(--green); outline-offset: 2px; z-index: 1; }
+.landmark-picker { display: flex; align-items: end; flex-wrap: wrap; gap: .45rem .7rem; }
+.landmark-picker .field { flex: 1 1 12rem; min-width: 0; margin-block: 0; }
+.landmark-picker select { width: 100%; }
 #landmark-help { margin-block: .45rem .6rem; }
 .metadata { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .65rem; }
 .metadata .field { margin-block: .35rem; }

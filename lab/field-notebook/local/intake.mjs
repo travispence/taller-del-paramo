@@ -1,4 +1,4 @@
-import {comparisonDefaults, createRecord, fields, normalizePosition, readRecord, samePhoto} from './observation.mjs';
+import {comparisonDefaults, createRecord, fields, maxLandmarks, normalizePosition, readRecord, recordLandmarks, samePhoto} from './observation.mjs';
 
 const byId = id => document.getElementById(id);
 const controls = Object.fromEntries(fields.map(name => [name,byId(name)]));
@@ -6,13 +6,15 @@ const photoInput = byId('photo-file'), artworkInput = byId('artwork-file'), reco
 const image = byId('image'), target = byId('photo-target');
 const artworkImage = byId('artwork-image'), artworkPane = byId('artwork-pane');
 const opacity = byId('local-opacity');
-const marker = byId('landmark'), landmarkNote = byId('landmark-note');
+const photoMarks = byId('photo-marks'), landmarkNote = byId('landmark-note');
+const selection = byId('selected-landmark');
 const photoReplacement = byId('photo-replace'), recordReplacement = byId('record-replace');
 const photoStatus = byId('photo-status'), artworkStatus = byId('artwork-status'), recordStatus = byId('record-status');
 const saveStatus = byId('save-status');
 const arrowSteps = new Map([['ArrowLeft',[-1,0]],['ArrowRight',[1,0]],['ArrowUp',[0,-1]],['ArrowDown',[0,1]]]);
 
-let preview = null, photo = null, landmark = null;
+let preview = null, photo = null;
+let landmarks = [], selected = 0;
 let artworkPreview = null, comparison = null;
 let pendingPhoto = null, pendingRecord = null;
 let photoRequest = 0, artworkRequest = 0, recordRequest = 0;
@@ -27,17 +29,38 @@ function report(element, message, error = false) {
 
 function currentRecord() {
   const notes = Object.fromEntries(fields.map(name => [name,controls[name].value]));
-  return createRecord(notes,photo,landmark && {...landmark,note:landmarkNote.value},recordId,comparison);
+  return createRecord(notes,photo,landmarks,recordId,comparison);
+}
+
+function pointLabel(point, index) {
+  return (index + 1) + (point.note ? ' · ' + point.note : ' · Landmark');
 }
 
 function renderLandmark() {
-  const active = Boolean(preview && landmark);
-  marker.hidden = !active;
-  byId('landmark-details').hidden = !active;
-  if (!active) return;
-  marker.style.left = `${landmark.x*100}%`;
-  marker.style.top = `${landmark.y*100}%`;
-  byId('landmark-position').textContent = `Landmark at ${(landmark.x*100).toFixed(1)}% across, ${(landmark.y*100).toFixed(1)}% down.`;
+  const point = landmarks[selected];
+  photoMarks.replaceChildren();
+  selection.replaceChildren();
+  byId('landmark-details').hidden = !preview || !landmarks.length;
+  if (!preview || !landmarks.length) return;
+  landmarks.forEach((landmark, index) => {
+    const marker = document.createElement('span');
+    marker.className = index === selected ? 'point selected' : 'point';
+    if (index === selected) marker.id = 'landmark';
+    marker.textContent = index + 1;
+    marker.style.left = landmark.x * 100 + '%';
+    marker.style.top = landmark.y * 100 + '%';
+    photoMarks.append(marker);
+    selection.add(new Option(pointLabel(landmark,index),index));
+  });
+  if (!point) selection.add(new Option('New landmark', selected));
+  selection.value = selected;
+  byId('add-landmark').disabled = !point || landmarks.length >= maxLandmarks;
+  byId('clear-landmark').hidden = !point;
+  landmarkNote.parentElement.hidden = !point;
+  landmarkNote.value = point?.note ?? '';
+  byId('landmark-position').textContent = point
+    ? `Landmark ${selected + 1} at ${(point.x*100).toFixed(1)}% across, ${(point.y*100).toFixed(1)}% down.`
+    : 'Place the new landmark on the photo.';
 }
 
 function renderPhoto() {
@@ -80,7 +103,7 @@ function renderComparison() {
 
   const pane = overlay ? target : artworkPane;
   if (artworkImage.parentElement !== pane) {
-    if (overlay) pane.insertBefore(artworkImage,marker);
+    if (overlay) pane.insertBefore(artworkImage,photoMarks);
     else pane.append(artworkImage);
   }
   artworkImage.alt = overlay ? '' : 'Local reconstruction';
@@ -118,8 +141,8 @@ function discardPendingPhoto() {
 function attach(candidate) {
   const matches = samePhoto(photo,candidate.reference);
   if (!matches) {
-    landmark = null;
-    landmarkNote.value = '';
+    landmarks = [];
+    selected = 0;
   }
   releasePreview();
   preview = candidate;
@@ -163,13 +186,13 @@ photoInput.addEventListener('change',async () => {
     const matches = samePhoto(photo,candidate.reference);
     if (photo && !preview && !matches) {
       URL.revokeObjectURL(candidate.url);
-      report(photoStatus,'Choose the same original file to restore its landmark.',true);
+      report(photoStatus,'Choose the same original file to restore its landmarks.',true);
       return;
     }
-    if (preview && landmark && !matches) {
+    if (preview && landmarks.length && !matches) {
       pendingPhoto = candidate;
       photoReplacement.hidden = false;
-      report(photoStatus,'Replacing the photo clears the current landmark.');
+      report(photoStatus,'Replacing the photo clears its landmarks.');
       return;
     }
     attach(candidate);
@@ -249,36 +272,54 @@ byId('detach-photo').addEventListener('click',() => {
   photoRequest++;
   discardPendingPhoto();
   releasePreview();
-  photo = landmark = null;
-  landmarkNote.value = '';
+  photo = null;
+  landmarks = [];
+  selected = 0;
   renderPhoto();
-  report(photoStatus,'Photo and landmark removed from this draft.');
+  report(photoStatus,'Photo and landmarks removed from this draft.');
   photoInput.focus();
 });
+
+function moveLandmark(position) {
+  landmarks[selected] = {...landmarks[selected],...position,note:landmarks[selected]?.note ?? ''};
+  renderLandmark();
+}
 
 target.addEventListener('click',event => {
   if (!preview) return;
   if (event.detail === 0) {
-    landmark ??= {x:.5,y:.5};
+    if (!landmarks[selected]) moveLandmark({x:.5,y:.5});
   } else {
     const bounds = image.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
-    landmark = normalizePosition((event.clientX-bounds.left)/bounds.width,(event.clientY-bounds.top)/bounds.height);
+    moveLandmark(normalizePosition((event.clientX-bounds.left)/bounds.width,(event.clientY-bounds.top)/bounds.height));
   }
-  renderLandmark();
 });
 target.addEventListener('keydown',event => {
   const delta = arrowSteps.get(event.key);
   if (!preview || !delta || event.isComposing) return;
   event.preventDefault();
-  const {x,y} = landmark ?? {x:.5,y:.5};
+  const {x,y} = landmarks[selected] ?? {x:.5,y:.5};
   const step = event.shiftKey ? .05 : .01;
-  landmark = normalizePosition(x+delta[0]*step,y+delta[1]*step);
+  moveLandmark(normalizePosition(x+delta[0]*step,y+delta[1]*step));
+});
+selection.addEventListener('change',() => {
+  selected = Number(selection.value);
   renderLandmark();
 });
+landmarkNote.addEventListener('input',() => {
+  if (!landmarks[selected]) return;
+  landmarks[selected].note = landmarkNote.value;
+  selection.selectedOptions[0].textContent = pointLabel(landmarks[selected],selected);
+});
+byId('add-landmark').addEventListener('click',() => {
+  selected = landmarks.length;
+  renderLandmark();
+  target.focus();
+});
 byId('clear-landmark').addEventListener('click',() => {
-  landmark = null;
-  landmarkNote.value = '';
+  landmarks.splice(selected,1);
+  selected = Math.max(0, Math.min(selected,landmarks.length - 1));
   renderLandmark();
   target.focus();
 });
@@ -293,15 +334,15 @@ function restore(record) {
   if (!samePhoto(artworkPreview?.reference,record.comparison)) releaseArtwork();
   photo = record.photo;
   comparison = record.comparison ?? null;
-  landmark = record.landmark;
+  landmarks = recordLandmarks(record);
+  selected = 0;
   recordId = record.id;
-  landmarkNote.value = landmark?.note ?? '';
   for (const name of fields) controls[name].value = record.notes[name];
   byId('details').open = Boolean(record.notes.date || record.notes.place || record.notes.precision || record.notes.credit);
   saved = JSON.stringify(record);
   renderPhoto();
   report(recordStatus,photo && !preview ? 'Record opened. Reattach its original photo.' : 'Record opened.');
-  report(photoStatus,photo && !preview ? 'The record and its landmark are saved. Choose the original photo to display them.' : '');
+  report(photoStatus,photo && !preview ? 'Choose the original photo to display its landmarks.' : '');
   report(artworkStatus,comparison && !artworkPreview ? 'Choose the original reconstruction to restore the comparison.' : '');
   if (photo && !preview) photoInput.focus();
   else if (comparison && !artworkPreview) artworkInput.focus();

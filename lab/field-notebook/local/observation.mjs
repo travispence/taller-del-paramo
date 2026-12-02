@@ -2,6 +2,7 @@ const kind = 'taller-field-observation';
 const version = 1;
 export const fields = ['title', 'recorded', 'inferred', 'artistic', 'date', 'place', 'precision', 'credit'];
 export const comparisonDefaults = {mode:'pair',opacity:55};
+export const maxLandmarks = 128;
 const limits = {title:120, recorded:6000, inferred:6000, artistic:6000, date:10, place:160, precision:12, credit:160};
 const precision = new Set(['', 'region', 'area', 'exact', 'withheld']);
 
@@ -23,7 +24,11 @@ function imageReference(image, label) {
   return {width:image.width,height:image.height,sha256:image.sha256};
 }
 
-export function createRecord(source = {}, photo = null, landmark = null, id = crypto.randomUUID(), comparison = null) {
+export function recordLandmarks(record) {
+  return record.landmarks ?? (record.landmark ? [record.landmark] : []);
+}
+
+export function createRecord(source = {}, photo = null, inputLandmarks = null, id = crypto.randomUUID(), comparison = null) {
   if (typeof id !== 'string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(id)) {
     throw new Error('The observation ID is invalid.');
   }
@@ -37,13 +42,16 @@ export function createRecord(source = {}, photo = null, landmark = null, id = cr
     }
   }
   if (photo !== null) photo = imageReference(photo,'photo');
-  if (landmark !== null) {
+  const points = Array.isArray(inputLandmarks) ? inputLandmarks : inputLandmarks === null ? [] : [inputLandmarks];
+  if (points.length > maxLandmarks) throw new Error('The record contains too many landmarks.');
+  const landmarks = points.map(landmark => {
     if (!photo || !object(landmark) || ![landmark.x,landmark.y].every(n => Number.isFinite(n) && n >= 0 && n <= 1)) {
       throw new Error('The record has an invalid photo landmark.');
     }
-    landmark = {x:landmark.x,y:landmark.y,note:optionalText(landmark.note,240)};
-  }
-  const record = {kind,version,id,notes,photo,landmark};
+    return {x:landmark.x,y:landmark.y,note:optionalText(landmark.note,240)};
+  });
+  const record = {kind,version,id,notes,photo,landmark:landmarks[0] ?? null};
+  if (landmarks.length > 1) record.landmarks = landmarks;
   if (comparison !== null) {
     const reference = imageReference(comparison,'reconstruction');
     const {mode,opacity} = comparison;
@@ -62,7 +70,8 @@ export function readRecord(text) {
   if (!object(data) || data.kind !== kind || data.version !== version || !object(data.notes)) {
     throw new Error('Open a version 1 Taller field observation file.');
   }
-  return createRecord(data.notes,data.photo ?? null,data.landmark ?? null,data.id,data.comparison ?? null);
+  if (Object.hasOwn(data,'landmarks') && !Array.isArray(data.landmarks)) throw new Error('The landmark list is invalid.');
+  return createRecord(data.notes,data.photo ?? null,recordLandmarks(data),data.id,data.comparison ?? null);
 }
 
 export function samePhoto(a,b) {

@@ -1,0 +1,10 @@
+.wave-page { max-width: 54rem; margin: 1.4rem auto 4rem; padding-inline: clamp(1rem, 4vw, 3rem); }
+.wave-page > p { max-width: 57ch; color: var(--quiet); }
+.wave-page h2 { font-size: 1.35rem; margin: 2rem 0 .4rem; }
+.wave-list { padding-inline-start: 2.3rem; margin: 0; }
+.wave-list li { padding: .95rem 0 1rem .35rem; border-top: 1px solid var(--line); }
+.wave-list li::marker { font: 600 1.25rem Georgia, serif; color: var(--green); }
+.wave-list h3 { margin: 0; font: 500 1.5rem/1.2 Georgia, serif; }
+.wave-list p { margin: .3rem 0; max-width: 63ch; }
+.wave-list a, .wave-page footer > a { display: inline-block; padding-block: .45rem; }
+.wave-page footer { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .35rem; color: var(--quiet); }
