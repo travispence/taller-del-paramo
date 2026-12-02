@@ -50,6 +50,7 @@ const researchTypes = { html, css, mjs: js, json: 'application/json', md: 'text/
   jpg: 'image/jpeg', webp: 'image/webp', glb: 'model/gltf-binary' };
 staticFile('/CREDITS.md', researchTypes.md);
 staticFile('/experiments/rock-handoff/shared-support.webp', researchTypes.webp);
+staticFile('/experiments/rock-handoff/terrain-contact.webp', researchTypes.webp);
 for (const [path, files] of Object.entries(researchPages)) {
   route(path + '/', path.slice(1) + '/index.html', html);
   staticFile(path + '/index.html', html);

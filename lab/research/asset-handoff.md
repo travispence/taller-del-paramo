@@ -4,7 +4,9 @@ Taller owns procedural experiments, editable artwork, source presets, reference 
 
 This inventory describes the Cajas checkout at `45fde6b` on December 2, 2026, two local commits ahead of its tracking branch. The local woodland integration supplies code and asset evidence. Its deployment remains unverified.
 
-The subsequent [boulder handoff](../../experiments/rock-handoff/README.md) tested Cajas `ca75b3f` in a read-only fixture. The coarse rock is suitable for an off-trail WebGL visual trial. The fixed collider caused visible foot-contact discrepancies at the edges. The [mid-distance Puya](../../experiments/puya/README.md#mid-distance-export) is an optional Taller export with two fixed camera comparisons. Testing its transition and frame cost in a representative Cajas scene is still open.
+The original boulder test on Cajas `ca75b3f` rejected an independent collider that changed foot contact at the edges. The new pair of visual meshes shares the collider's surface. On two Ruta 1 placements in Cajas `1872db8`, the tread and bypass stayed passable with either mesh. Only the gentle site met the study's 20 cm limit on clearance below the central footprint. Keep the gentle site for a WebGL visual trial. The steep site requires a different placement. [Boulder cross-sections and guided walking results](../../experiments/rock-handoff/README.md#two-uneven-ruta-1-placements)
+
+The mid-detail Puya export now has two moving camera comparisons in a Taller woodland. Distance switching reduced the submitted Puya triangles by about 27% and the whole scene by 7–8%. The next downstream check is frame cost and visible switching in a representative Cajas scene. [Replay and measurements](../../experiments/puya/README.md#woodland-transition-replay)
 
 ## Botany and teal
 
