@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tucshi terminal shoots · Taller del Páramo</title>
+  <link rel="stylesheet" href="./preview.css">
+  <script type="module" src="./viewer.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div>
+      <a class="brand" href="../../">Taller del Páramo</a>
+      <a href="../../lab/">Algorithm laboratory</a>
+    </div>
+  </header>
+  <main>
+    <header class="intro">
+      <div>
+        <h1>Tucshi terminal shoots</h1>
+        <p>A provisional <i>Gynoxys cf. miniphylla</i> model, with a compact arrangement of opposite leaves and yellow heads.</p>
+      </div>
+      <div class="controls" id="controls" hidden>
+        <div><label for="seed">Specimen</label><select id="seed"></select></div>
+        <div><label for="view">View</label><select id="view"></select></div>
+      </div>
+    </header>
+
+    <div class="plates">
+      <figure>
+        <figcaption><b>Existing model</b></figcaption>
+        <img id="baseline" width="560" height="487" src="./renders/8127-shoots-baseline.webp" alt="Existing model with separated leaf pairs and loose yellow heads on terminal shoots.">
+      </figure>
+      <figure>
+        <figcaption><b>Compact terminal study</b></figcaption>
+        <img id="candidate" width="560" height="487" src="./renders/8127-shoots-candidate.webp" alt="Compact study with close opposite leaf pairs, pale rolled edges and tighter yellow heads.">
+      </figure>
+    </div>
+    <p class="scale" id="scale" role="status">Seed 8127 · same fixed camera and lighting · 0.32 m frame height</p>
+
+    <section class="notes" aria-labelledby="what-heading">
+      <div>
+        <h2 id="what-heading">Terminal growth</h2>
+        <p>Shorter intervals crowd the opposite leaf pairs. Short side shoots add foliage near the tips. The yellow heads sit on shorter stalks, with buds and disc-only heads among the open rays.</p>
+      </div>
+      <div>
+        <h2>Field evidence</h2>
+        <p>The compact grey-green foliage guided the study. Taller shrubs with open flower sprays served as a comparison of growth form.</p>
+        <ul>
+          <li><a href="https://herbario.uazuay.edu.ec/muestras/gynoxys-miniphylla-10582">Herbario Azuay voucher HA 10582</a></li>
+          <li><a href="https://www.mobot.org/mobot/ParamoCajas/results.aspx?taxname=Gynoxys+miniphylla">Illustrated flora of Cajas</a></li>
+        </ul>
+      </div>
+    </section>
+    <p class="download"><a href="./compact-terminal-v1-8127.glb" download>Download candidate GLB · seed 8127</a></p>
+  </main>
+</body>
+</html>

@@ -14,3 +14,5 @@ Sources:
 Model parameters are artistic approximations, not field measurements. Vary shoot length, spread, basal stems, flowering coverage and seed for compact or open growth forms. The GLB uses metres, Y up and ground origin, and its SVG is projected from the same mesh.
 
 Regenerate with `node scripts/build-lsystem-plants.mjs gynoxys-tucshi-study`.
+
+The [compact terminal study](../../../experiments/gynoxys/) compares experimental terminal shoots with this model at two matched seeds and cameras. Its [evidence and export instructions](../../../experiments/gynoxys/README.md) document the public botanical comparators, photo uncertainty and separate versioned GLB.

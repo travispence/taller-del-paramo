@@ -1103,11 +1103,27 @@ const gynoxysBuxifolia = options => gynoxysField('gynoxysBuxifolia', options);
 
 // Gynoxys cf. miniphylla (tucshi hembra): provisional photo-based ID.
 // Long exposed woody axes with short, tightly leafy terminal shoots.
-function gynoxysTucshiStudy(options) {
+function gynoxysTucshiStudy(options, compactTerminals = false) {
   const o = plantSettings('gynoxysTucshiStudy', options);
   const c = {leaf: hex('#414d3c'), pale: hex('#a3aaa0'), stem: hex('#493f36'),
     ray: hex('#e9b918'), disc: hex('#d18e0b'), bud: hex('#bdb16a')};
   const rng = random(o.seed);
+  const renewal = random(o.seed ^ 0x38ba5d6b);
+  const terminalScale = compactTerminals ? .22 : .35;
+  const renewalPair = out => {
+    for (const side of [0,180]) {
+      const length = lerp(.018,.033,renewal());
+      out.push(m('['),m('/',side + lerp(-16,16,renewal())),m('&',lerp(39,65,renewal())),m('!',.0012));
+      for (let node=0; node<3; node++) {
+        out.push(m('F',length/3,.0010-node*.00018));
+        for (const leafSide of [0,180]) out.push(m('['),m('/',leafSide),m('&',lerp(42,69,renewal())),
+          m('$'),m('~','woollyLeaf',.79),m(']'));
+        out.push(m('/',90));
+      }
+      if (renewal() < o.flowering*.29) out.push(m('~','corymb',3));
+      out.push(m(']'));
+    }
+  };
   const productions = {
     B: () => Array.from({length: o.trunks}, (_, k) => [
       m('['), m('/', k * 137.5 + lerp(-25, 25, rng())),
@@ -1116,14 +1132,18 @@ function gynoxysTucshiStudy(options) {
     X: ([n]) => {
       const terminal = n === 0;
       const count = terminal ? o.leafPairs : 3;
-      const length = o.segment * (terminal ? 0.35 : n === o.order ? 1.65 : 0.85) * lerp(0.72, 1.28, rng());
+      const length = o.segment * (terminal ? terminalScale : n === o.order ? 1.65 : 0.85) * lerp(0.72, 1.28, rng());
       const out = [];
+      const renewalNode = compactTerminals && terminal && renewal() < .62 ?
+        Math.floor(count*lerp(.22,.48,renewal())) : -1;
       for (let i = 0; i < count; i++) {
         out.push(m('F', length / count, terminal ? 0.0015 : 0.0025 + n * 0.002));
         if (terminal || (n < o.order && rng() < 0.35)) {
-          for (const side of [0, 180]) out.push(m('['), m('/', side), m('&', lerp(28, 62, rng())),
-            m('$'), m('~', 'leaf'), m(']'));
+          const compact = compactTerminals && terminal;
+          for (const side of [0, 180]) out.push(m('['), m('/', side), m('&', lerp(compact ? 33 : 28, compact ? 66 : 62, rng())),
+            m('$'), m('~', compact ? 'woollyLeaf' : 'leaf'), m(']'));
         }
+        if (i === renewalNode) renewalPair(out);
         out.push(m('/', 90 + lerp(-12, 12, rng())));
       }
       if (terminal) {
@@ -1144,15 +1164,31 @@ function gynoxysTucshiStudy(options) {
         bend: -0.25, keel: 0.6, nu: 2, nv: 2,
         colour: s => s === 1 ? mix(green, c.pale, 0.65) : green});
     },
-    corymb(mesh, frame, _, rng) {
-      for (let k = 0; k < o.heads; k++) {
-        const out = Math.sqrt(k / o.heads), angle = 58 * out;
+    woollyLeaf(mesh, frame, [size=1], rng) {
+      const length = o.leafLength * size * lerp(.72, 1, rng());
+      const silver = hex('#c1c7bc');
+      const top = mix(hex('#566450'),silver,lerp(.12,.37,rng()));
+      // The two faces meet near a rolled margin. Pale backs show on turned
+      // leaves, with a gray fringe around the darker upper surface.
+      for (const back of [false,true]) patch(mesh,frame,2,size < 1 ? 2 : 3,(u,v) => {
+        const across = (back ? 1-u : u)*2-1;
+        const profile = Math.sin(Math.PI*v)**.78 * lerp(1.17,.74,v);
+        const width = length*.355*profile;
+        const roll = length * (.105*across*across*profile + .17*v*v);
+        const thickness = .00011*profile + .00004;
+        return {p:[width*across,length*v,-roll + (back ? -thickness : thickness)],
+          c:back ? silver : mix(top,silver,Math.abs(across)*.33)};
+      });
+    },
+    corymb(mesh, frame, [heads=o.heads], rng) {
+      for (let k = 0; k < heads; k++) {
+        const out = Math.sqrt(k / heads), angle = (compactTerminals ? 48 : 58) * out;
         const stalk = orient(frame, [['/', k * 137.5 + lerp(-12, 12, rng())], ['&', angle]]);
-        const length = (0.006 + 0.016 * out) * lerp(0.8, 1.2, rng());
+        const length = (0.006 + (compactTerminals ? 0.010 : 0.016) * out) * lerp(0.8, 1.2, rng());
         blade(mesh, stalk, {length, width: () => 0.00045, nu: 1, nv: 1, colour: () => c.stem});
         const head = orient(stalk, [['f', length], ['^', angle * 0.72]]);
-        const bud = rng() < 0.13;
-        const radiate = !bud && rng() < 0.86;
+        const bud = rng() < (compactTerminals ? 0.18 : 0.13);
+        const radiate = !bud && rng() < (compactTerminals ? 0.74 : 0.86);
         const ray = mix(c.ray, c.disc, rng() * 0.25);
         if (radiate) for (let j = 0; j < 5; j++) {
           blade(mesh, orient(head, [['/', j * 72], ['&', lerp(70, 88, rng())]]),
@@ -1170,6 +1206,8 @@ function gynoxysTucshiStudy(options) {
   return interpret(derive([m('B')], productions, o.order + 2, rng),
     {surfaces, rng, width: 0.013, colour: c.stem, e: 0.035, tropism: [0, 1, 0], sides: 5});
 }
+
+export const growTucshiCompactTerminalV1 = (options = {}) => gynoxysTucshiStudy(options,true);
 
 // Gentianella cerastioides. Small herbs to 5 cm, alone or in small cushions;
 // opposite lanceolate leaves to 15 mm crowded at the base; calyx a short tube with
