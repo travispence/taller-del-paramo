@@ -8,14 +8,15 @@ import {pathToFileURL} from 'node:url';
 import {parseArgs} from 'node:util';
 import {generateRock, ROCK_VERSION} from '../../lab/rock-surface/rock.mjs';
 import {encodeRockGLB} from '../../lab/rock-surface/export.mjs';
+import {contactPlacement, evaluateContactProxy} from './contact-proxy.mjs';
 
 const {positionals, values} = parseArgs({
   allowPositionals: true,
-  options: {playwright: {type: 'string'}, chrome: {type: 'string'}, revision: {type: 'string'}},
+  options: {playwright: {type: 'string'}, chrome: {type: 'string'}, revision: {type: 'string'}, collision: {type: 'boolean'}},
 });
 const [checkoutArg, outputArg] = positionals;
 if (positionals.length !== 2) {
-  throw new Error('Usage: node verify-cajas.mjs <Cajas checkout> <output folder> [--revision commit] [--playwright module] [--chrome executable]');
+  throw new Error('Usage: node verify-cajas.mjs <Cajas checkout> <output folder> [--revision commit] [--playwright module] [--chrome executable] [--collision]');
 }
 
 const flight = 'experiments/flight';
@@ -65,12 +66,7 @@ const placements = {
   scale: [0.83, 1.24, 1.07],
   burial: 0.12,
 };
-const matrix = new THREE.Matrix4().compose(
-  new THREE.Vector3(placements.center[0], placements.center[1] - placements.burial, placements.center[2]),
-  new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), placements.yaw),
-  new THREE.Vector3(...placements.scale),
-);
-matrix.elements = matrix.elements.map(Math.fround);
+const matrix = contactPlacement(THREE, placements);
 
 function verifyContact(geometry) {
   const floor = placements.center[1];
@@ -217,6 +213,12 @@ const report = {
   contactComparisons,
   browser: null,
 };
+
+if (values.collision) {
+  const motion = await moduleFromGame('js/motion.js');
+  report.source.files[`${flight}/js/motion.js`] = sha256(await readFile(resolve(checkout, flight, 'js/motion.js')));
+  report.collision = await evaluateContactProxy({THREE, loader, createRockSurface, motion, assets, recipes, firstPlacement: placements});
+}
 
 if (values.playwright) {
   const {chromium} = await import(isAbsolute(values.playwright) ? pathToFileURL(values.playwright).href : values.playwright);

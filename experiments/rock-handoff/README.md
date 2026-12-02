@@ -24,6 +24,32 @@ The seed controls the actual form and silhouette. Coarse and fine use the same s
 
 Across the 121 contact samples per recipe, the woodland tiers differed by 1.1 cm on average and by **97.9 cm** at one edge where the fine tier had rock and the coarse tier returned the floor. The held-out tiers differed by 3 mm on average and at most **3.6 cm**. These are tests of two recipes, one transform and a 22 cm sample grid. They cannot certify route traversal, transitions on a real shore, other seeds or other scales. The near-match in bounds alone is insufficient to choose a shared collider.
 
+## Fixed collision proxy
+
+**Reject resolution 48 for near-path or walkable placement with these visual tiers.** The fixed collider blocked an apparently clear step with the coarse mesh visible and missed some support present on the fine mesh. Keep the WebGL visual trial off-trail.
+
+The [collision-only recipe](./contact-proxy.mjs) freezes the generator at resolution 48 and takes each specimen’s exact seed, rounding and joint depth. The game’s `createRockSurface` receives one fixed position-and-index mesh per recipe. Both visual tiers share the local pivot (0, 0, 0), ground-aligned y=0, Y-up meters, and identical instance matrix with the collider. The mesh has 27,648 triangles, of which the game indexes 14,243 upward faces for 4477 and 14,630 for 12913.
+
+| Seed | Shape recipe, rounding / joint depth | Proxy local bounds, min → max XYZ in meters |
+| --- | --- | --- |
+| 4477 | 0.44 / 0.64 | (−0.977, 0, −1.334) → (1.068, 1.584, 0.995) |
+| 12913 | 0.24 / 0.83 | (−1.270, 0, −0.955) → (1.303, 1.527, 1.015) |
+
+The original transform uses yaw 0.51 rad, scale (0.83, 1.24, 1.07) and 12 cm burial. A second uses yaw −1.11 rad, scale (1.14, 0.91, 0.77) and 15 cm burial. Each stone and placement has 3,721 XZ samples on a 6 cm grid. A point is inside when the selected visual tier has rock support at every sample within 12 cm, outside when it has no support in that neighborhood, and on the edge otherwise. The report records support above the floor separately from differences in the two top heights when both surfaces support a point.
+
+| Seed / placement / visual | Shared inside top Δ p95 / max | Shared edge top Δ p95 / max | Edge visual-only / proxy-only points | Highest one-sided support |
+| --- | ---: | ---: | ---: | ---: |
+| 4477 / original / coarse | 1.4 / 18.2 cm | 4.6 / 26.7 cm | 0 / 3 | 98.2 cm |
+| 4477 / original / fine | 0.5 / 3.9 cm | 0.9 / 4.2 cm | 0 / 0 | — |
+| 4477 / rotated / coarse | 1.1 / 12.5 cm | 4.1 / 18.7 cm | 0 / 5 | 82.0 cm |
+| 4477 / rotated / fine | 0.3 / 9.6 cm | 0.9 / 1.7 cm | 1 / 0 | 25.1 cm |
+| 12913 / original / coarse | 1.4 / 23.5 cm | 3.0 / 31.9 cm | 0 / 5 | 86.9 cm |
+| 12913 / original / fine | 0.5 / 17.2 cm | 1.1 / 13.6 cm | 3 / 0 | 88.9 cm |
+| 12913 / rotated / coarse | 0.9 / 10.7 cm | 2.4 / 22.5 cm | 0 / 7 | 98.9 cm |
+| 12913 / rotated / fine | 0.4 / 11.4 cm | 0.8 / 10.5 cm | 2 / 1 | 73.1 cm |
+
+All sampled inside and outside points agreed on the presence or absence of support. At the original 4477 point (13.66, 11.66), the coarse mesh returned floor, the fine mesh returned 0.979 m and the proxy returned 0.982 m above the floor. The actual Cajas guided walking step traveled all 0.165 m with the coarse collider. The fine collider and proxy both blocked the same step from ground level. The gate here is an observed behavioral difference in the pinned game code. This flat-ground fixture leaves real trail and uneven-terrain acceptance open.
+
 ## Render budget and visual comparison
 
 ![Cajas WebGL and Canvas outputs comparing the native rock, authored boulder GLBs and index expansion](./cajas-render-handoff.webp)
@@ -48,5 +74,7 @@ node experiments/rock-handoff/verify-cajas.mjs ../cajas-expedition \
 ```
 
 To repeat the renderer comparison, append `--playwright playwright` if Playwright and its Chromium are already installed. An absolute path to Playwright’s `index.mjs` also works. Use `--chrome "/path/to/chrome"` for an existing browser executable. The temporary loopback server serves the run’s candidates and the game’s manifest-listed flight files and DEM rendering module. It builds Cajas’s world once to obtain the existing split-rock material and then renders a fixed field-height fixture with that material and the GLB’s own material. The fixture also calls the Cajas software renderer.
+
+Append `--collision` for the fixed-proxy sweep and guided-step replay. The `collision` report includes both transforms, exact local bounds, support counts and shared-top height statistics. This check runs through the pinned Cajas geometry and movement functions in Node without a browser.
 
 Read `report.json` for the imported attribute checks, hashes, contact measurements and hardware details. `cajas-render-handoff.png` is the generated composite. The same files can be regenerated without applying a game patch. The original generated assets have no blanket reuse license. [Taller credits](../../CREDITS.md)
