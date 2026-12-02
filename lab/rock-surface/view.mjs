@@ -1,5 +1,5 @@
 import * as THREE from '../../vendor/three/three.module.js';
-import {generateRockGeometry, growRockSurface, ROCK_DEFAULTS, rockColors, rockGeometryMatches, SHARED_ROCK_SUPPORT} from './rock.mjs';
+import {generateRockGeometry, growRockSurface, ROCK_DEFAULTS, ROCK_SURFACES, ROCK_SURFACE_DEFAULTS, rockColors, rockGeometryMatches, SHARED_ROCK_SUPPORT} from './rock.mjs';
 import {encodeRockGLB} from './export.mjs';
 
 const byId = id => document.getElementById(id);
@@ -9,7 +9,8 @@ const message = byId('viewer-message');
 const download = byId('download');
 const stages = Array.from(document.querySelectorAll('[name="view"]'));
 const plates = Array.from(document.querySelectorAll('.plate'));
-const percentKeys = ['rounding', 'jointDepth', 'dampness', 'exposure'];
+const textureKeys = ['lichenSize', 'mossSize', 'lichenCover', 'mossCover'];
+const percentKeys = ['rounding', 'jointDepth', 'dampness', 'exposure', ...textureKeys];
 const resolutionChoices = {
   '': [[24, '24 · coarse'], [48, '48 · medium'], [64, '64 · fine'], [80, '80 · extra fine']],
   [SHARED_ROCK_SUPPORT.mode]: [[SHARED_ROCK_SUPPORT.coarse, '24 · coarse'], [SHARED_ROCK_SUPPORT.fine, '48 · fine surface']],
@@ -23,7 +24,7 @@ const defaultCamera = {azimuth: 40, elevation: 17};
 const views = {
   compare: ['Bare rock', 'The two panels share the same 3D geometry, light and camera.'],
   bare: ['Bare rock', 'Mineral tones and color changes along the weathered joints.'],
-  surface: ['Lichen and moss', 'Thin pale and ochre crusts mix with darker green mats.'],
+  surface: ['Lichen and moss', 'Seeded lichen colonies and moss cushions are painted onto the same stone mesh.'],
 };
 const masks = {
   shape: ['Unpainted shape', 'Planes, joints and rounded edges under a single neutral material.'],
@@ -45,6 +46,9 @@ function queryNumber(key, min, max, fallback) {
 }
 const state = {
   ...ROCK_DEFAULTS,
+  ...ROCK_SURFACE_DEFAULTS,
+  surfaceStyle: Object.hasOwn(ROCK_SURFACES, locationSettings.get('surfaceStyle'))
+    ? locationSettings.get('surfaceStyle') : locationSettings.size ? 'legacy' : 'silver-mosaic',
   ...defaultCamera,
   seed: Math.round(queryNumber('seed', 0, 4294967295, ROCK_DEFAULTS.seed)),
   azimuth: Math.round(queryNumber('azimuth', 0, 360, defaultCamera.azimuth)),
@@ -113,7 +117,12 @@ function updateOrbitControls() {
   }
 }
 
+byId('surfaceStyle').replaceChildren(...Object.entries(ROCK_SURFACES).map(([id, {label}]) => new Option(label,id)));
+
 function updateRecipeControls() {
+  byId('surfaceStyle').value = state.surfaceStyle;
+  byId('surface-note').textContent = ROCK_SURFACES[state.surfaceStyle].note;
+  byId('texture-controls').disabled = state.surfaceStyle === 'legacy';
   byId('seed').value = state.seed;
   byId('resolution').value = state.resolution;
   const matching = Object.entries(presets).find(([, recipe]) => (
@@ -159,7 +168,7 @@ function updateView() {
 
 function storeRecipe() {
   const query = new URLSearchParams();
-  for (const key of ['seed', 'resolution', ...percentKeys, 'azimuth', 'elevation', 'view', 'mask']) {
+  for (const key of ['seed', 'resolution', 'surfaceStyle', ...percentKeys, 'azimuth', 'elevation', 'view', 'mask']) {
     const value = percentKeys.includes(key) ? Math.round(state[key] * 100) : state[key];
     query.set(key, value);
   }
@@ -276,6 +285,8 @@ function requestBuild() {
   const id = buildVersion;
   const params = Object.fromEntries(Object.keys(ROCK_DEFAULTS).map(key => [key, state[key]]));
   params.support = state.support;
+  params.surfaceStyle = state.surfaceStyle;
+  for (const key of textureKeys) params[key] = state[key];
   if (worker) {
     worker.postMessage({id, params});
     return;
@@ -321,6 +332,12 @@ byId('habitat').addEventListener('change', event => {
     return;
   }
   Object.assign(state, presets[event.target.value]);
+  updateRecipeControls();
+  storeRecipe();
+  queueBuild();
+});
+byId('surfaceStyle').addEventListener('change', event => {
+  state.surfaceStyle = event.target.value;
   updateRecipeControls();
   storeRecipe();
   queueBuild();

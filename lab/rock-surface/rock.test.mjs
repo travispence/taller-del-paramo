@@ -135,3 +135,31 @@ test('GLB imports with positions, normals, colors, indices and an exact recipe',
     assert.deepEqual(asset.extras.parameters, {...first.geometry.params, ...first.ecology.params});
   }
 });
+
+test('photo recipes vary paint without changing support and preserve the old recipe', () => {
+  const options = {seed:4477, resolution:24, support:SHARED_ROCK_SUPPORT.mode};
+  const geometry = generateRockGeometry(options);
+  const original = growRockSurface(geometry);
+  assert.deepEqual(original, growRockSurface(geometry, {surfaceStyle:'legacy'}));
+  const prior = geometry.positions.slice();
+  const styles = ['stream-boulder', 'lake-edge', 'silver-mosaic', 'mossy-crevice', 'exposed-ridge'];
+  const paints = styles.map(surfaceStyle => growRockSurface(geometry, {surfaceStyle}));
+  for (const [i, ecology] of paints.entries()) {
+    assert.equal(ecology.params.surfaceStyle, styles[i]);
+    assert(ecology.surface.every(v => Number.isFinite(v) && v>=0 && v<=1));
+    assert.notDeepEqual(ecology.surface, original.surface);
+    if(i) assert.notDeepEqual(ecology.surface, paints[i-1].surface);
+  }
+  assert.deepEqual(geometry.positions, prior);
+  const silver = {surfaceStyle:'silver-mosaic'};
+  const fresh = growRockSurface(geometry, {...silver, lichenSize:.8, mossSize:.1, lichenCover:0});
+  assert(fresh.fields.lichen.every(x=>x===0));
+  assert(fresh.fields.moss.some(x=>x>0));
+  const bare = growRockSurface(geometry, {...silver, lichenCover:0, mossCover:0});
+  assert.deepEqual(bare.surface, bare.bare);
+  const base = growRockSurface(geometry, silver);
+  assert.notDeepEqual(growRockSurface(geometry, {...silver,lichenSize:.8}).fields.lichen, base.fields.lichen);
+  assert.notDeepEqual(growRockSurface(geometry, {...silver,mossSize:.1}).fields.moss, base.fields.moss);
+  assert.deepEqual(growRockSurface(geometry, silver), base);
+  assert.throws(()=>growRockSurface(geometry,{surfaceStyle:'unknown'}),RangeError);
+});

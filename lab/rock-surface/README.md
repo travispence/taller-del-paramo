@@ -24,6 +24,29 @@ The photographed rock type, species, water content and measured dimensions are u
 
 Try a single seed in Compare, then select Joint recesses or Unpainted shape. Adjust joint depth with the camera locked. Compare the Moisture and Moss masks at opposite ends of the Dampness slider next. Repeat at coarse and fine resolution to see which narrow features survive.
 
+## Field-photo surface recipes
+
+Compare the **Stream boulder**, **Lake-edge shoulder**, **Silver hillside mosaic**,
+**Mossy crevice and ledge**, and **Exposed ridge** recipes at the same seed and camera.
+Their colours and colony shapes come from the eight compressed WebP references
+shown in the studio. The stream and lake photos guide warm and pale mottling;
+the hillside and scree guide silver-green patches; the crevice and perch guide
+sheltered moss. The exposed ridge keeps the underlying rock dominant.
+
+Lichen uses two scales of scattered 3D colony centres. A noisy edge breaks the
+outlines and smaller islands interrupt the larger patches. Moss uses stretched
+cushion patterns, with brighter tips on surfaces sheltered by a ledge or seam.
+Use **Lichen and moss** to change each layer’s patch size and cover independently,
+or set cover to zero to isolate the other layer. These are visual masks in vertex
+colours, not PBR texture maps, physical growth, or added collision geometry.
+The reference photos are never sampled into or embedded in the GLB.
+
+Existing recipe URLs without a surface-style parameter keep the original paint;
+choose **Original surface** to reproduce earlier exports. A plain visit to the
+studio opens **Silver hillside mosaic**. For game use, start with shared support
+at 48 for nearby rocks and compare 24 for the distant tier. Keep seed, support,
+shape and surface parameters the same across those tiers.
+
 ## Shared support
 
 Enable **Shared support for both tiers** to hold the visible shape and a possible collider on the same resolution-24 mesh. Resolution 48 subdivides those faces without moving them. The extra samples improve the color pattern and smooth shading. Choose the tier under **Mesh resolution** and use **Walk-contact results** to see the Cajas fixture. The default independent meshes suit close-up shape detail. The shared option is a candidate for stable contact where visual detail can switch.
@@ -42,7 +65,10 @@ import {
 const geometry = generateRockGeometry({
   seed: 4477, resolution: 24, rounding: 0.44, jointDepth: 0.64,
 });
-const ecology = growRockSurface(geometry, {dampness: 0.54, exposure: 0.56});
+const ecology = growRockSurface(geometry, {
+  surfaceStyle: 'silver-mosaic', dampness: 0.54, exposure: 0.56,
+  lichenSize: 0.60, lichenCover: 0.55, mossSize: 0.45, mossCover: 0.35,
+});
 const rock = {geometry, ecology};
 const colors = rockColors(rock, 'surface');
 ```
@@ -51,7 +77,7 @@ const colors = rockColors(rock, 'surface');
 
 Pass `support: 'shared-v1'` with `resolution: 24` for the shared coarse mesh or `resolution: 48` for the shared fine surface. The exporter embeds the recipe. For a collision-only geometry, take positions and indices from the shared coarse tier and retain its local origin and the instance transform used for either visual.
 
-The integer seed range is 0 to 4,294,967,295. Resolution ranges from 8 to 96. The four shape and surface controls use the 0–1 interval in code. Both generation passes scale with the square of the resolution. The browser builds them in a worker and keeps the current specimen visible during rebuilds. Ecology changes reuse the previous geometry. Resolution 24 is a starting point for distant props. It retains the broad silhouette and habitat patches on the default seed, with less detail on narrow fissures. Check close-up joint definition before replacing a fine mesh.
+The integer seed range is 0 to 4,294,967,295. Resolution ranges from 8 to 96. The numeric shape and surface controls use the 0–1 interval in code. Both generation passes scale with the square of the resolution. The browser builds them in a worker and keeps the current specimen visible during rebuilds. Ecology changes reuse the previous geometry. Resolution 24 is a starting point for distant props. It retains the broad silhouette and habitat patches on the default seed, with less detail on narrow fissures. Check close-up joint definition before replacing a fine mesh.
 
 | Resolution | Vertices | Triangles | Typical GLB size |
 | ---: | ---: | ---: | ---: |

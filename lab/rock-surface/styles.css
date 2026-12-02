@@ -116,3 +116,8 @@ output { font-variant-numeric: tabular-nums; }
   .view-switch { gap: 0; }
   .view-switch span { padding-inline: .45rem; }
 }
+
+.surface-note { color: var(--muted); font-size: .86rem; margin: -.12rem 0 .45rem; }
+#texture-controls:disabled { opacity: .62; }
+.texture-references { margin-top: .85rem; }
+.texture-references img { object-fit: contain; background: #232b25; }

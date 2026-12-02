@@ -66,6 +66,11 @@
               <option value="custom">Custom</option>
             </select>
           </div>
+          <div class="control-pair">
+            <label for="surfaceStyle">Surface recipe</label>
+            <select id="surfaceStyle"><option>Loading recipes…</option></select>
+          </div>
+          <p class="surface-note" id="surface-note"></p>
           <div class="seed-row">
             <div class="control-pair">
               <label for="seed">Seed</label>
@@ -97,6 +102,20 @@
           <input id="dampness" type="range" min="0" max="100" value="54">
           <label for="exposure">Exposure <output id="exposure-value" for="exposure">56%</output></label>
           <input id="exposure" type="range" min="0" max="100" value="56">
+        </details>
+        <details id="surface-tuning">
+          <summary>Lichen and moss</summary>
+          <fieldset id="texture-controls">
+            <legend>Patch sizes and coverage</legend>
+            <label for="lichenSize">Lichen patch size <output id="lichenSize-value" for="lichenSize">50%</output></label>
+            <input id="lichenSize" type="range" min="0" max="100" value="50">
+            <label for="lichenCover">Lichen cover <output id="lichenCover-value" for="lichenCover">50%</output></label>
+            <input id="lichenCover" type="range" min="0" max="100" value="50">
+            <label for="mossSize">Moss patch size <output id="mossSize-value" for="mossSize">50%</output></label>
+            <input id="mossSize" type="range" min="0" max="100" value="50">
+            <label for="mossCover">Moss cover <output id="mossCover-value" for="mossCover">50%</output></label>
+            <input id="mossCover" type="range" min="0" max="100" value="50">
+          </fieldset>
         </details>
         <details id="camera-settings">
           <summary>Camera</summary>
@@ -135,6 +154,28 @@
           <figcaption>Taitachugo inlet · Travis Pence</figcaption>
         </figure>
       </div>
+      <details>
+        <summary>Eight surface references</summary>
+        <p>Compressed field photos supplied by Travis Pence. Shapes, colours and placement are visual references, not species identifications or measured cover.</p>
+        <div class="field-images texture-references">
+          <figure><a href="references/01-stream-boulder.webp"><img src="references/01-stream-boulder.webp" alt="Stream boulder: Pale, warm crusts interrupt the darker water-facing rock." loading="lazy"></a>
+            <figcaption><strong>Stream boulder.</strong> Pale, warm crusts interrupt the darker water-facing rock.</figcaption></figure>
+          <figure><a href="references/02-lake-shoulder.webp"><img src="references/02-lake-shoulder.webp" alt="Lake shoulder: Bare faces leave room for pale patches and moss near the rim." loading="lazy"></a>
+            <figcaption><strong>Lake shoulder.</strong> Bare faces leave room for pale patches and moss near the rim.</figcaption></figure>
+          <figure><a href="references/03-silver-hillside.webp"><img src="references/03-silver-hillside.webp" alt="Silver hillside: Blue-grey and green colonies range from specks to joined islands." loading="lazy"></a>
+            <figcaption><strong>Silver hillside.</strong> Blue-grey and green colonies range from specks to joined islands.</figcaption></figure>
+          <figure><a href="references/04-rock-crevice.webp"><img src="references/04-rock-crevice.webp" alt="Rock crevice: Litter and roots collect in the narrow gap; plants are not baked into the rock." loading="lazy"></a>
+            <figcaption><strong>Rock crevice.</strong> Litter and roots collect in the narrow gap; plants are not baked into the rock.</figcaption></figure>
+          <figure><a href="references/05-foggy-scree.webp"><img src="references/05-foggy-scree.webp" alt="Foggy scree: Pale marks read on dark fragmented stone even at distance." loading="lazy"></a>
+            <figcaption><strong>Foggy scree.</strong> Pale marks read on dark fragmented stone even at distance.</figcaption></figure>
+          <figure><a href="references/06-upland-boulder.webp"><img src="references/06-upland-boulder.webp" alt="Upland boulder: Broad weathered faces, with growth concentrated in patches." loading="lazy"></a>
+            <figcaption><strong>Upland boulder.</strong> Broad weathered faces, with growth concentrated in patches.</figcaption></figure>
+          <figure><a href="references/07-mossy-perch.webp"><img src="references/07-mossy-perch.webp" alt="Mossy perch: Yellow-green strips follow protected shelves above darker stone." loading="lazy"></a>
+            <figcaption><strong>Mossy perch.</strong> Yellow-green strips follow protected shelves above darker stone.</figcaption></figure>
+          <figure><a href="references/08-exposed-ridge.webp"><img src="references/08-exposed-ridge.webp" alt="Exposed ridge: Mineral layers and bare faces dominate the sparse growth." loading="lazy"></a>
+            <figcaption><strong>Exposed ridge.</strong> Mineral layers and bare faces dominate the sparse growth.</figcaption></figure>
+        </div>
+      </details>
       <details>
         <summary>Exercises and model limits</summary>
         <ol>

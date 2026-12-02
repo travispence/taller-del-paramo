@@ -328,12 +328,68 @@ const mossDark = pigment(45, 59, 29);
 const mossTip = pigment(128, 140, 64);
 const mossDry = pigment(134, 116, 62);
 
+// Field-photo recipes tune surfaces, never the shared walking support.
+export const ROCK_SURFACES = Object.freeze({
+  legacy: Object.freeze({label: 'Original surface', note: 'The original workshop study, unchanged.'}),
+  'stream-boulder': Object.freeze({label: 'Stream boulder', note: 'Warm broken crusts over wet brown-grey stone; moss tucked into joints.',
+    crust: [[141,132,101],[206,201,164],[179,143,76]], moss: [[40,48,22],[126,136,65],[169,156,85]],
+    rock: [[57,55,47],[133,125,105]], colony: 4.7, cushions: 5.6, elongation: 1.0, growth: .10, damp: .09, fracture: .18}),
+  'lake-edge': Object.freeze({label: 'Lake-edge shoulder', note: 'Scattered ivory colonies on the crown, and olive moss in sheltered pockets.',
+    crust: [[111,120,105],[207,209,181],[177,161,111]], moss: [[44,53,31],[128,135,68],[155,136,72]],
+    rock: [[58,66,64],[142,147,136]], colony: 6.9, cushions: 4.2, elongation: 1.26, growth: .03, damp: .03, fracture: .18}),
+  'silver-mosaic': Object.freeze({label: 'Silver hillside mosaic', note: 'Cool grey-green lichen islands of several sizes, with patches of yellow-green moss.',
+    crust: [[115,134,121],[203,218,198],[169,184,155]], moss: [[47,60,32],[129,151,64],[168,151,71]],
+    rock: [[49,58,61],[133,143,140]], colony: 7.4, cushions: 5.3, elongation: .96, growth: .16, damp: -.025, fracture: .17}),
+  'mossy-crevice': Object.freeze({label: 'Mossy crevice and ledge', note: 'Dark moss seams with bright cushion tips. The flower photo guides placement, not plant identity.',
+    crust: [[129,133,113],[197,198,176],[176,161,114]], moss: [[30,55,25],[104,141,51],[170,162,83]],
+    rock: [[52,57,56],[138,142,136]], colony: 8.8, cushions: 7.0, elongation: 1.67, growth: -.04, damp: .05, fracture: .42}),
+  'exposed-ridge': Object.freeze({label: 'Exposed ridge', note: 'Weathered rock stays dominant. Small charcoal-grey and buff islands break up the faces.',
+    crust: [[88,97,91],[169,178,166],[172,150,117]], moss: [[44,50,26],[115,122,68],[143,124,72]],
+    rock: [[50,54,57],[126,129,126]], colony: 9.8, cushions: 6.4, elongation: 1.52, growth: -.32, damp: -.20, fracture: .16}),
+});
+export const ROCK_SURFACE_DEFAULTS = Object.freeze({surfaceStyle:'legacy', lichenSize:.5, mossSize:.5, lichenCover:.5, mossCover:.5});
+
+function ecologyParameter(options, key) {
+  const value = options[key] ?? ROCK_SURFACE_DEFAULTS[key];
+  if (!Number.isFinite(value) || value < 0 || value > 1) throw new RangeError(key + ' must be between 0 and 1');
+  return value;
+}
+
+// Jittered 3D nuclei with a wider radius distribution than gradient noise.
+// Search nearby cells in object space, so islands cross faces without UV seams.
+function colonyDistance(p, frequency, seed, elongation) {
+  const x = p[0] * frequency, y = p[1] * frequency / elongation, z = p[2] * frequency;
+  const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z);
+  let nearest = 100;
+  for (let i = ix-1; i <= ix+1; i++) for (let j = iy-1; j <= iy+1; j++) for (let k = iz-1; k <= iz+1; k++) {
+    const a = x-i-.5-(lattice(i,j,k,seed)-.5)*.74;
+    const b = y-j-.5-(lattice(i,j,k,seed+11)-.5)*.74;
+    const c = z-k-.5-(lattice(i,j,k,seed+23)-.5)*.74;
+    const r = .25 + .45*lattice(i,j,k,seed+37)**1.65;
+    nearest = Math.min(nearest, (a*a+b*b+c*c)/(r*r));
+  }
+  return Math.sqrt(nearest);
+}
+
 /** Paint a new surface on an existing mesh. Changing ecology preserves geometry. */
 export function growRockSurface(geometry, options = {}) {
   const params = {
     dampness: parameter(options.dampness, 'dampness'),
     exposure: parameter(options.exposure, 'exposure'),
   };
+  const style = options.surfaceStyle ?? ROCK_SURFACE_DEFAULTS.surfaceStyle;
+  if (!Object.hasOwn(ROCK_SURFACES, style)) throw new RangeError('Unknown rock surface recipe');
+  const recipe = ROCK_SURFACES[style];
+  const layered = style !== 'legacy';
+  if (layered) {
+    params.surfaceStyle = style;
+    for (const key of ['lichenSize', 'mossSize', 'lichenCover', 'mossCover']) params[key] = ecologyParameter(options, key);
+  }
+  const palette = layered ? Object.fromEntries(['crust', 'moss', 'rock'].map(key => [
+    key, recipe[key].map(color => pigment(...color))
+  ])) : null;
+  const lichenFreq = layered ? recipe.colony * 2 ** (1.9 * (.5 - params.lichenSize)) : 0;
+  const mossFreq = layered ? recipe.cushions * 2 ** (1.9 * (.5 - params.mossSize)) : 0;
   const {positions, normals, params: {seed}, bounds, fields} = geometry;
   const shelterDirection = makeStructure(seed).shelter;
   const bare = new Float32Array(positions.length);
@@ -360,10 +416,48 @@ export function growRockSurface(geometry, options = {}) {
     let rock = blend(stoneDark, stoneLight, limit(0.32 + 0.33 * mineral + 0.25 * plume + 0.32 * grain - 0.16 * moisture[v]));
     rock = blend(rock, rind, shoulder * (0.34 + 0.35 * plume));
     rock = blend(rock, seam, crevice * (0.35 + 0.46 * mineral));
+    if (layered) {
+      const veins = smooth(.45,.73, .78*plume+.22*grain);
+      const grit = sample(p, 57, seed+229);
+      rock = blend(palette.rock[0], palette.rock[1],
+        limit(.18+.42*mineral+.25*veins+.19*grain+.14*grit-.26*moisture[v]-.22*crevice));
+      rock = blend(rock, rind, shoulder*(.12+.19*veins));
+    }
     bare.set(rock, i);
 
     const colonyWarp = sample(p, 4.2, seed + 115) - 0.5;
     const habitat = [p[0] + colonyWarp * 0.28, p[1] + colonyWarp * 0.17, p[2] - colonyWarp * 0.2];
+    if (layered) {
+      const grainFine = sample(p, 51, seed+173);
+      const breakup = sample(habitat, lichenFreq*2.75, seed+175);
+      const broad = colonyDistance(habitat, lichenFreq, seed+181, recipe.elongation);
+      const small = colonyDistance(habitat, lichenFreq*2.15, seed+193, 1.0);
+      const vulnerability = .18*exposure[v] + .10*Math.max(0,bend) - .19*crevice;
+      const favor = recipe.growth + vulnerability + (params.lichenCover-.5)*.8;
+      const main = broad + (breakup-.5)*.50 + (grainFine-.5)*.17;
+      const satellite = small + .38 + (breakup-.5)*.58;
+      const outline = Math.min(main,satellite);
+      const edge = .95 + favor;
+      const crust = params.lichenCover === 0 ? 0 : 1 - smooth(edge-.10,edge+.055,outline);
+      lichen[v] = crust;
+      const islandTone = sample(habitat, lichenFreq*.59, seed+211);
+      const warm = smooth(.40,.76,islandTone+.16*exposure[v]);
+      const crustPaint = blend(palette.crust[0], blend(palette.crust[1],palette.crust[2],warm),
+        limit(.48+.37*breakup+.27*grainFine-.25*smooth(.65,1.06,outline)));
+      const shelves = smooth(.15,.55,up) * (1-smooth(.77,.99,height));
+      const cushion = sample([habitat[0] / recipe.elongation, habitat[1] * recipe.elongation, habitat[2]], mossFreq, seed+223);
+      const lobes = sample(habitat, mossFreq*2.55, seed+233);
+      const fibers = sample(p, mossFreq*8.0, seed+239);
+      const habitatBias = moisture[v]*.60 + crevice*recipe.fracture + shelves*.20 - exposure[v]*.12;
+      const mossPotential = habitatBias + .32*cushion + .17*lobes + recipe.damp + (params.mossCover-.5)*.69;
+      const mat = params.mossCover === 0 ? 0 : smooth(.55,.77,mossPotential)*smooth(.055,.17,height);
+      moss[v] = mat;
+      const mossTipTint = blend(palette.moss[1],palette.moss[2],smooth(.19,.81,exposure[v]-moisture[v]*.22));
+      const tuft = blend(palette.moss[0],mossTipTint,
+        limit(.07+.39*lobes+.34*fibers+.18*up+.14*smooth(.56,.82,mossPotential)));
+      surface.set(blend(blend(rock,crustPaint,crust*.96),tuft,mat*.98),i);
+      continue;
+    }
     const lichenLarge = sample(habitat, 4.0, seed + 117);
     const lichenIslands = sample(habitat, 11.4, seed + 119);
     const lichPotential = lichenLarge * 0.57 + lichenIslands * 0.33 + grain * 0.10

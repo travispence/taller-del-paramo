@@ -18,6 +18,8 @@ The terrain scenes use a 40 m grid prepared from Copernicus GLO-30 via OpenTopog
 
 Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
 
+The eight [Boulder Surfaces field references](lab/rock-surface/references/) were supplied by Travis Pence and are published here as compressed reference copies. They are not embedded in exported rock models.
+
 ## Software and reuse
 
 Three.js renders the models. VTracer traces reference images and SVGO optimizes SVG exports. Their licenses ship with the respective npm packages. The ravine crossing's ammo.js physics (zlib license, a port of Bullet) is vendored from the Three.js package with its notice in `vendor/ammo/LICENSE`. [Three.js](https://github.com/mrdoob/three.js) · [VTracer](https://github.com/visioncortex/vtracer) · [SVGO](https://github.com/svg/svgo)
