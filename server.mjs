@@ -37,6 +37,7 @@ const researchPages = {
   '/lab/inlet': ['study.css', 'ui.mjs', 'scene.mjs', 'model.mjs', 'preset-v1.json', 'notebook-fitted-v1-483.webp',
     'transect.mjs', 'transect-study.md', 'transect-evidence/photo-desktop.jpg', 'transect-evidence/fitted-desktop.jpg',
     'transect-evidence/independent-desktop.jpg', 'transect-evidence/fitted-phone.jpg'],
+  '/lab/fungi': ['studio.css', 'view.mjs', 'model.mjs', 'export.mjs'],
   '/lab/rock-surface': ['styles.css', 'view.mjs', 'rock.mjs', 'rock.worker.mjs', 'export.mjs'],
   '/experiments/gynoxys': ['preview.css', 'viewer.mjs', 'preset.mjs', 'README.md', 'compact-terminal-v1-8127.glb',
     'renders/8127-whole-baseline.webp', 'renders/8127-whole-candidate.webp',
