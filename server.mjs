@@ -37,11 +37,17 @@ const researchPages = {
     'transect.mjs', 'transect-study.md', 'transect-evidence/photo-desktop.jpg', 'transect-evidence/fitted-desktop.jpg',
     'transect-evidence/independent-desktop.jpg', 'transect-evidence/fitted-phone.jpg'],
   '/lab/rock-surface': ['styles.css', 'view.mjs', 'rock.mjs', 'rock.worker.mjs', 'export.mjs'],
+  '/experiments/gynoxys': ['preview.css', 'viewer.mjs', 'preset.mjs', 'README.md', 'compact-terminal-v1-8127.glb',
+    'renders/8127-whole-baseline.webp', 'renders/8127-whole-candidate.webp',
+    'renders/8127-shoots-baseline.webp', 'renders/8127-shoots-candidate.webp',
+    'renders/9473-whole-baseline.webp', 'renders/9473-whole-candidate.webp',
+    'renders/9473-shoots-baseline.webp', 'renders/9473-shoots-candidate.webp'],
   '/experiments/puya': ['preview.css', 'viewer.mjs', 'render.mjs', 'preset.mjs', 'detail-review.mjs',
     'woodland.html', 'woodland.css', 'woodland.mjs', 'woodland-scene.mjs', 'walk-path.mjs',
     'README.md', 'detail-2611.webp', 'detail-7319.webp', 'notebook-estrellascocha-wool-v1-2611.webp'],
 };
-const researchTypes = { html, css, mjs: js, json: 'application/json', md: 'text/plain; charset=utf-8', jpg: 'image/jpeg', webp: 'image/webp' };
+const researchTypes = { html, css, mjs: js, json: 'application/json', md: 'text/plain; charset=utf-8',
+  jpg: 'image/jpeg', webp: 'image/webp', glb: 'model/gltf-binary' };
 staticFile('/CREDITS.md', researchTypes.md);
 staticFile('/experiments/rock-handoff/shared-support.webp', researchTypes.webp);
 for (const [path, files] of Object.entries(researchPages)) {
