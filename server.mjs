@@ -28,6 +28,8 @@ staticFile('/lab/index.html', html);
 staticFile('/lab/learn.html', html);
 staticFile('/lab/polylepis.html', html);
 staticFile('/lab/polylepis-branching.html', html);
+staticFile('/lab/polylepis-forest.html', html);
+staticFile('/lab/polylepis-forest.css', css);
 staticFile('/lab/polylepis-workshop.css', css);
 staticFile('/experiments/polylepis/best.json', 'application/json');
 staticFile('/experiments/polylepis/renders/30/leaf-profiles.jpg', 'image/jpeg');
@@ -35,7 +37,7 @@ staticFile('/experiments/polylepis/references/field-01-bark-swatches.webp', 'ima
 for (let i = 1; i <= 6; i++) {
   staticFile(`/experiments/polylepis/references/field-0${i}.webp`, 'image/webp');
 }
-for (const part of ['workshop', 'field', 'wood', 'bark', 'leaves', 'grove']) {
+for (const part of ['workshop', 'worker', 'canvas', 'field', 'wood', 'bark', 'leaves', 'grove', 'trail', 'forest']) {
   staticFile(`/lab/polylepis-${part}.mjs`, js);
 }
 staticFile('/lab/polylepis-study.mjs', js);

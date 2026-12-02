@@ -128,3 +128,28 @@ footer { margin-top: 1rem; padding-top: .75rem; display: flex; flex-wrap: wrap; 
   .views { gap: 0; }
   .views label { padding-inline: 3px; }
 }
+
+.camera-bar, .zoom-buttons, #trail-controls:not([hidden]) { display:flex; align-items:center; gap:.4rem; }
+.camera-bar { flex-wrap:wrap; gap:.35rem .85rem; padding-top:.4rem; }
+.rotation { flex:1 1 190px; max-width:320px; }
+.rotation output { min-width:3.1rem; }
+.zoom-buttons { gap:0; border:1px solid #879684; border-radius:4px; }
+.zoom-buttons button { min-width:42px; border:0; background:transparent; font-size:1.15rem; }
+.zoom-buttons output { min-width:3rem; text-align:center; }
+#field { cursor:grab; touch-action:none; }
+#field:active { cursor:grabbing; }
+#render-state { pointer-events:none; }
+#trail-controls:not([hidden]) { margin-top:.4rem; flex-wrap:wrap; }
+#trail-controls input { flex:1; max-width:240px; min-width:65px; }
+#trail-controls output { min-width:3.4rem; }
+#camera-help { margin:.4rem 0 .7rem; font-size:.84rem; color:var(--muted); }
+button:disabled { opacity:.5; cursor:default; }
+@media(max-width:490px) {
+  .camera-bar { gap:.2rem .6rem; }
+  .rotation { flex-basis:100%; max-width:none; }
+  .rotation input { max-width:none; }
+  #trail-controls label { flex-basis:100%; }
+}
+#trail-gpu { position:absolute; inset:0; pointer-events:none; }
+#trail-gpu[hidden] { display:none; }
+#renderer-choice:not([hidden]) { display:inline-flex; align-items:center; gap:.4rem; flex-basis:auto; }

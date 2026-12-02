@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polylepis forest · Taller del Páramo</title>
+  <link rel="stylesheet" href="./polylepis-forest.css">
+</head>
+<body>
+  <header><div><a id="trail-link" href="./polylepis.html?view=woodland&amp;renderer=three">← 12-tree trail</a>
+    <h1><i>Polylepis</i> forest</h1></div>
+    <div class="stand"><label for="count">Forest size</label>
+      <select id="count">
+        <option value="48">48 trees</option>
+        <option value="144" selected>144 trees</option>
+        <option value="288">288 trees</option>
+        <option value="500">500 trees</option>
+        <option value="750">750 trees</option>
+        <option value="1000">1,000 trees</option>
+        <option value="1500">1,500 trees</option>
+        <option value="2000">2,000 trees</option>
+        <option value="2500">2,500 trees</option>
+        <option value="3000">3,000 trees</option>
+        <option value="3500">3,500 trees</option>
+        <option value="3750">3,750 trees</option>
+        <option value="4000">4,000 trees</option>
+      </select>
+    </div>
+  </header>
+  <main>
+    <canvas id="forest" tabindex="0" aria-label="Free-roaming Polylepis woodland" aria-describedby="help"></canvas>
+    <p role="status" id="loading">Growing the forest…</p>
+    <div class="pad" aria-label="Walk" role="group">
+      <button data-dir="KeyW" aria-label="Walk forward">↑</button>
+      <button data-dir="KeyA" aria-label="Step left">←</button>
+      <button data-dir="KeyS" aria-label="Walk backward">↓</button>
+      <button data-dir="KeyD" aria-label="Step right">→</button>
+    </div>
+  </main>
+  <footer><span id="help">WASD to walk · Drag to look · ← → to turn</span>
+    <output id="rate" aria-live="off">— fps</output><button id="reset">Reset position</button></footer>
+  <script type="module" src="./polylepis-forest.mjs"></script>
+</body></html>

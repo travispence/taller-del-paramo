@@ -23,16 +23,37 @@
         <input type="radio" name="view" id="view-edge" value="edge" disabled><label for="view-edge" title="Woodland edge">Edge</label>
       </fieldset>
       <div class="plate">
-        <canvas id="field" role="img" aria-label="Generated Polylepis tree"></canvas>
+        <canvas id="field" tabindex="0" aria-describedby="camera-help" role="img" aria-label="Generated Polylepis tree"></canvas>
+        <canvas id="trail-gpu" aria-hidden="true" hidden></canvas>
         <p id="render-state" role="status">Growing the specimen…</p>
         <noscript>JavaScript is required to grow and rotate the specimen.</noscript>
       </div>
-      <div class="rotation">
-        <label for="yaw">Rotate</label>
-        <input id="yaw" name="yaw" type="range" min="-180" max="180" step="1" value="0">
-        <output for="yaw" id="yaw-value">0°</output>
+      <div class="camera-bar" aria-label="Camera controls">
+        <div class="rotation">
+          <label id="yaw-label" for="yaw">Rotate</label>
+          <input id="yaw" name="yaw" type="range" min="-180" max="180" step="1" value="0">
+          <output for="yaw" id="yaw-value">0°</output>
+        </div>
+        <div class="zoom-buttons" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <output id="zoom-value" aria-label="Zoom level" aria-live="off">1×</output>
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        </div>
+        <button type="button" id="reset-camera">Reset view</button>
         <a class="reference-jump" href="#field-reference">Field photo</a>
       </div>
+      <div id="trail-controls" hidden>
+        <label for="walk">Trail position</label>
+        <button type="button" id="walk-back" aria-label="Step back along trail">Back</button>
+        <input id="walk" type="range" min="0" max="15" step=".05" value="0">
+        <button type="button" id="walk-forward" aria-label="Step forward along trail">Forward</button>
+        <output id="walk-value" for="walk">0 m</output>
+        <label id="renderer-choice" hidden>Renderer
+          <select id="trail-renderer"><option value="canvas">Canvas</option><option value="three">Three.js</option></select>
+        </label>
+        <a id="free-forest" href="./polylepis-forest.html" hidden>Explore larger forest ↗</a>
+      </div>
+      <p id="camera-help">Drag to rotate. Scroll or pinch to zoom. Shift-drag or use two fingers to pan.</p>
       <section id="leaf-controls" hidden aria-label="Botanical leaf comparison">
         <div class="leaf-choice">
           <label for="leafProfile">Leaf comparator</label>

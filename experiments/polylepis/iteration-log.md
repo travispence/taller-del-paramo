@@ -45,3 +45,5 @@ Each number selects a reproducible algorithm revision. Use the workshop query `?
 | [34](renders/34/woodland.jpg) | Shade sorted layers of wood and foliage at their actual depths, with cooler and darker undersides behind near crowns. | Rear limbs recede along the path, and the forest edge holds its depth on the reserve seed 10961. Retain 34. Fine branch junctions and grain through those forks are the next modeling priority. |
 
 **Selected revision:** stage 34, reclining seed 28, maturity 0.83, exposure 0.55 and front view. The reviewer assigned 8.78/10 against 1.60 for the original. Every component reached 8 or above. The target weighted score of 9 remains open. [Selected tree](renders/34/beam28.jpg) · [Held-out population](renders/34-validation/review.jpg) · [Next experiment and reproduction commands](next-iteration.md)
+
+The saved stage 34 plates predate the interactive moss correction. The workshop now attaches moss cover to the bark surface in branch coordinates and shares it with the rotation preview. The original plates and their scores remain the record of the reviewed version.

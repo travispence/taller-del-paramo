@@ -1,3 +1,4 @@
+import {makeCanvas, loadTexture} from './polylepis-canvas.mjs';
 import {random} from "../scripts/plant_lsystem3d.mjs";
 
 // All widths are radii in metres. The renderer's projection supplies the
@@ -23,7 +24,7 @@ const subtract = (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
 const tint = (a, b, f) => a.map((v, k) => lerp(v, b[k], f));
 const pigment = (c, light) => 'rgb(' + c.map(v => Math.round(clamp(v * light, 0, 255))).join(' ') + ')';
 
-function surfaceFrames(points, screen, project) {
+export function surfaceFrames(points, screen, project) {
   let side = null, distance = 0;
   return points.map((p, i) => {
     const tangent = unit(subtract(points[Math.min(i + 1, points.length - 1)], points[Math.max(0, i - 1)]));
@@ -158,14 +159,24 @@ function addEpiphytes(marks, frames, scale, rng, phase) {
   }
 }
 
-export function woodMarks(tree, {stage, seed, project, scale, age=.72, exposure=.55, viewportWidth, viewportHeight, view}) {
+export function woodMarks(tree, {stage, seed, project, scale, age=.72, exposure=.55, viewportWidth, viewportHeight, view, preview = false, nearDepth=Infinity}) {
   const marks = [];
   const raster = stage >= 22 && viewportWidth && viewportHeight
-    ? barkBuffer(tree,project,scale,viewportWidth,viewportHeight,view) : null;
+    ? barkBuffer(tree,project,scale,viewportWidth,viewportHeight,view,preview) : null;
+  if (raster) raster.nearDepth=nearDepth;
   tree.axes.forEach((axis, axisIndex) => {
     const {points, order} = axis;
     if (points.length < 2) return;
-    const screen = points.map(p => project(p.slice(0, 3)));
+    const screen = points.map(p => project(p));
+    if (nearDepth!==Infinity && screen.every((p,i)=>p[2]-points[i][3]>nearDepth)) return;
+    // The close-up camera sees only a small piece of one tree. Reject entire
+    // axes before building bark, moss and depth slices, allowing for hanging
+    // fibers (up to 5.4 radii) as well as their anchor on the trunk.
+    if ((view === 'bark' || view === 'foliage') && viewportWidth && viewportHeight) {
+      const padding = 4 + 9 * scale * Math.max(...points.map(p => p[3]));
+      if (screen.every(p => p[0] < -padding) || screen.every(p => p[0] > viewportWidth + padding) ||
+          screen.every(p => p[1] < -padding) || screen.every(p => p[1] > viewportHeight + padding)) return;
+    }
     const normals = screen.map((p, i) => {
       const a = screen[Math.max(0, i - 1)], b = screen[Math.min(i + 1, screen.length - 1)];
       const dx = b[0] - a[0], dy = b[1] - a[1], length = Math.hypot(dx, dy) || 1;
@@ -178,12 +189,23 @@ export function woodMarks(tree, {stage, seed, project, scale, age=.72, exposure=
     const sampled = stage >= 17 && fieldSwatches;
     const textureFor = sampled ? fieldSkin : barkSkin;
     const skin = detailed && stage >= 12 && points[0][3]*scale >= 3 ?
-      textureFor(((seed >>> 0) + axisIndex) % 8, stage>=27) : null;
+      (preview ? movingWoodSkin() : textureFor(((seed >>> 0) + axisIndex) % 8, stage>=27)) : null;
+    if (preview && !skin) {
+      const radius = Math.max(.45, points[0][3]*scale);
+      marks.push({depth:screen[Math.floor(screen.length/2)][2], draw(ctx) {
+        ctx.strokeStyle='#695549'; ctx.lineWidth=radius;
+        ctx.beginPath(); ctx.moveTo(screen[0][0],screen[0][1]);
+        for (let k=1;k<screen.length;k+=2) ctx.lineTo(screen[k][0],screen[k][1]);
+        ctx.lineTo(screen.at(-1)[0],screen.at(-1)[1]); ctx.stroke();
+      }});
+      return;
+    }
+    const climate = stage >= 34 ? age*.34-exposure*.33 : null;
     for (let i = 1; i < screen.length; i++) {
       const a = screen[i - 1], b = screen[i];
       const ra = Math.max(.22, points[i - 1][3] * scale), rb = Math.max(.16, points[i][3] * scale);
       if (raster && skin && ra >= 2) {
-        rasterTube(raster,frames[i-1],frames[i],phase,skin,axis.parent,axisIndex,stage>=27);
+        rasterTube(raster,frames[i-1],frames[i],phase,skin,axis.parent,axisIndex,stage>=27 && !preview,climate);
         continue;
       }
       marks.push({depth: (a[2] + b[2]) / 2, draw(ctx) {
@@ -199,9 +221,13 @@ export function woodMarks(tree, {stage, seed, project, scale, age=.72, exposure=
           texturedTube(ctx,frames[i-1],frames[i],scale,phase,skin,axis.parent);
       }});
     }
+    if (stage >= 34 && skin && raster) {
+      addAttachedFibers(marks,frames,project,scale,seed,axisIndex,phase,climate);
+    }
+    if (preview) return;
     if (skin) addPaperSheets(marks,frames,scale,random(seed+axisIndex*1567),sampled,stage);
     if (frames && stage >= 6 && !skin) addPeels(marks,frames,scale,rng,stage >= 7);
-    if (frames && stage >= 7) {
+    if (frames && stage >= 7 && stage < 34) {
       if (stage >= 15) addMossMats(marks,frames,project,scale,rng,phase,age,exposure,stage);
       else addEpiphytes(marks,frames,scale,rng,phase);
     }
@@ -217,7 +243,7 @@ const skinCache = new Map();
 function barkSkin(variant) {
   if (skinCache.has(variant)) return skinCache.get(variant);
   const w = 192, h = 352;
-  const canvas = document.createElement('canvas');
+  const canvas = makeCanvas();
   // Two rows let a single drawImage cut span a vertical tile boundary.
   canvas.width = w; canvas.height = h * 2;
   const ctx = canvas.getContext('2d');
@@ -263,7 +289,7 @@ function barkSkin(variant) {
   return canvas;
 }
 
-function tubeRing(frame, sector, sides, phase, collar) {
+export function tubeRing(frame, sector, sides, phase, collar) {
   const a=sector*TAU/sides;
   const ridges = 1+.045*Math.sin(5*a+frame.distance*2.3+phase)
     +.022*Math.sin(9*a-frame.distance*3.1);
@@ -472,9 +498,9 @@ function addMossMats(marks,frames,project,scale,rng,phase,age,exposure,stage) {
 }
 
 let pileTexture;
-function mossPile(){
+export function mossPile(){
   if(pileTexture) return pileTexture;
-  const canvas=document.createElement('canvas');canvas.width=128;canvas.height=96;
+  const canvas=makeCanvas();canvas.width=128;canvas.height=96;
   const ctx=canvas.getContext('2d'),rng=random(287199);
   ctx.fillStyle='#676843';ctx.fillRect(0,0,128,96);
   for(let i=0;i<1600;i++){
@@ -500,12 +526,10 @@ export async function prepareBark(stage) {
   if (stage < 17) return;
   if (!sampleRequest) {
     sampleRequest = (async () => {
-      const image = new Image();
-      image.src = new URL('../experiments/polylepis/references/field-01.webp',import.meta.url).href;
-      await image.decode();
-      const kx = image.naturalWidth / 2048, ky = image.naturalHeight / 1152;
+      const image = await loadTexture(new URL('../experiments/polylepis/references/field-01.webp',import.meta.url));
+      const kx = image.width / 2048, ky = image.height / 1152;
       fieldSwatches = fieldRects.map(([x,y,w,h])=>{
-        const tile=document.createElement('canvas');
+        const tile=makeCanvas();
         tile.width=Math.round(w*kx);tile.height=Math.round(h*ky);
         const ctx=tile.getContext('2d');
         ctx.drawImage(image,x*kx,y*ky,w*kx,h*ky,0,0,tile.width,tile.height);
@@ -516,12 +540,10 @@ export async function prepareBark(stage) {
   await sampleRequest;
   if (stage < 27) return;
   if (!nativeRequest) nativeRequest=(async()=>{
-    const image=new Image();
-    image.src=new URL('../experiments/polylepis/references/field-01-bark-swatches.webp',import.meta.url).href;
-    await image.decode();
+    const image = await loadTexture(new URL('../experiments/polylepis/references/field-01-bark-swatches.webp',import.meta.url));
     let top=0;
     nativeSwatches=fieldRects.map(([x,y,w,h])=>{
-      const tile=document.createElement('canvas');tile.width=w;tile.height=h;
+      const tile=makeCanvas();tile.width=w;tile.height=h;
       const ctx=tile.getContext('2d');ctx.drawImage(image,0,top,w,h,0,0,w,h);top+=h;
       return {width:w,height:h,pixels:ctx.getImageData(0,0,w,h).data};
     });
@@ -529,12 +551,16 @@ export async function prepareBark(stage) {
   await nativeRequest;
 }
 
+export function trailBarkSkin() {
+  return fieldSwatches ? fieldSkin(0,true) : barkSkin(0);
+}
+
 function fieldSkin(variant, preferNative=false) {
   const native=preferNative && nativeSwatches;
   const photos=native || fieldSwatches;
   const key=native ? variant+8 : variant;
   if(fieldSkins.has(key)) return fieldSkins.get(key);
-  const canvas=document.createElement('canvas'), w=native?384:192,h=native?768:352,nx=4,ny=3;
+  const canvas=makeCanvas(), w=native?384:192,h=native?768:352,nx=4,ny=3;
   canvas.width=w;canvas.height=2*h;
   const ctx=canvas.getContext('2d'), out=ctx.createImageData(w,h);
   const rng=random(81349+variant*1177);
@@ -594,7 +620,7 @@ function fieldSkin(variant, preferNative=false) {
 
 // Test the actual cylinder surfaces at intersections. Painter-sorting whole
 // internodes leaves transverse, flat caps whenever two centre lines cross.
-function barkBuffer(tree,project,scale,viewW,viewH,view) {
+function barkBuffer(tree,project,scale,viewW,viewH,view,preview) {
   let l=viewW,r=0,t=viewH,b=0;
   for(const axis of tree.axes) {
     if(axis.order>2 || axis.points[0][3]*scale<3) continue;
@@ -605,15 +631,15 @@ function barkBuffer(tree,project,scale,viewW,viewH,view) {
     }
   }
   const x0=Math.max(0,Math.floor(l)),y0=Math.max(0,Math.floor(t));
-  const factor=Math.min(1,960/viewW,740/viewH);
+  const factor=preview ? Math.min(.6,420/viewW,320/viewH) : Math.min(1,960/viewW,740/viewH);
   const w=Math.ceil((Math.min(viewW,r)-x0)*factor),h=Math.ceil((Math.min(viewH,b)-y0)*factor);
   if(w<1 || h<1) return null;
-  return {x0,y0,w,h,factor,z:new Float32Array(w*h).fill(-Infinity),rgb:new Uint8ClampedArray(w*h*4),
+  return {x0,y0,w,h,factor,preview,z:new Float32Array(w*h).fill(-Infinity),rgb:new Uint8ClampedArray(w*h*4),
     owner:new Int32Array(w*h).fill(-1),bins:view==='woodland' || view==='edge' ? 18 : 36};
 }
 
 const pixelCache = new WeakMap();
-function rasterTube(raster,a,b,phase,texture,parent,axisIndex,filtered) {
+function rasterTube(raster,a,b,phase,texture,parent,axisIndex,filtered,climate) {
   const sideCount = 12;
   const screenRadius = Math.max(Math.hypot(a.u[0],a.u[1]),Math.hypot(a.v[0],a.v[1]))*raster.factor;
   const level=filtered ? clamp(Math.floor(Math.log2(texture.width/(TAU*screenRadius || 1))),0,4) : 0;
@@ -624,7 +650,7 @@ function rasterTube(raster,a,b,phase,texture,parent,axisIndex,filtered) {
     const divisor=2**level, w=Math.round(texture.width/divisor), h=Math.round(texture.height/(2*divisor));
     if (level===0) pixels=texture.getContext('2d').getImageData(0,0,w,h);
     else {
-      const tile=document.createElement('canvas');tile.width=w;tile.height=h;
+      const tile=makeCanvas();tile.width=w;tile.height=h;
       const ctx=tile.getContext('2d');
       ctx.imageSmoothingQuality='high';ctx.drawImage(texture,0,0,texture.width,texture.height/2,0,0,w,h);
       pixels=ctx.getImageData(0,0,w,h);
@@ -635,11 +661,12 @@ function rasterTube(raster,a,b,phase,texture,parent,axisIndex,filtered) {
     const base = parent < 0 ? 1 : .03+.97*Math.min(1,f.distance/(f.radius*2.2));
     return Array.from({length:sideCount+1},(_,i)=>{
       const phi=i*TAU/sideCount;
-      const p=tubeRing(f,i,sideCount,phase,base);
+      const moss = climate === null ? 0 : mossCover(f,phi,phase,climate);
+      const p=tubeRing(f,i,sideCount,phase,base*(1+.32*moss));
       const face=(p[2]-f.screen[2])/(f.radius||1), up=f.upU*Math.cos(phi)+f.upV*Math.sin(phi);
       const light=.63+.30*(.5+.5*up)+.14*clamp(face,0,1)-.10*clamp(1-f.height/.45,0,1);
       return [(p[0]-raster.x0)*raster.factor,(p[1]-raster.y0)*raster.factor,p[2],
-        i/sideCount*pixels.width,(f.distance/1.37+phase/TAU)*pixels.height,light];
+        i/sideCount*pixels.width,(f.distance/1.37+phase/TAU)*pixels.height,light,moss];
     });
   }
   const first=ring(a),last=ring(b);
@@ -660,13 +687,14 @@ function paintFace(raster,texture,a,b,c,axisIndex,parent,radius) {
   const inv=1/(abx*acy-aby*acx);
   if(!Number.isFinite(inv)) return;
   const tex=texture.data,tw=texture.width,th=texture.height;
+  const pile = (a[6] || b[6] || c[6]) ? mossPixels() : null;
   for(let y=top;y<=bottom;y++){
     for(let x=left;x<=right;x++) {
       const px=x+.5-a[0],py=y+.5-a[1];
       const beta=(px*acy-py*acx)*inv,gamma=(abx*py-aby*px)*inv,alpha=1-beta-gamma;
       if(Math.min(alpha,beta,gamma)<0) continue;
       const depth=a[2]*alpha+b[2]*beta+c[2]*gamma, idx=y*w+x;
-      if(depth<=z[idx]) continue;
+      if(depth<=z[idx] || depth>raster.nearDepth) continue;
       const u=(a[3]*alpha+b[3]*beta+c[3]*gamma)%tw;
       const v=(a[4]*alpha+b[4]*beta+c[4]*gamma)%th;
       const i=Math.floor(u),j=Math.floor(v),fu=u-i,fv=v-j;
@@ -677,8 +705,18 @@ function paintFace(raster,texture,a,b,c,axisIndex,parent,radius) {
       // parent. Nearby but unrelated axes keep a crisp front/back boundary.
       const blend=owner[idx]===parent && parent>=0 ? clamp((depth-z[idx])/(radius*1.22),0,1) : 1;
       z[idx]=depth;owner[idx]=axisIndex;
+      let cover=0, mossPixel=0;
+      if (pile) {
+        // Both textures use the same transported wood coordinates. The camera
+        // only determines which surface wins the depth test.
+        const mx=Math.floor(u/tw*384)%pile.width, my=Math.floor(v/th*384)%pile.height;
+        mossPixel=4*(my*pile.width+mx);
+        const density=a[6]*alpha+b[6]*beta+c[6]*gamma;
+        cover=clamp(density*3.6-0.45+(pile.data[mossPixel]-110)*.008,0,1);
+      }
       for(let k=0;k<3;k++){
-        const value=light*lerp(lerp(tex[c00+k],tex[c10+k],fu),lerp(tex[c01+k],tex[c11+k],fu),fv);
+        const wood=lerp(lerp(tex[c00+k],tex[c10+k],fu),lerp(tex[c01+k],tex[c11+k],fu),fv);
+        const value=light*(cover ? lerp(wood,pile.data[mossPixel+k],cover) : wood);
         rgb[4*idx+k]=lerp(rgb[4*idx+k],value,blend);
       }
       rgb[4*idx+3]=255;
@@ -703,7 +741,7 @@ function finishBark(marks,raster) {
     q.l=Math.min(q.l,x);q.r=Math.max(q.r,x);q.t=Math.min(q.t,y);q.b=Math.max(q.b,y);
   }
   for(const q of layer) if(q.r>=0) {
-    q.canvas=document.createElement('canvas');
+    q.canvas=makeCanvas();
     q.canvas.width=q.r-q.l+1;q.canvas.height=q.b-q.t+1;
     q.ctx=q.canvas.getContext('2d');q.image=q.ctx.createImageData(q.canvas.width,q.canvas.height);
   }
@@ -717,6 +755,67 @@ function finishBark(marks,raster) {
   for(const [i,q] of layer.entries()) if(q.image) {
     q.ctx.putImageData(q.image,0,0);
     const canvas=q.canvas, left=x0+q.l/factor,top=y0+q.t/factor;
-    marks.push({depth:far+(i+.5)*span,draw(ctx){ctx.drawImage(canvas,left,top,canvas.width/factor,canvas.height/factor);}});
+    marks.push({depth:far+(i+.5)*span,draw(ctx){
+      // Adjacent depth slices share pixels. Resampling them individually with
+      // bilinear filtering opens pale seams across the low-resolution preview.
+      const smoothing=ctx.imageSmoothingEnabled;
+      if(raster.preview) ctx.imageSmoothingEnabled=false;
+      ctx.drawImage(canvas,left,top,canvas.width/factor,canvas.height/factor);
+      if(raster.preview) ctx.imageSmoothingEnabled=smoothing;
+    }});
+  }
+}
+
+// A fixed field on the bark cylinder. Distance and radius are metres, phi is
+// the angle about the transported branch frame. Only the projected footprint
+// changes during an orbit.
+export function mossCover(f, phi, phase, climate) {
+  if (f.radius<.022) return 0;
+  const up=f.upU*Math.cos(phi)+f.upV*Math.sin(phi);
+  const d=f.distance;
+  const island=.34*Math.sin(d*4.1+phase)+.21*Math.sin(d*8.2-phase*.31+phi)
+    +.12*Math.cos(3*phi-d*5.7+phase);
+  return clamp((up+island+climate-.46)*1.65,0,1);
+}
+
+let pilePixels, flatWood;
+function mossPixels() {
+  if (!pilePixels) {
+    const pile=mossPile();
+    pilePixels=pile.getContext('2d').getImageData(0,0,pile.width,pile.height);
+  }
+  return pilePixels;
+}
+function movingWoodSkin() {
+  if (!flatWood) {
+    flatWood=makeCanvas(); flatWood.width=4; flatWood.height=8;
+    const ctx=flatWood.getContext('2d'); ctx.fillStyle='#91725d'; ctx.fillRect(0,0,4,8);
+  }
+  return flatWood;
+}
+
+function addAttachedFibers(marks,frames,project,scale,seed,index,phase,climate) {
+  const rng=random(seed ^ Math.imul(index+1,0x359bf137));
+  const origin=project([0,0,0]);
+  const down=subtract(project([0,-1,0]),origin);
+  for(let d=.06;d<frames.at(-1).distance;d+=.10+rng()*.20) {
+    const f=ringAt(frames,d); f.distance=d;
+    const phi=Math.atan2(f.upV,f.upU)+(rng()-.5)*2.5;
+    const cover=mossCover(f,phi,phase,climate);
+    if (cover<.38 || f.radius<.04) continue;
+    for(let j=0;j<5;j++) {
+      const angle=phi+(rng()-.5)*.6;
+      const p=onRing(f,angle,1+.31*cover);
+      const drop=Math.min(f.height+f.radius*(f.upU*Math.cos(angle)+f.upV*Math.sin(angle)),
+        f.radius*(.45+2.7*rng()));
+      if (drop<.01) continue;
+      const wobble=f.radius*.08*Math.sin(phase+j), q=project([wobble,0,0]);
+      marks.push({depth:p[2],draw(ctx) {
+        ctx.strokeStyle='#696348';ctx.lineWidth=Math.max(.4,scale*f.radius*.022);
+        ctx.beginPath();ctx.moveTo(p[0],p[1]);
+        ctx.quadraticCurveTo(p[0]+(q[0]-origin[0])+down[0]*drop*.55,p[1]+down[1]*drop*.55,
+          p[0]+down[0]*drop,p[1]+down[1]*drop);ctx.stroke();
+      }});
+    }
   }
 }

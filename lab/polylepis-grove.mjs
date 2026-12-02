@@ -1,9 +1,10 @@
+import {makeCanvas} from './polylepis-canvas.mjs';
 // An illustrative woodland corridor in metres. The path, rocks and spacing are
 // generated for visual comparison with the Cajas photographs, not a surveyed site.
 import {random} from '../scripts/plant_lsystem3d.mjs';
 
-const track = z => .4*Math.sin(z*.62) + z*.06;
-const ground = (x,z) => .07*Math.sin(x*1.8+z*.8) + .05*Math.cos(z*1.3)
+export const track = z => .4*Math.sin(z*.62) + z*.06;
+export const ground = (x,z) => .07*Math.sin(x*1.8+z*.8) + .05*Math.cos(z*1.3)
   + .19*Math.min(2.2,Math.abs(x-track(z)));
 const groundPoint = (x,z) => [x,ground(x,z),z];
 
@@ -31,16 +32,23 @@ export function groveStand(seed, mixed = false) {
   return stand;
 }
 
-export function groveCamera(yaw,width,height) {
+export const trailNear=1.1;
+
+export function groveCamera(yaw,width,height,{walk,zoom=1,look=0} = {}) {
   const a=yaw*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
-  const focal=Math.min(width*.85,height*1.30);
-  // In front of the eye the near bank screens the path beyond it.
-  const project=([x,y,z])=>{
-    const viewZ=x*s+z*c, distance=Math.max(1.1,8.2-viewZ);
-    return [width*.5+(x*c-z*s)*focal/distance,
-      height*.45-(y-1.63)*focal/distance,viewZ];
+  const focal=Math.min(width*.85,height*1.30)*zoom;
+  // The original comparison camera orbits the stand. The walking camera
+  // turns in place on the path and follows its changes in elevation.
+  const z=walk===undefined ? 8.2*c : 8.2-walk;
+  const x=walk===undefined ? 8.2*s : track(z)-track(8.2)*Math.exp(-walk);
+  const y=walk===undefined ? 1.63 : 1.63+ground(x,z)-ground(0,8.2);
+  const horizon=height*(.45+look);
+  const project=([px,py,pz])=>{
+    const dx=px-x, dz=pz-z;
+    const distance=-(dx*s+dz*c), k=focal/Math.max(trailNear,distance);
+    return [width*.5+(dx*c-dz*s)*k,horizon-(py-y)*k,8.2-distance];
   };
-  return {project, pixelsAt:p=>focal/Math.max(1.1,8.2-project(p)[2])};
+  return {x,y,z,c,s,horizon,focal,project,pixelsAt:p=>focal/Math.max(trailNear,8.2-project(p)[2])};
 }
 
 function polygon(ctx, pts, fill) {
@@ -49,8 +57,8 @@ function polygon(ctx, pts, fill) {
   ctx.closePath(); ctx.fillStyle=fill;ctx.fill();
 }
 
-export function groveGround(ctx,width,height,seed,project,pixelsAt) {
-  const rng=random(seed+28503);
+export function groveGround(ctx,width,height,seed,project,pixelsAt, stable=false) {
+  const stream=random(seed+28503);
   const air=ctx.createLinearGradient(0,0,0,height);
   air.addColorStop(0,'#cdd3c4'); air.addColorStop(.48,'#b0b8a0');
   air.addColorStop(.52,'#827e64'); air.addColorStop(1,'#605747');
@@ -60,6 +68,7 @@ export function groveGround(ctx,width,height,seed,project,pixelsAt) {
   const stones=['#747167','#777971','#63635b','#858478'];
   const pts=[];
   for(let i=0;i<4800;i++){
+    const rng=stable ? random((seed+28503) ^ Math.imul(i+1,0x359bf137)) : stream;
     const x=rng()*20-10,z=rng()*25-15;
     const p=groundPoint(x,z), centre=project(p);
     if(centre[2]>7 || centre[0]<-80 || centre[0]>width+80 || centre[1]<height*.40 || centre[1]>height+60) continue;
@@ -130,7 +139,7 @@ export function edgeGround(ctx,w,h,seed) {
 
 // Unproject the camera onto the same ground that carries the trees. Coarse
 // terrain and smaller moss/soil variations share world coordinates at every yaw.
-function surfaceNoise(seed) {
+export function surfaceNoise(seed) {
   function lattice(x,z) {
     let n = Math.imul(x,374761393) + Math.imul(z,668265263) + seed | 0;
     n = Math.imul(n ^ (n >>> 13),1274126177);
@@ -144,20 +153,20 @@ function surfaceNoise(seed) {
   };
 }
 
-export function woodlandFloor(ctx,w,h,seed,yaw,stand) {
-  const res=Math.min(1,720/w), tile=document.createElement('canvas');
+export function woodlandFloor(ctx,w,h,seed,eye,stand,preview=false) {
+  const res=Math.min(1,(preview?145:720)/w), tile=makeCanvas();
   tile.width=Math.ceil(w*res); tile.height=Math.ceil(h*res);
   const raster=tile.getContext('2d'), pixels=raster.createImageData(tile.width,tile.height);
-  const noise=surfaceNoise(seed), a=yaw*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
-  const focal=Math.min(w*.85,h*1.30), ox=8.2*s,oz=8.2*c;
+  const noise=surfaceNoise(seed);
+  const {c,s,focal,x:ox,y:oy,z:oz,horizon}=eye;
   for(let py=0;py<tile.height;py++) {
-    const v=(py/res-h*.45)/focal;
+    const v=(py/res-horizon)/focal;
     for(let px=0;px<tile.width;px++) {
       const u=(px/res-w*.5)/focal, dx=u*c-s,dz=-u*s-c;
       const i=4*(py*tile.width+px);
       let t=1.3/Math.max(.001,v);
       for(let k=0;k<3 && t<40;k++) {
-        t=(1.63-ground(ox+t*dx,oz+t*dz))/Math.max(.001,v);
+        t=(oy-ground(ox+t*dx,oz+t*dz))/Math.max(.001,v);
       }
       if(t<=0 || t>34) continue;
       const x=ox+t*dx,z=oz+t*dz, coarse=noise(x*.9,z*.9), small=noise(x*13,z*13);
@@ -285,9 +294,10 @@ export function beamContacts(ctx, project, scale, tree) {
   }
 }
 
-export function mossyBanks(ctx,w,h,seed,project,pixelsAt) {
-  const rng=random(seed+1883), stones=[];
+export function mossyBanks(ctx,w,h,seed,project,pixelsAt, stable=false) {
+  const stream=random(seed+1883), stones=[];
   for(let i=0;i<360;i++){
+    const rng=stable ? random((seed+1883) ^ Math.imul(i+1,0x359bf137)) : stream;
     const x=rng()*16-8,z=rng()*20-11,p=groundPoint(x,z), size=.09+.4*rng()**3;
     if (Math.abs(x-track(z))<.88) continue;
     const [u,v,d]=project(p),r=size*pixelsAt(p);
@@ -344,10 +354,11 @@ export function edgeSprigs(marks, project,scale,seed) {
 
 // Root every spray at a shared world-space point. Interior fronds shelter on
 // the banks, while grass clumps straddle the uneven lip of the woodland edge.
-export function groundPlants(marks, project, pixelsAt, seed, edge, width, height) {
-  const rng=random(seed+3827), noise=surfaceNoise(seed);
+export function groundPlants(marks, project, pixelsAt, seed, edge, width, height, stable=false) {
+  const stream=random(seed+3827), noise=surfaceNoise(seed);
   const count=edge ? 2700 : 1650;
   for (let i=0;i<count;i++) {
+    const rng=stable ? random((seed+3827) ^ Math.imul(i+1,0x359bf137)) : stream;
     const x=(rng()-.5)*(edge?24:18), z=edge ? rng()*10-2 : rng()*17-9;
     const patch=noise(x*1.3,z*.9);
     if (patch<.29 || (!edge && Math.abs(x-track(z))<.61+patch*.63)) continue;

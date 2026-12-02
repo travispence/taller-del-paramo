@@ -515,7 +515,7 @@ function drawDistantSpur(ctx, spray, {project, scale}) {
 // A woody tip supports unequal groups of short sprays. At crown scale each
 // resolved lobe is a swarm of little shoots, lit according to its position
 // inside the tree. At leaf scale the same shoot axes carry compound leaves.
-function crownLobes(tree, seed, age = .68, exposure = .52, stage = 14) {
+export function crownLobes(tree, seed, age = .68, exposure = .52, stage = 14) {
   const porous = stage >= 19;
   const lobes = [];
   const fields = stage >= 21 ? scaffoldFields(tree, seed) : null;
@@ -579,7 +579,7 @@ const fieldTones = ['#222921','#29332c','#344036','#404a3e','#4c5646','#59614e',
 // browser. Transparent intervals between its stems survive downsampling. The
 // small atlas replaces hundreds of subpixel fill/stroke calls per crown lobe.
 const tiles = new Map();
-function spurTile(shade, variant) {
+export function spurTile(shade, variant) {
   const key=shade*12+variant;
   if (tiles.has(key)) return tiles.get(key);
   const tile=typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(72,72) : document.createElement('canvas');
@@ -661,12 +661,7 @@ function scaffoldFields(tree, seed) {
   return fields;
 }
 
-function drawCrownLobe(ctx, lobe, options) {
-  const {project,scale} = options;
-  const p = project(lobe.centre);
-  const w = ctx.canvas.clientWidth || ctx.canvas.width, h = ctx.canvas.clientHeight || ctx.canvas.height;
-  const margin = lobe.r*scale*1.6;
-  if (p[0]<-margin || p[0]>w+margin || p[1]<-margin || p[1]>h+margin) return;
+export function crownShoots(lobe) {
   const rng = random(lobe.seed);
   const angularPhase = TAU * rng(), longAxis = TAU*rng();
   const cosine = Math.cos(longAxis), sine = Math.sin(longAxis);
@@ -700,12 +695,24 @@ function drawCrownLobe(ctx, lobe, options) {
     const seed = Math.floor(rng()*0x7fffffff);
     const light = Math.max(0,-.35*axis[0] + .80*axis[1] + .22*axis[2]);
     const tone = Math.max(0,Math.min(8, Math.round(1.6 + light*3.4 + (1-lobe.shade)*2.1 + rng()*1.15 - 1.1)));
-    shoots.push({start,end,axis,length:length*.50,depth:project(end)[2],tone,seed});
+    shoots.push({start,end,axis,length:length*.50,tone,seed});
   }
+  return shoots;
+}
+
+function drawCrownLobe(ctx, lobe, options) {
+  const {project} = options;
+  const p = project(lobe.centre);
+  const scale = options.focalSize ? options.focalSize/Math.max(1.1,8.2-p[2]) : options.scale;
+  const w = options.viewportWidth || ctx.canvas.clientWidth || ctx.canvas.width, h = options.viewportHeight || ctx.canvas.clientHeight || ctx.canvas.height;
+  const margin = lobe.r*scale*1.6;
+  if (p[0]<-margin || p[0]>w+margin || p[1]<-margin || p[1]>h+margin) return;
+  const shoots=crownShoots(lobe);
+  for (const shoot of shoots) shoot.depth=project(shoot.end)[2];
   shoots.sort((a,b)=>a.depth-b.depth);
   const broken = options.stage >= 19;
   const tones = broken ? fieldTones : crownTones;
-  const close = scale>320;
+  const close = scale>320 && options.walk===undefined;
   // A gap in a near-side sector reveals the actual rachises at inspection
   // distance. Use one stable thinning pattern across all camera bearings.
   let serial = 0;
@@ -797,16 +804,18 @@ export function leafMarks(tree, options) {
       depth:project(lobe.centre)[2], draw:ctx=>drawCrownLobe(ctx,lobe,options)
     })) : [];
   const shoots = sprays(tree, seed, options.stage >= 10);
-  const fringe = options.stage >= 14 && scale <=320 ? shoots.filter((_,i)=>i%5===0) : shoots;
+  const fringe = options.stage >= 14 && (scale <=320 || options.walk!==undefined) ? shoots.filter((_,i)=>i%5===0) : shoots;
   const detail = fringe.map(spray => ({
     depth: project(add(spray.point, spray.axis, spray.length * .5))[2],
     draw(ctx) {
-      const p = project(spray.point), margin = scale * .28;
+      const p = project(spray.point);
+      const localScale = options.focalSize ? options.focalSize/Math.max(1.1,8.2-p[2]) : scale;
+      const margin = localScale*.28;
       // Use CSS viewport dimensions because the canvas may have a DPR transform.
-      const width = ctx.canvas.clientWidth || ctx.canvas.width;
-      const height = ctx.canvas.clientHeight || ctx.canvas.height;
+      const width = options.viewportWidth || ctx.canvas.clientWidth || ctx.canvas.width;
+      const height = options.viewportHeight || ctx.canvas.clientHeight || ctx.canvas.height;
       if (p[0] < -margin || p[0] > width + margin || p[1] < -margin || p[1] > height + margin) return;
-      if (options.stage >= 10 && scale < 145) drawDistantSpur(ctx, spray, options);
+      if (options.stage >= 10 && (scale < 145 || options.walk!==undefined)) drawDistantSpur(ctx, spray, {project,scale:localScale});
       else drawSpray(ctx, spray, options);
     }
   }));
