@@ -16,12 +16,16 @@ const presetFlag = cli.indexOf('--preset');
 const preset = presetFlag < 0 ? 'comparison' : cli.splice(presetFlag, 2)[1];
 const outputFlag = cli.indexOf('--out');
 const outputRoot = outputFlag < 0 ? path.join(here, 'renders') : cli.splice(outputFlag, 2)[1];
+const timingFlag = cli.indexOf('--time-forks');
+const timings = timingFlag >= 0;
+if (timings) cli.splice(timingFlag, 1);
 if (!['comparison', 'validation', 'leaves', 'forks'].includes(preset)) throw Error('Unknown evidence preset');
 const profile = JSON.parse(await readFile(path.join(here, 'presets', preset + '.json')));
 const fieldProfile = JSON.parse(await readFile(path.join(here, 'presets/field.json')));
 if (!url || !outputRoot || !cli.length || !cli.every(s => /^\d+$/.test(s))) {
-  throw Error('Usage: node experiments/polylepis/run-iteration.mjs STAGE [STAGE ...] [--preset comparison|validation|leaves|forks] [--url http://127.0.0.1:8789] [--out DIRECTORY]');
+  throw Error('Usage: node experiments/polylepis/run-iteration.mjs STAGE [STAGE ...] [--preset comparison|validation|leaves|forks] [--url http://127.0.0.1:8789] [--out DIRECTORY] [--time-forks]');
 }
+if (timings && (preset !== 'forks' || cli.includes('0'))) throw Error('--time-forks requires the forks preset and nonzero stages.');
 
 if (preset === 'leaves' && cli.some(s => Number(s) < 30)) {
   throw Error('Species leaf profiles are available from stage 30.');
@@ -127,8 +131,39 @@ async function comparisonCapture(page, stage, dir, profile, name = 'review') {
   for (const [key,image] of details) await saveData(path.join(dir,key+'.jpg'),image);
 }
 
-try {
-  for (const stage of cli.map(Number)) {
+async function timeForks(page, stages) {
+  await page.goto(new URL('/lab/',url).href);
+  const ids = ['elbow-5113','selected-28','woodland','edge'];
+  const panels = ids.map(id => profile.panels.find(panel => panel.id === id));
+  return page.evaluate(async ({stages,panels,defaults}) => {
+    const [{drawField}, {prepareBark}] = await Promise.all([
+      import('/lab/polylepis-field.mjs'), import('/lab/polylepis-bark.mjs')
+    ]);
+    await prepareBark(Math.max(...stages));
+    const viewport = {width:840,height:620,density:1};
+    const results = [];
+    for (const {id,label,save,...options} of panels) {
+      const series = stages.map(stage => ({stage,canvas:document.createElement('canvas'),samples:[]}));
+      for (let run = 0; run < 7; run++) {
+        for (let index = 0; index < stages.length; index++) {
+          const {stage,canvas,samples} = series[(index+run)%stages.length];
+          const start = performance.now();
+          drawField(canvas,{...defaults,...options,stage},viewport);
+          canvas.getContext('2d').getImageData(0,0,1,1);
+          if (run >= 2) samples.push(Math.round((performance.now()-start)*10)/10);
+        }
+      }
+      results.push({id,label,stages:series.map(({stage,samples}) => {
+        const ordered = [...samples].sort((a,b) => a-b);
+        return {stage,medianMs:ordered[2],samplesMs:samples};
+      })});
+    }
+    return {viewport,browser:navigator.userAgent,results};
+  },{stages,panels,defaults:profile.defaults});
+}
+
+async function captureStages(stages) {
+  for (const stage of stages) {
     const suffix = ['validation', 'forks'].includes(preset) ? '-' + preset : '';
     const subdir = stage === 0 ? '00-baseline' : String(stage).padStart(2,'0') + suffix;
     const dir = path.join(outputRoot,subdir);
@@ -147,5 +182,19 @@ try {
     }
     await page.close();
     console.log(output);
+  }
+}
+
+try {
+  const stages = cli.map(Number);
+  if (timings) {
+    const page = await browser.newPage({viewport:{width:1200,height:900},deviceScaleFactor:1});
+    const result = await timeForks(page, stages);
+    await mkdir(outputRoot,{recursive:true});
+    const output = path.join(outputRoot,'forks-timings.json');
+    await writeFile(output,JSON.stringify(result,null,2)+'\n');
+    console.log(output);
+  } else {
+    await captureStages(stages);
   }
 } finally { await browser.close(); }

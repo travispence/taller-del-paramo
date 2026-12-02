@@ -567,6 +567,8 @@ export function crownLobes(tree, seed, age = .68, exposure = .52, stage = 14) {
   const porous = stage >= 19;
   const lobes = [];
   const fields = stage >= 21 ? scaffoldFields(tree, seed) : null;
+  const crownTop = stage >= 38 ? tree.axes.reduce((top,axis) => axis.dead || axis.bare ? top :
+    Math.max(top,axis.points.at(-1)[1]),0) : 0;
   const voxel = .34, density = new Map();
   const cell = ([x,y,z]) => [Math.floor(x/voxel), Math.floor(y/voxel), Math.floor(z/voxel)].join(',');
   tree.axes.forEach((axis, i) => {
@@ -585,6 +587,9 @@ export function crownLobes(tree, seed, age = .68, exposure = .52, stage = 14) {
     const field = fields?.get(i);
     if (field && vigour < field.sparse*.91 && fieldSpur!=='fan') return;
     const shoulder = stage === 36 && order >= 3 && !fieldSpur ? terminalShoulder(axis, tree.axes[axis.parent]) : null;
+    // Neighboring sprays from one branch keep the branch's own degree of
+    // spread. Some upright renewal shoots remain compact among lateral fans.
+    const fanProfile = stage >= 39 && order >= 3 && !fieldSpur ? random(seed ^ Math.imul(i+1,0x3ca2da93))() : null;
     for (let j=0; j<count; j++) {
       const t = .40 + .59 * (j + rng()*.66) / count;
       const onShoulder = shoulder && j === 0;
@@ -615,8 +620,16 @@ export function crownLobes(tree, seed, age = .68, exposure = .52, stage = 14) {
       // Resolve its orientation from this actual twig in all camera bearings.
       const tail = onShoulder ? shoulder.start : Math.max(.02,t-.28);
       const twig = stage >= 32 ? {direction, near: twigPoint(branch,tail).point} : null;
-      lobes.push({axisIndex:branchIndex, at:attachment*(branch.length-1), centre,r,field,twig,seed: Math.floor(rng()*0x7fffffff), point, shade:0,
-        ...(run && {run})});
+      const upperFan = crownTop > 0 && order >= 3 && !fieldSpur ?
+        Math.max(0,Math.min(1,(point[1]/crownTop-.68)/.25)) : 0;
+      const fanWeight = fanProfile === null ? upperFan : upperFan * (.27 + .73*fanProfile);
+      const lobe = {axisIndex:branchIndex, at:attachment*(branch.length-1), centre,r,field,twig,seed: Math.floor(rng()*0x7fffffff), point, shade:0};
+      if (run) lobe.run = run;
+      if (fanWeight > 0) {
+        lobe.fan = fanWeight;
+        if (fanProfile !== null) lobe.fanTilt = .16 + .34*fanProfile;
+      }
+      lobes.push(lobe);
     }
   });
   for (const lobe of lobes) {
@@ -750,8 +763,7 @@ function shootsAlongRun(lobe) {
   return shoots;
 }
 
-export function crownShoots(lobe) {
-  if (lobe.run) return shootsAlongRun(lobe);
+function crownShell(lobe) {
   const rng = random(lobe.seed);
   const angularPhase = TAU * rng(), longAxis = TAU*rng();
   const cosine = Math.cos(longAxis), sine = Math.sin(longAxis);
@@ -790,12 +802,39 @@ export function crownShoots(lobe) {
   return shoots;
 }
 
+export function crownShoots(lobe) {
+  const shoots = lobe.run ? shootsAlongRun(lobe) : crownShell(lobe);
+  if (!lobe.fan) return shoots;
+  // Distribute a high branch's terminal sprays along its lateral heading.
+  // Use the existing base and cross-crown cover to keep a leafy shoulder.
+  const heading = lobe.run ? diff(lobe.point,lobe.run.points.at(-1)) : lobe.twig.direction;
+  const [hx,,hz] = Math.hypot(heading[0],heading[2]) > .04 ? unit([heading[0],0,heading[2]]) : lobe.field.side;
+  for (const shoot of shoots) {
+    const [x,y,z] = diff(shoot.end,lobe.point);
+    const along = x*hx + z*hz;
+    const spread = along*lobe.fan*.72;
+    const tilt = lobe.fanTilt ?? 0;
+    const compression = tilt && y < 0 ? .20 : .55;
+    const rise = y*(1-lobe.fan*compression) + along*lobe.fan*tilt*Math.sign(heading[1]);
+    shoot.end = add(lobe.point,[x+hx*spread,rise,z+hz*spread]);
+    const stem = diff(shoot.end,shoot.start);
+    shoot.axis = unit(stem);
+    shoot.length = Math.hypot(...stem);
+  }
+  return shoots;
+}
+
+export function crownTileScale(lobe) {
+  const spread = lobe.fan ?? 0;
+  return [(lobe.run ? .79 : 1)*(1-.20*spread),(lobe.run ? 1.22 : 1)*(1+.24*spread)];
+}
+
 function drawCrownLobe(ctx, lobe, options) {
   const {project} = options;
   const p = project(lobe.centre);
   const scale = options.focalSize ? options.focalSize/Math.max(1.1,8.2-p[2]) : options.scale;
   const w = options.viewportWidth || ctx.canvas.clientWidth || ctx.canvas.width, h = options.viewportHeight || ctx.canvas.clientHeight || ctx.canvas.height;
-  const margin = lobe.r*scale*1.6 + (lobe.run?.distance ?? 0)*scale*.5;
+  const margin = lobe.r*scale*(1.6 + (lobe.fan ?? 0)*.6) + (lobe.run?.distance ?? 0)*scale*.5;
   if (p[0]<-margin || p[0]>w+margin || p[1]<-margin || p[1]>h+margin) return;
   const shoots=crownShoots(lobe);
   for (const shoot of shoots) shoot.depth=project(shoot.end)[2];
@@ -803,6 +842,7 @@ function drawCrownLobe(ctx, lobe, options) {
   const broken = options.stage >= 19;
   const tones = broken ? fieldTones : crownTones;
   const close = scale>320 && options.walk===undefined;
+  const [tileWidth,tileHeight] = crownTileScale(lobe);
   // A gap in a near-side sector reveals the actual rachises at inspection
   // distance. Use one stable thinning pattern across all camera bearings.
   let serial = 0;
@@ -811,7 +851,7 @@ function drawCrownLobe(ctx, lobe, options) {
     if (lobe.field && !close) {
       const centre=project(shoot.end), a=project(shoot.start);
       const ang=Math.atan2(centre[1]-a[1],centre[0]-a[0])+Math.PI/2;
-      const w=lobe.r*(.68+.36*ink())*scale*(lobe.run ? .79 : 1), h=w*(.96+.54*ink())*(lobe.run ? 1.22 : 1);
+      const w=lobe.r*(.68+.36*ink())*scale*tileWidth, h=w*(.96+.54*ink())*tileHeight;
       const light = .63*shoot.axis[1] - .48*shoot.axis[0] + .18*shoot.axis[2];
       const shade = Math.round(shoot.tone + light*1.55 - lobe.shade*.65);
       const tile=spurTile(Math.min(8, Math.max(0,shade)), Math.floor(ink()*12));

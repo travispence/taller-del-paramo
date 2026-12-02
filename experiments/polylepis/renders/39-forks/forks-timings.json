@@ -1,0 +1,166 @@
+{
+  "viewport": {
+    "width": 840,
+    "height": 620,
+    "density": 1
+  },
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "results": [
+    {
+      "id": "elbow-5113",
+      "label": "Young elbowed · 5113 · quarter turn",
+      "stages": [
+        {
+          "stage": 37,
+          "medianMs": 54.2,
+          "samplesMs": [
+            46.4,
+            57,
+            58.3,
+            54.2,
+            52.3
+          ]
+        },
+        {
+          "stage": 38,
+          "medianMs": 54,
+          "samplesMs": [
+            57,
+            57.5,
+            54,
+            48.5,
+            53.3
+          ]
+        },
+        {
+          "stage": 39,
+          "medianMs": 50.7,
+          "samplesMs": [
+            50.7,
+            48.2,
+            47.1,
+            55.4,
+            50.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selected-28",
+      "label": "Selected reclining · 28 · front",
+      "stages": [
+        {
+          "stage": 37,
+          "medianMs": 114.9,
+          "samplesMs": [
+            139.2,
+            113,
+            112.8,
+            114.9,
+            130.4
+          ]
+        },
+        {
+          "stage": 38,
+          "medianMs": 118.2,
+          "samplesMs": [
+            118.8,
+            113.1,
+            121.4,
+            118.2,
+            113.1
+          ]
+        },
+        {
+          "stage": 39,
+          "medianMs": 123.1,
+          "samplesMs": [
+            130.2,
+            112.6,
+            121.2,
+            132.3,
+            123.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "woodland",
+      "label": "Woodland · 405879763 · trail entrance",
+      "stages": [
+        {
+          "stage": 37,
+          "medianMs": 777.3,
+          "samplesMs": [
+            701.4,
+            743.4,
+            857,
+            953.3,
+            777.3
+          ]
+        },
+        {
+          "stage": 38,
+          "medianMs": 818.5,
+          "samplesMs": [
+            765.8,
+            824.5,
+            818.5,
+            857.8,
+            691.2
+          ]
+        },
+        {
+          "stage": 39,
+          "medianMs": 727.1,
+          "samplesMs": [
+            711.9,
+            719.6,
+            814.4,
+            780.8,
+            727.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "label": "Woodland edge · 10961 · front",
+      "stages": [
+        {
+          "stage": 37,
+          "medianMs": 662.8,
+          "samplesMs": [
+            838.2,
+            901.7,
+            631.8,
+            576.3,
+            662.8
+          ]
+        },
+        {
+          "stage": 38,
+          "medianMs": 753.1,
+          "samplesMs": [
+            899.4,
+            827.6,
+            753.1,
+            657.4,
+            715.5
+          ]
+        },
+        {
+          "stage": 39,
+          "medianMs": 702,
+          "samplesMs": [
+            891.1,
+            893.3,
+            702,
+            620.7,
+            664.2
+          ]
+        }
+      ]
+    }
+  ]
+}

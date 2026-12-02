@@ -3,7 +3,7 @@ import {random} from '../scripts/plant_lsystem3d.mjs';
 import {fieldTree} from './polylepis-field.mjs';
 import {groveStand, groveCamera, trailNear, ground, track, surfaceNoise} from './polylepis-grove.mjs';
 import {surfaceFrames, tubeRing, mossCover, mossPile, prepareBark, trailBarkSkin} from './polylepis-bark.mjs';
-import {crownLobes, crownShoots, spurTile} from './polylepis-leaves.mjs';
+import {crownLobes, crownShoots, crownTileScale, spurTile} from './polylepis-leaves.mjs';
 
 const tau=2*Math.PI;
 const xyz=p=>p.slice(0,3);
@@ -84,10 +84,12 @@ export function crownMesh(tree, settings, material, distant=false, lobes=crownLo
   const positions=[], indices=[], uvs=[];
   for(const lobe of lobes) {
     const shoots=crownShoots(lobe);
+    const tileScale=lobe.fan ? crownTileScale(lobe) : null;
     for(let i=0;i<shoots.length;i+=distant ? 4 : 1) {
       const shoot=shoots[i];
       const rng=random(shoot.seed), axis=new THREE.Vector3(...shoot.axis);
-      const w=lobe.r*(.68+.36*rng())*(distant ? 1.62 : 1), h=w*(.96+.54*rng());
+      const w=lobe.r*(.68+.36*rng())*(distant ? 1.62 : 1)*(tileScale?.[0] ?? 1);
+      const h=w*(.96+.54*rng())*(tileScale?.[1] ?? 1);
       const light=.63*axis.y-.48*axis.x+.18*axis.z;
       const tone=THREE.MathUtils.clamp(Math.round(shoot.tone+light*1.55-lobe.shade*.65),0,8);
       const u=Math.floor(rng()*12)/12, v=(8-tone)/9;
