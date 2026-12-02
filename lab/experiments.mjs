@@ -37,8 +37,8 @@ export const experiments = [
     "min": 3,
     "max": 35,
     "initial": 13,
-    "explain": "Compare clustering, moisture preference and minimum spacing in a synthetic habitat.",
-    "limits": "Seeded rejection sampling; synthetic habitat, not a calibrated species distribution. Next: use DEM, land cover, field records and spatial indexes.",
+    "explain": "Compare a synthetic wet band with terrain-guided placement around Laguna Toreadora.",
+    "limits": "The synthetic patch uses a painted wet band and screen-space spacing. Toreadora uses a 40 m grid and a heuristic preference for generic growth forms.",
     "application": "Pajonal, wet cushions and woodland patches"
   },
   {
