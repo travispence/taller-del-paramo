@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Notebook · Taller del Páramo</title>
+  <link rel="stylesheet" href="./notebook.css">
+  <script type="module" src="./notebook.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="../../">Taller del Páramo</a>
+      <a href="../">Algorithm laboratory</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="notebook-header">
+      <h1>Field Notebook</h1>
+      <nav class="cases" id="cases" aria-label="Field records"></nav>
+    </div>
+    <noscript><p>The Field Notebook uses JavaScript to open and align the reference images.</p></noscript>
+
+    <article id="record" hidden>
+      <header class="record-header">
+        <div>
+          <h2 id="record-title"></h2>
+          <p id="setting"></p>
+        </div>
+        <fieldset class="view-choice">
+          <legend class="visually-hidden">Comparison view</legend>
+          <label><input type="radio" name="view" value="pair" checked><span>Side by side</span></label>
+          <label><input type="radio" name="view" value="overlay"><span>Overlay</span></label>
+        </fieldset>
+      </header>
+
+      <div class="visual-workbench">
+        <div class="plates" id="plates">
+          <figure id="photo-plate">
+            <div class="plate-heading"><strong>Field photograph</strong></div>
+            <div class="plate-image" id="photo-pane">
+              <img id="photo" alt="">
+              <div class="markers" id="photo-marks" aria-hidden="true"></div>
+              <p class="image-error" hidden>Field photograph unavailable</p>
+            </div>
+            <figcaption><a id="photo-link"></a></figcaption>
+          </figure>
+
+          <figure id="art-plate">
+            <div class="plate-heading"><strong>Generated artwork</strong></div>
+            <div class="plate-image" id="art-pane">
+              <img id="artwork" alt="">
+              <div class="markers" id="art-marks" aria-hidden="true"></div>
+              <p class="image-error" hidden>Generated artwork unavailable</p>
+            </div>
+            <figcaption><a id="art-link"></a></figcaption>
+          </figure>
+
+          <figure id="overlay-plate" hidden>
+            <div class="plate-heading"><strong>Field photograph + generated artwork</strong></div>
+            <div class="plate-image" id="overlay-pane">
+              <img id="overlay-photo" alt="">
+              <img id="overlay-art" alt="">
+              <div class="markers" id="overlay-photo-marks" aria-hidden="true"></div>
+              <div class="markers" id="overlay-art-marks" aria-hidden="true"></div>
+              <p class="image-error" hidden>One or both comparison images are unavailable</p>
+            </div>
+            <figcaption id="overlay-caption"></figcaption>
+          </figure>
+        </div>
+
+        <div class="comparison-tools">
+          <div class="comparison-controls">
+            <label class="show-marks">
+              <input id="marks" type="checkbox"> Show landmarks
+            </label>
+            <div class="slider opacity" id="opacity-control" hidden>
+              <label for="opacity">Artwork opacity</label>
+              <span class="value" id="opacity-value" aria-hidden="true"></span>
+              <input id="opacity" type="range">
+            </div>
+            <button type="button" class="copy" id="copy">Copy comparison link</button>
+            <input type="url" id="share-link" aria-label="Comparison link" readonly hidden>
+          </div>
+          <p class="status" id="status" role="status" hidden></p>
+          <ol id="landmarks" class="key" aria-label="Comparison landmarks" hidden></ol>
+
+          <details id="alignment" hidden>
+            <summary>Adjust artwork alignment</summary>
+            <div class="alignment-sliders">
+              <div class="slider">
+                <label for="x">Horizontal shift</label>
+                <span class="value" id="x-value" aria-hidden="true"></span>
+                <input id="x" type="range">
+              </div>
+              <div class="slider">
+                <label for="y">Vertical shift</label>
+                <span class="value" id="y-value" aria-hidden="true"></span>
+                <input id="y" type="range">
+              </div>
+              <div class="slider">
+                <label for="zoom">Artwork scale</label>
+                <span class="value" id="zoom-value" aria-hidden="true"></span>
+                <input id="zoom" type="range">
+              </div>
+            </div>
+            <button type="button" id="reset">Reset alignment</button>
+          </details>
+        </div>
+      </div>
+
+      <section class="field-notes">
+        <h3>Field notes</h3>
+        <dl class="observations">
+          <div><dt>Recorded</dt><dd id="recorded"></dd></div>
+          <div><dt>Inferred</dt><dd id="inferred"></dd></div>
+          <div><dt>Artistic choices</dt><dd id="artistic"></dd></div>
+          <div><dt>Unknown</dt><dd id="unknown"></dd></div>
+        </dl>
+        <div class="sources">
+          <h3>Sources and related studies</h3>
+          <ul id="source-links"></ul>
+          <p id="credit"></p>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
