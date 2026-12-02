@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { access } from 'node:fs/promises';
 import { records } from './records.mjs';
-import {createRecord,readRecord,samePhoto} from './local/observation.mjs';
+import {createRecord,localAlignment,readRecord,recordLandmarks,samePhoto,withoutArtworkPoints} from './local/observation.mjs';
 import {
-  artworkStorageKey, comparisonFromQuery, comparisonQuery, defaults, landmarkPoint, overlayPlacement,
-  readComparison, selectArtwork
+  artworkStorageKey, comparisonFromQuery, comparisonQuery, contain, defaults, fitSimilarity, landmarkPoint, overlayPlacement,
+  project, readComparison, selectArtwork
 } from './comparison.mjs';
 
 assert.deepEqual(records.map(record => record.id), [
@@ -90,4 +90,55 @@ assert.ok(!samePhoto(comparisonRecord.comparison,localPhoto));
 for (const comparison of [{...localComparison,opacity:101},{...localComparison,mode:'crop'},{...localComparison,width:0}]) {
   assert.throws(() => readRecord(JSON.stringify({...comparisonRecord,comparison})), /invalid/);
 }
+
+// The pixel-space fit remains isotropic for unlike aspect ratios. A fourth
+// landmark omitted from the fit is intentionally wrong by 3–4–5 pixels.
+const photoPortrait = {width:360,height:600,sha256:'c'.repeat(64)};
+const artWide = {width:800,height:200,sha256:'d'.repeat(64),mode:'overlay',opacity:42};
+const expected = {scale:.46,angle:.38,x:5,y:60};
+const anchors = [[20,10],[410,100],[720,130],[600,190]].map((art,i) => {
+  const [x,y] = project(art,expected);
+  return {x:(x + (i === 3 ? 3 : 0))/photoPortrait.width,y:(y + (i === 3 ? 4 : 0))/photoPortrait.height,
+    note:`Point ${i + 1}`,artwork:{x:art[0]/artWide.width,y:art[1]/artWide.height},role:i === 3 ? 'check' : 'fit'};
+});
+const fit = localAlignment(photoPortrait,artWide,anchors);
+assert.equal(fit.status,'ready');
+near(Object.values(fit.transform),Object.values(expected));
+near([fit.fitRms,fit.residuals[3].error],[0,5]);
+assert.equal(fit.fitCount,3);
+assert.equal(fit.checkCount,1);
+const fittedWithCheck = localAlignment(photoPortrait,artWide,anchors.map(point => ({...point,role:'fit'})));
+assert.ok(fittedWithCheck.fitRms > 0 && fittedWithCheck.fitRms < 2.5);
+assert.ok(fittedWithCheck.residuals[3].error < 5);
+assert.equal(localAlignment(photoPortrait,artWide,[anchors[0],anchors[3]]).status,'waiting');
+assert.equal(localAlignment(photoPortrait,artWide,[anchors[0],anchors[0]]).status,'degenerate');
+assert.equal(localAlignment(photoPortrait,artWide,[anchors[0],{...anchors[1],x:anchors[0].x,y:anchors[0].y}]).status,'degenerate');
+assert.equal(fitSimilarity([
+  {artwork:[-1,-1],photo:[1,-1]}, {artwork:[1,-1],photo:[-1,-1]},
+  {artwork:[1,1],photo:[-1,1]}, {artwork:[-1,1],photo:[1,1]},
+]),null);
+assert.deepEqual(contain([360,600],[800,200]),{scale:.45,angle:0,x:0,y:255});
+
+const advanced = createRecord(observation.notes,photoPortrait,anchors,observation.id,artWide);
+assert.deepEqual(readRecord(JSON.stringify(advanced)),advanced);
+assert.deepEqual(advanced.landmark,{x:anchors[0].x,y:anchors[0].y,note:anchors[0].note});
+const singlePaired = createRecord(observation.notes,photoPortrait,[anchors[0]],observation.id,artWide);
+assert.equal(singlePaired.landmarks.length,1);
+assert.deepEqual(recordLandmarks(readRecord(JSON.stringify(singlePaired))),[anchors[0]]);
+const cleared = withoutArtworkPoints(anchors);
+assert.deepEqual(cleared,anchors.map(({artwork,...point}) => point));
+assert.deepEqual(cleared.map(point => point.role),anchors.map(point => point.role));
+assert.throws(() => createRecord({},photoPortrait,anchors,observation.id),/without a reconstruction/);
+assert.throws(() => createRecord({},photoPortrait,[{...anchors[0],role:'ignored'}],observation.id,artWide),/role is invalid/);
+assert.throws(() => createRecord({},photoPortrait,[{...anchors[0],artwork:{x:Infinity,y:.2}}],observation.id,artWide),/invalid reconstruction/);
+
+const inlet = records[0].artworks[0];
+const inletPairs = inlet.landmarks.map(({photo,artwork},i) => ({
+  x:photo[0],y:photo[1],artwork:{x:artwork[0],y:artwork[1]},role:i < 2 ? 'fit' : 'check',
+}));
+const inletFit = localAlignment(localPhoto,localArt,inletPairs);
+assert.equal(inletFit.residuals[2].role,'check');
+const heldOut = inletFit.residuals[2].error;
+assert.equal(heldOut.toFixed(2),'4.60');
+console.log(`Public Taitachugo example: ${heldOut.toFixed(2)} photo px held-out error.`);
 console.log('Curated comparison geometry and links, local v1 record upgrades, exact image matching and comparison metadata passed.');

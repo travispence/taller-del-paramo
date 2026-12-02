@@ -18,7 +18,9 @@
   <main>
     <header class="intake-header">
       <h1>Local observation</h1>
-      <p>Both images stay on your device. Save your notes and landmarks in a JSON record.</p>
+      <p>Selected files stay on your device. Save your notes and landmarks in a JSON record.</p>
+      <a id="example-link" href="?example=inlet" target="_blank" rel="noopener">Try the Taitachugo example in a new tab</a>
+      <p id="example-status" class="notice" role="status" hidden></p>
     </header>
     <noscript><p>Enable JavaScript to open local files and save a record.</p></noscript>
     <fieldset class="intake-layout" id="editor" disabled>
@@ -72,18 +74,30 @@
             <div class="photo-frame">
               <button type="button" id="photo-target" aria-label="Place a landmark on the photo" aria-describedby="landmark-help landmark-position">
                 <img id="image" alt="">
+                <span id="overlay-layer" aria-hidden="true" hidden>
+                  <img id="artwork-overlay" alt="">
+                  <span id="overlay-marks"></span>
+                </span>
                 <span id="photo-marks" aria-hidden="true"></span>
               </button>
             </div>
           </figure>
           <figure id="artwork-frame" hidden>
             <figcaption class="plate-heading">Reconstruction</figcaption>
-            <div class="photo-frame" id="artwork-pane">
-              <img id="artwork-image" alt="Local reconstruction">
+            <div class="photo-frame">
+              <button type="button" id="artwork-target" aria-label="Place the corresponding landmark on the reconstruction" aria-describedby="landmark-help landmark-position" disabled>
+                <img id="artwork-image" alt="">
+                <span id="artwork-marks" aria-hidden="true"></span>
+              </button>
             </div>
           </figure>
         </div>
-        <p id="landmark-help" class="notice" hidden>Tap the photo to place the selected point. Use Enter to place it with the keyboard and the arrow keys to move it.</p>
+        <section id="alignment" aria-labelledby="alignment-heading" hidden>
+          <h2 id="alignment-heading">Landmark alignment</h2>
+          <p class="notice" id="alignment-summary" role="status"></p>
+          <ul id="alignment-errors" class="alignment-errors"></ul>
+        </section>
+        <p id="landmark-help" class="notice" hidden>Place a point on the photo, then mark the same feature on the reconstruction. With an image focused, Enter places the point and arrows move it by 1 source pixel. Hold Shift for 10 pixels.</p>
         <section id="landmark-details" hidden>
           <div class="landmark-picker">
             <div class="field">
@@ -96,6 +110,31 @@
           <div class="field">
             <label for="landmark-note">Landmark note</label>
             <input type="text" id="landmark-note" name="landmark-note" maxlength="240">
+          </div>
+          <div id="landmark-coordinates" hidden>
+            <fieldset class="coordinate-fields">
+              <legend>Field photo · source pixels</legend>
+              <div class="field"><label for="photo-x">X</label><input id="photo-x" name="photo-x" type="number" min="0" step="any"></div>
+              <div class="field"><label for="photo-y">Y</label><input id="photo-y" name="photo-y" type="number" min="0" step="any"></div>
+            </fieldset>
+            <div id="correspondence-controls" hidden>
+              <fieldset class="coordinate-fields">
+                <legend>Reconstruction · source pixels</legend>
+                <div class="field"><label for="artwork-x">X</label><input id="artwork-x" name="artwork-x" type="number" min="0" step="any"></div>
+                <div class="field"><label for="artwork-y">Y</label><input id="artwork-y" name="artwork-y" type="number" min="0" step="any"></div>
+              </fieldset>
+              <div class="field">
+                <label for="landmark-role">Role in alignment</label>
+                <select id="landmark-role" name="landmark-role">
+                  <option value="fit">Fit point</option>
+                  <option value="check">Check point</option>
+                </select>
+              </div>
+              <div class="local-actions">
+                <button type="button" id="edit-artwork-point" hidden>Mark reconstruction</button>
+                <button type="button" id="clear-artwork-point" hidden>Clear reconstruction point</button>
+              </div>
+            </div>
           </div>
           <button id="clear-landmark" type="button">Remove selected landmark</button>
         </section>

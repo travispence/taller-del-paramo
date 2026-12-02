@@ -51,7 +51,7 @@ export function contain(frame, image) {
   };
 }
 
-function imagePoint([x, y], [width, height]) {
+export function imagePoint([x, y], [width, height]) {
   return [x * width, y * height];
 }
 
@@ -69,23 +69,42 @@ export function landmarkPoint(landmark, key, record, placement) {
   return project(imagePoint(landmark[key], record[key === 'photo' ? 'reference' : 'artwork'].size), placement);
 }
 
-function alignPair(record) {
-  const { reference, artwork, landmarks } = record;
-  const [first, second] = landmarks;
-  const photoStart = imagePoint(first.photo, reference.size);
-  const photoEnd = imagePoint(second.photo, reference.size);
-  const artStart = imagePoint(first.artwork, artwork.size);
-  const artEnd = imagePoint(second.artwork, artwork.size);
-  const photoDelta = [photoEnd[0] - photoStart[0], photoEnd[1] - photoStart[1]];
-  const artDelta = [artEnd[0] - artStart[0], artEnd[1] - artStart[1]];
-  const fitted = {
-    scale: Math.hypot(...photoDelta) / Math.hypot(...artDelta),
-    angle: Math.atan2(photoDelta[1], photoDelta[0]) - Math.atan2(artDelta[1], artDelta[0]),
-    x: 0,
-    y: 0
-  };
-  const [artX, artY] = project(artStart, fitted);
-  return { ...fitted, x: photoStart[0] - artX, y: photoStart[1] - artY };
+// In 2D an orientation-preserving similarity is multiplication by a
+// complex coefficient followed by translation. Centering the pairs removes
+// translation from the least-squares solve for that coefficient.
+export function fitSimilarity(pairs) {
+  if (pairs.length < 2) return null;
+  const artworkMean = [0, 0], photoMean = [0, 0];
+  for (const {artwork, photo} of pairs) {
+    artworkMean[0] += artwork[0] / pairs.length;
+    artworkMean[1] += artwork[1] / pairs.length;
+    photoMean[0] += photo[0] / pairs.length;
+    photoMean[1] += photo[1] / pairs.length;
+  }
+  let real = 0, imaginary = 0, artworkSpread = 0, photoSpread = 0;
+  for (const {artwork, photo} of pairs) {
+    const u = artwork[0] - artworkMean[0], v = artwork[1] - artworkMean[1];
+    const x = photo[0] - photoMean[0], y = photo[1] - photoMean[1];
+    artworkSpread += u * u + v * v;
+    photoSpread += x * x + y * y;
+    real += u * x + v * y;
+    imaginary += u * y - v * x;
+  }
+  const covariance = Math.hypot(real, imaginary);
+  if (artworkSpread < 1e-12 || photoSpread < 1e-12 ||
+      covariance <= Number.EPSILON * Math.sqrt(artworkSpread * photoSpread)) return null;
+  const scale = covariance / artworkSpread, angle = Math.atan2(imaginary, real);
+  if (!Number.isFinite(scale) || !(scale > 0) || !Number.isFinite(angle)) return null;
+  const [x, y] = project(artworkMean, {scale, angle, x: 0, y: 0});
+  return {scale, angle, x: photoMean[0] - x, y: photoMean[1] - y};
+}
+
+function alignPair({reference, artwork, landmarks}) {
+  const pairs = landmarks.slice(0, 2).map(point => ({
+    artwork: imagePoint(point.artwork, artwork.size),
+    photo: imagePoint(point.photo, reference.size)
+  }));
+  return fitSimilarity(pairs) ?? contain(reference.size, artwork.size);
 }
 
 export function overlayPlacement(record, state) {

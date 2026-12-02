@@ -24,6 +24,13 @@ function imageReference(image, label) {
   return {width:image.width,height:image.height,sha256:image.sha256};
 }
 
+function position(point, label) {
+  if (!object(point) || ![point.x,point.y].every(value => Number.isFinite(value) && value >= 0 && value <= 1)) {
+    throw new Error(`The record has an invalid ${label} landmark.`);
+  }
+  return {x:point.x,y:point.y};
+}
+
 export function recordLandmarks(record) {
   return record.landmarks ?? (record.landmark ? [record.landmark] : []);
 }
@@ -45,13 +52,21 @@ export function createRecord(source = {}, photo = null, inputLandmarks = null, i
   const points = Array.isArray(inputLandmarks) ? inputLandmarks : inputLandmarks === null ? [] : [inputLandmarks];
   if (points.length > maxLandmarks) throw new Error('The record contains too many landmarks.');
   const landmarks = points.map(landmark => {
-    if (!photo || !object(landmark) || ![landmark.x,landmark.y].every(n => Number.isFinite(n) && n >= 0 && n <= 1)) {
-      throw new Error('The record has an invalid photo landmark.');
+    if (!photo) throw new Error('The record has a landmark without a photo.');
+    const point = {...position(landmark,'photo'),note:optionalText(landmark.note,240)};
+    if (Object.hasOwn(landmark,'artwork')) {
+      if (!comparison) throw new Error('The record has a landmark without a reconstruction.');
+      point.artwork = position(landmark.artwork,'reconstruction');
     }
-    return {x:landmark.x,y:landmark.y,note:optionalText(landmark.note,240)};
+    if (Object.hasOwn(landmark,'role')) {
+      if (landmark.role !== 'fit' && landmark.role !== 'check') throw new Error('The landmark role is invalid.');
+      point.role = landmark.role;
+    }
+    return point;
   });
-  const record = {kind,version,id,notes,photo,landmark:landmarks[0] ?? null};
-  if (landmarks.length > 1) record.landmarks = landmarks;
+  const first = landmarks[0];
+  const record = {kind,version,id,notes,photo,landmark:first ? {x:first.x,y:first.y,note:first.note} : null};
+  if (landmarks.length > 1 || landmarks.some(point => point.artwork || point.role)) record.landmarks = landmarks;
   if (comparison !== null) {
     const reference = imageReference(comparison,'reconstruction');
     const {mode,opacity} = comparison;
@@ -79,6 +94,32 @@ export function samePhoto(a,b) {
 }
 
 export function normalizePosition(x,y) {
-  const clamp = n => Math.round(Math.min(1,Math.max(0,n))*10000)/10000;
+  const clamp = n => Math.round(Math.min(1,Math.max(0,n))*1e10)/1e10;
   return {x:clamp(x),y:clamp(y)};
+}
+import {fitSimilarity, imagePoint, project} from '../comparison.mjs';
+
+
+export function withoutArtworkPoints(points) {
+  return points.map(({artwork, ...point}) => point);
+}
+
+export function localAlignment(photo, artwork, landmarks) {
+  if (!photo || !artwork) return null;
+  const pairs = landmarks.flatMap((point,index) => point.artwork ? [{
+    index, role:point.role ?? 'fit',
+    photo:imagePoint([point.x,point.y],[photo.width,photo.height]),
+    artwork:imagePoint([point.artwork.x,point.artwork.y],[artwork.width,artwork.height]),
+  }] : []);
+  const anchors = pairs.filter(pair => pair.role === 'fit');
+  const transform = fitSimilarity(anchors);
+  const status = transform ? 'ready' : anchors.length < 2 ? 'waiting' : 'degenerate';
+  const residuals = transform ? pairs.map(pair => {
+    const projected = project(pair.artwork,transform);
+    const error = Math.hypot(...pair.photo.map((value,axis) => value - projected[axis]));
+    return {...pair,projected,error};
+  }) : [];
+  const fit = residuals.filter(pair => pair.role === 'fit');
+  return {status,transform,fitCount:anchors.length,checkCount:pairs.length - anchors.length,residuals,
+    fitRms:fit.length ? Math.sqrt(fit.reduce((sum,pair) => sum + pair.error * pair.error,0)/fit.length) : null};
 }
