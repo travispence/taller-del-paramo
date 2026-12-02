@@ -4,7 +4,7 @@ Baseline inspected on December 2, 2026 at Taller `d2ae68f` and Cajas Expedition 
 
 The [catalog](../../examples/catalog.js) contains **136 entries**: **98 plant illustrations and variants**, including **21 regrowable 3D plants**, **15 dedicated insect SVG clips**, and **23 other studies**, including **13 seeded scene entries**. The catalog marks 39 entries as animated. Seventeen entries link to 14 distinct bundled reference images. The teal and bear encounters are standalone viewers outside this count. The [algorithm catalog](../experiments.mjs) has **19 Canvas studies**. The illustrated Polylepis workshop, forest and crossing are separate experiments. The [original review and stage log](../../experiments/polylepis/iteration-log.md) record the selection of stage 34.
 
-**December 2 review.** The plant community rows include the [Toreadora extension](../community-study.md). The [research record](manager.md) tracks the field reconstructions, stage 37 woodland trial, Puya distance exports, teal landing and rejected trail collider since the baseline inventory.
+The inventory tables below retain their baseline revisions. The [published wave index](https://travispence.github.io/taller-del-paramo/lab/research/) opens the current studies. The [research record](manager.md#continuation) explains what the comparisons established.
 
 ## Asset maturity scale
 
@@ -21,6 +21,18 @@ The [catalog](../../examples/catalog.js) contains **136 entries**: **98 plant il
 | 8 | Validation in a particular downstream implementation and revision. |
 
 Scores apply to a named artifact and revision. A teaching study can fulfill its purpose at level 2. An export, a scientific reference and a game screenshot each establish different facts. The long-term review rubric belongs with a wave's rendered evidence. This snapshot records observed capabilities and unresolved questions without assigning numerical resemblance grades to unreviewed images.
+
+### Continuation review
+
+| Artifact | Maturity and inspected evidence |
+| --- | --- |
+| Portable observation and alignment editor · `0338753`, `60e0ff4` | Level 3 workshop tool. Named pairs survive a browser-to-phone JSON round trip. The registered Taitachugo example leaves a 4.60 px error on its independent reed point. [Method](../field-notebook/README.md) |
+| Polylepis stage 39 and compact tucshi shoots · `ee5e11e`, `23d4668` | Level 4 visual studies. Matched and held-out Polylepis views preserve the main openings. Two tucshi specimens have denser shoot tips, while their whole crowns still look open. [Polylepis](../../experiments/polylepis/upper-crown.md) · [Tucshi](../../experiments/gynoxys/README.md) |
+| Shared boulder surface · `d41adc1`, `d6252a6` | Level 7 export candidate. The pinned Cajas loader and sampled walking contacts were tested. One of two Ruta 1 placements passes the seating check. A full playable placement remains open. [Terrain and contact](../../experiments/rock-handoff/README.md#two-uneven-ruta-1-placements) |
+| Toreadora mapped streams · `ecf3ed6` | Level 2 terrain study. West and northwest inputs give contrasting results on a single raw D8 routing surface. [Input provenance and station comparisons](../drainage/study.md#compare-two-mapped-reaches) |
+| Taitachugo reed distribution · `ad18ece` | Level 4 reconstruction. The fitted arrangement captures 11 of 12 clear image sections but doubles the longest clear-water gap. [Transect](../inlet/transect-study.md) |
+| Three swimming Andean teal · `c22dd41` | Level 6 in a modeled shoreline scene. Two deterministic replays compare interactions and clearance, with a steering-off control. [Modeled distances](../../examples/wildlife/andean-teal/README.md#shoreline-group-study) |
+| Puya detail switching · `5a15141` | Level 7 export candidate. Measured in a representative Taller grove with three flowering individuals, two camera paths and three selection rules. [Render budget and visible transitions](../../experiments/puya/README.md#woodland-transition-replay) |
 
 ## Algorithm studies
 
