@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Taitachugo inlet · Taller del Páramo</title>
+  <link rel="stylesheet" href="./study.css">
+  <script type="module" src="./ui.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <nav aria-label="Taller del Páramo">
+      <a href="../../">Taller del Páramo</a>
+      <a href="../">Algorithm lab</a>
+      <a href="../field-notebook/?case=taitachugo-inlet">Field notebook</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Taitachugo inlet</h1>
+    <p class="lead">Compare the field photo with two reconstructions from the same viewpoint.</p>
+    <form id="settings">
+      <figure>
+        <fieldset class="modes">
+          <legend class="visually-hidden">Compare views</legend>
+          <label><input type="radio" name="view" value="fitted" checked><span>Reference-fitted</span></label>
+          <label><input type="radio" name="view" value="photo"><span>Field photo</span></label>
+          <label><input type="radio" name="view" value="seeded"><span>Seeded inlet</span></label>
+        </fieldset>
+        <div class="frame">
+          <canvas id="scene" width="960" height="540" role="img" aria-describedby="frame-caption"
+            aria-label="Reconstruction of the inlet from the field photograph">The photo and landmark descriptions are available below.</canvas>
+          <img id="photo" src="../../examples/photo-scenes/taitachugo-inlet/reference.webp" width="960" height="540" alt="Taitachugo inlet with a dark left bank, an overlapping right point, a lone rock, distant mountains and reeds in the foreground." hidden>
+          <canvas id="photo-marks" width="960" height="540" aria-hidden="true" hidden></canvas>
+        </div>
+        <figcaption id="frame-caption">The baseline fit registers six landmarks at the same 16:9 framing as the field photo. Distances and elevations use synthetic units.</figcaption>
+      </figure>
+      <section class="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">Scene controls</h2>
+        <div class="control-row">
+          <label for="seed">Seeded variation</label>
+          <div class="seed-row">
+            <input type="number" id="seed" name="seed" min="0" max="999999" step="1" value="4477" required>
+            <button type="button" id="new-seed">New seed</button>
+          </div>
+        </div>
+        <div class="control-row">
+          <label class="slider-label" for="stage">Water level <output id="stage-value" for="stage">0.00</output></label>
+          <input type="range" id="stage" name="stage" min="-.28" max=".28" step=".01" value="0" aria-describedby="stage-description">
+          <span id="stage-description" class="hint">Synthetic height above or below the fitted waterline.</span>
+        </div>
+        <fieldset class="layers">
+          <legend>Teaching layers</legend>
+          <label><input type="checkbox" name="layer" value="landmarks"><span>Landmarks</span></label>
+          <label><input type="checkbox" name="layer" value="habitat"><span>Habitat bands</span></label>
+          <label><input type="checkbox" name="layer" value="flow"><span>Flow hypothesis</span></label>
+        </fieldset>
+        <ul id="habitat-key" class="habitat-key" aria-label="Habitat band key" hidden>
+          <li><i class="open-water"></i>Open water</li>
+          <li><i class="reed"></i>Reed zone</li>
+          <li><i class="margin"></i>Wet margin</li>
+          <li><i class="tussock"></i>Tussock zone</li>
+        </ul>
+        <p id="stats" class="hint"></p>
+        <details>
+          <summary>Save and restore a scene</summary>
+          <div class="downloads">
+            <button type="button" id="image-download">Download PNG</button>
+            <button type="button" id="preset-download">Download preset</button>
+            <label for="preset-upload">Load a version 1 preset</label>
+            <input type="file" id="preset-upload" accept=".json,application/json">
+            <a href="./preset-v1.json" download>Get example preset</a>
+          </div>
+          <p role="status" id="preset-status"></p>
+        </details>
+      </section>
+    </form>
+    <noscript><p><a href="../../examples/photo-scenes/taitachugo-inlet/reference.webp">Open the field photograph</a> to compare the landmarks below.</p></noscript>
+    <div class="field-notes">
+      <section aria-labelledby="read-title">
+        <h2 id="read-title">Read the scene</h2>
+        <ol class="marks">
+          <li><strong>Left bank point</strong> ends below the descending slope.</li>
+          <li><strong>Far opening</strong> leaves a strip of water between the banks.</li>
+          <li><strong>Right bank point</strong> overlaps the mouth of the inlet.</li>
+          <li><strong>Exposed rock</strong> sits in water just off the right point.</li>
+          <li><strong>Reed fringe</strong> breaks the foreground waterline.</li>
+          <li><strong>Backdrop summit</strong> rises to the right of the opening.</li>
+        </ol>
+      </section>
+      <section aria-labelledby="exercise-title">
+        <h2 id="exercise-title">Try in the lab</h2>
+        <ol>
+          <li>Turn on Landmarks and flip between the photo and the fitted scene at water level 0.</li>
+          <li>Turn on Habitat bands and lower the waterline. Look for quiet pockets where old reed roots stand above water.</li>
+          <li>Turn on Flow hypothesis and try two seeds. Follow the arrows around the rock and toward the far opening.</li>
+        </ol>
+        <p>Travis Pence photographed the reedy inlet of Laguna Taitachugo–Mamamag. The single view supports visual relationships. The study uses an authored bed slope, a shared camera and broad plant forms.</p>
+        <p><a href="../../examples/photo-scenes/taitachugo-inlet/master.svg">Open the original traced artwork</a></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

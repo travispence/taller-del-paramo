@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "mode": "seeded",
+  "seed": 4477,
+  "stage": 0,
+  "layers": ["landmarks", "habitat", "flow"]
+}
