@@ -99,10 +99,15 @@ staticFile('/examples/dem-scenes/cajas/terrain.json', 'application/json');
 staticFile(`${bearPath}/encounter.js`, js);
 route(`${bearPath}/`, `${bearPath.slice(1)}/index.html`, html);
 route(`${tealPath}/`, `${tealPath.slice(1)}/index.html`, html);
-for (const module of ['preview', 'preview-water', 'landing', 'read-model']) {
+for (const module of ['preview', 'preview-water', 'landing', 'read-model', 'group', 'group-scene']) {
   staticFile(`${tealPath}/${module}.js`, js);
 }
 staticFile(`${tealPath}/preview.css`, css);
+staticFile(`${tealPath}/group.html`, html);
+staticFile(`${tealPath}/group.css`, css);
+staticFile(`${tealPath}/group-motion.mjs`, js);
+staticFile(`${tealPath}/group-poster.webp`, researchTypes.webp);
+staticFile(`${tealPath}/group-sequence.webp`, researchTypes.webp);
 staticFile(`${tealPath}/landing-study.webp`, 'image/webp');
 staticFile(`${tealPath}/andean-teal.glb`, 'model/gltf-binary');
 
