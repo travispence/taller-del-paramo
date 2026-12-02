@@ -1,5 +1,5 @@
 import * as THREE from '../../vendor/three/three.module.js';
-import {generateRockGeometry, growRockSurface, ROCK_DEFAULTS, rockColors, rockGeometryMatches, SHARED_ROCK_SUPPORT} from './rock.mjs';
+import {generateRockGeometry, growRockSurface, ROCK_DEFAULTS, ROCK_SURFACES, ROCK_SURFACE_DEFAULTS, ROCK_SHAPES, rockColors, rockGeometryMatches, SHARED_ROCK_SUPPORT} from './rock.mjs';
 import {encodeRockGLB} from './export.mjs';
 
 const byId = id => document.getElementById(id);
@@ -9,7 +9,8 @@ const message = byId('viewer-message');
 const download = byId('download');
 const stages = Array.from(document.querySelectorAll('[name="view"]'));
 const plates = Array.from(document.querySelectorAll('.plate'));
-const percentKeys = ['rounding', 'jointDepth', 'dampness', 'exposure'];
+const textureKeys = ['lichenSize', 'mossSize', 'lichenCover', 'mossCover'];
+const percentKeys = ['rounding', 'jointDepth', 'dampness', 'exposure', ...textureKeys];
 const resolutionChoices = {
   '': [[24, '24 · coarse'], [48, '48 · medium'], [64, '64 · fine'], [80, '80 · extra fine']],
   [SHARED_ROCK_SUPPORT.mode]: [[SHARED_ROCK_SUPPORT.coarse, '24 · coarse'], [SHARED_ROCK_SUPPORT.fine, '48 · fine surface']],
@@ -23,7 +24,7 @@ const defaultCamera = {azimuth: 40, elevation: 17};
 const views = {
   compare: ['Bare rock', 'The two panels share the same 3D geometry, light and camera.'],
   bare: ['Bare rock', 'Mineral tones and color changes along the weathered joints.'],
-  surface: ['Lichen and moss', 'Thin pale and ochre crusts mix with darker green mats.'],
+  surface: ['Lichen and moss', 'Seeded lichen colonies and moss cushions are painted onto the same stone mesh.'],
 };
 const masks = {
   shape: ['Unpainted shape', 'Planes, joints and rounded edges under a single neutral material.'],
@@ -43,8 +44,18 @@ function queryNumber(key, min, max, fallback) {
   const value = Number(raw);
   return raw && Number.isFinite(value) && value >= min && value <= max ? value : fallback;
 }
+const requestedShape = locationSettings.get('shape');
+const shape = Object.hasOwn(ROCK_SHAPES, requestedShape) ? requestedShape : 'boulder';
+const defaults = ROCK_SHAPES[shape];
 const state = {
   ...ROCK_DEFAULTS,
+  ...ROCK_SURFACE_DEFAULTS,
+  shape,
+  size: queryNumber('size', .08, 16, defaults.size ?? 2.2),
+  rounding: defaults.rounding ?? ROCK_DEFAULTS.rounding,
+  jointDepth: defaults.jointDepth ?? ROCK_DEFAULTS.jointDepth,
+  surfaceStyle: Object.hasOwn(ROCK_SURFACES, locationSettings.get('surfaceStyle'))
+    ? locationSettings.get('surfaceStyle') : defaults.paint ?? (locationSettings.size ? 'legacy' : 'silver-mosaic'),
   ...defaultCamera,
   seed: Math.round(queryNumber('seed', 0, 4294967295, ROCK_DEFAULTS.seed)),
   azimuth: Math.round(queryNumber('azimuth', 0, 360, defaultCamera.azimuth)),
@@ -106,6 +117,8 @@ function createGraphics() {
   return {renderer, pose, scene, mesh, matte, flat, shadows, width: 0, height: 0};
 }
 
+byId('rock-shape').replaceChildren(...Object.entries(ROCK_SHAPES).map(([id, {label}]) => new Option(label,id)));
+
 function updateOrbitControls() {
   for (const key of ['azimuth', 'elevation']) {
     byId(key).value = state[key];
@@ -113,7 +126,12 @@ function updateOrbitControls() {
   }
 }
 
+byId('surfaceStyle').replaceChildren(...Object.entries(ROCK_SURFACES).map(([id, {label}]) => new Option(label,id)));
+
 function updateRecipeControls() {
+  byId('surfaceStyle').value = state.surfaceStyle;
+  byId('surface-note').textContent = ROCK_SURFACES[state.surfaceStyle].note;
+  byId('texture-controls').disabled = state.surfaceStyle === 'legacy';
   byId('seed').value = state.seed;
   byId('resolution').value = state.resolution;
   const matching = Object.entries(presets).find(([, recipe]) => (
@@ -127,6 +145,10 @@ function updateRecipeControls() {
 }
 
 function updateShapeControls() {
+  byId('rock-shape').value = state.shape;
+  byId('shape-note').textContent = ROCK_SHAPES[state.shape].note;
+  byId('size-control').hidden = state.shape === 'boulder';
+  byId('rock-size').value = state.size;
   byId('support').checked = Boolean(state.support);
   byId('resolution').replaceChildren(...resolutionChoices[state.support].map(([resolution, text]) => new Option(text, resolution)));
   byId('resolution').value = state.resolution;
@@ -159,11 +181,15 @@ function updateView() {
 
 function storeRecipe() {
   const query = new URLSearchParams();
-  for (const key of ['seed', 'resolution', ...percentKeys, 'azimuth', 'elevation', 'view', 'mask']) {
+  for (const key of ['seed', 'resolution', 'surfaceStyle', ...percentKeys, 'azimuth', 'elevation', 'view', 'mask']) {
     const value = percentKeys.includes(key) ? Math.round(state[key] * 100) : state[key];
     query.set(key, value);
   }
   if (state.support) query.set('support', state.support);
+  if (state.shape !== 'boulder') {
+    query.set('shape', state.shape);
+    query.set('size', state.size);
+  }
   history.replaceState(null, '', `?${query}`);
 }
 
@@ -203,16 +229,35 @@ function draw() {
     (bounds.min[0] + bounds.max[0]) / 2, bounds.max[1] * 0.49, (bounds.min[2] + bounds.max[2]) / 2,
   );
   const yaw = THREE.MathUtils.degToRad(state.azimuth), pitch = THREE.MathUtils.degToRad(state.elevation);
-  pose.position.set(center.x + 7 * Math.sin(yaw) * Math.cos(pitch), center.y + 7 * Math.sin(pitch), center.z + 7 * Math.cos(yaw) * Math.cos(pitch));
+  const framing = rock.geometry.params.shape ? rock.geometry.params.size / 2.2 : 1;
+  pose.near = .1 * framing;
+  pose.far = 24 * framing;
+  const distance = 7 * framing;
+  pose.position.set(center.x + distance * Math.sin(yaw) * Math.cos(pitch), center.y + distance * Math.sin(pitch), center.z + distance * Math.cos(yaw) * Math.cos(pitch));
   pose.lookAt(center);
+  let halfWidth = 0, halfHeight = 0;
+  if (rock.geometry.params.shape) {
+    pose.updateMatrixWorld();
+    const corner = new THREE.Vector3();
+    for (const x of [bounds.min[0],bounds.max[0]]) for (const y of [bounds.min[1],bounds.max[1]]) {
+      for (const z of [bounds.min[2],bounds.max[2]]) {
+        corner.set(x,y,z).applyMatrix4(pose.matrixWorldInverse);
+        halfWidth = Math.max(halfWidth,Math.abs(corner.x));
+        halfHeight = Math.max(halfHeight,Math.abs(corner.y));
+      }
+    }
+  }
   for (const [i, mode] of modes.entries()) {
     const plate = plates[i].getBoundingClientRect();
     const x = Math.round(plate.left - rect.left);
     const y = Math.round(rect.bottom - plate.bottom);
     const w = Math.round(plate.width), h = Math.round(plate.height);
     const aspect = w / h;
-    const span = Math.max(compare && !stacked ? 1.05 : 1.23, 1.42 / aspect);
-    const downwardSpace = stacked ? 0.115 : 0;
+    const downwardSpace = stacked ? 0.115 * framing : 0;
+    const span = Math.max(
+      Math.max(compare && !stacked ? 1.05 : 1.23, 1.42 / aspect) * framing,
+      1.08*halfHeight + downwardSpace, 1.08*halfWidth/aspect,
+    );
     pose.left = -span * aspect;
     pose.right = span * aspect;
     pose.top = span + downwardSpace;
@@ -245,11 +290,13 @@ function applyBuild({id, geometry, ecology}) {
       };
       const {min, max} = geometry.contact;
       const centerX = (min[0] + max[0]) / 2, centerZ = (min[1] + max[1]) / 2;
+      const l = geometry.params.shape ? geometry.params.size / 2.2 : 1;
       for (const [i, shadow] of graphics.shadows.entries()) {
         const spread = i === 0 ? 1.75 : 1.25;
-        const skirt = i === 0 ? 0.52 : 0.28;
-        shadow.position.x = centerX + (i === 0 ? 0.08 : 0);
-        shadow.position.z = centerZ + (i === 0 ? -0.04 : 0);
+        const skirt = (i === 0 ? 0.52 : 0.28) * l;
+        shadow.position.x = centerX + (i === 0 ? 0.08 : 0) * l;
+        shadow.position.z = centerZ + (i === 0 ? -0.04 : 0) * l;
+        shadow.position.y = (-.002+i*.001)*l;
         shadow.scale.set((max[0] - min[0]) * spread + skirt, (max[1] - min[1]) * spread + skirt, 1);
       }
     } else {
@@ -263,7 +310,8 @@ function applyBuild({id, geometry, ecology}) {
   }
   const count = integer.format(geometry.indices.length / 3);
   const support = geometry.params.support ? ' · Shared support' : '';
-  byId('mesh-stats').value = `Seed ${state.seed} · ${count} triangles${support}`;
+  const size = geometry.params.size ? ` · ${geometry.params.size} m` : '';
+  byId('mesh-stats').value = `Seed ${state.seed} · ${count} triangles${size}${support}`;
   download.disabled = false;
   viewer.removeAttribute('aria-busy');
   if (graphics) message.hidden = true;
@@ -276,6 +324,10 @@ function requestBuild() {
   const id = buildVersion;
   const params = Object.fromEntries(Object.keys(ROCK_DEFAULTS).map(key => [key, state[key]]));
   params.support = state.support;
+  params.surfaceStyle = state.surfaceStyle;
+  params.shape = state.shape;
+  if (state.shape !== 'boulder') params.size = state.size;
+  for (const key of textureKeys) params[key] = state[key];
   if (worker) {
     worker.postMessage({id, params});
     return;
@@ -321,6 +373,29 @@ byId('habitat').addEventListener('change', event => {
     return;
   }
   Object.assign(state, presets[event.target.value]);
+  updateRecipeControls();
+  storeRecipe();
+  queueBuild();
+});
+byId('rock-shape').addEventListener('change', event => {
+  state.shape = event.target.value;
+  const next = ROCK_SHAPES[state.shape];
+  state.size = next.size ?? 2.2;
+  state.rounding = next.rounding ?? ROCK_DEFAULTS.rounding;
+  state.jointDepth = next.jointDepth ?? ROCK_DEFAULTS.jointDepth;
+  updateShapeControls();
+  updateRecipeControls();
+  storeRecipe();
+  queueBuild();
+});
+byId('rock-size').addEventListener('change', event => {
+  if (Number.isFinite(event.target.valueAsNumber)) state.size = clamp(event.target.valueAsNumber, .08, 16);
+  event.target.value = state.size;
+  storeRecipe();
+  queueBuild();
+});
+byId('surfaceStyle').addEventListener('change', event => {
+  state.surfaceStyle = event.target.value;
   updateRecipeControls();
   storeRecipe();
   queueBuild();
@@ -396,8 +471,10 @@ download.addEventListener('click', () => {
   const url = URL.createObjectURL(new Blob([bytes], {type: 'model/gltf-binary'}));
   const anchor = document.createElement('a');
   anchor.href = url;
-  const shape = state.support ? `-shared-${state.resolution}` : '';
-  anchor.download = `cajas-boulder-${state.seed}${shape}-${mode}.glb`;
+  const tier = state.support ? `-shared-${state.resolution}` : '';
+  const form = state.shape === 'boulder' ? 'boulder' : `${state.shape}-${state.size}m`;
+  const paint = mode==='surface' && state.surfaceStyle!=='legacy' ? `-${state.surfaceStyle}` : '';
+  anchor.download = `cajas-${form}-${state.seed}${tier}${paint}-${mode}.glb`;
   document.body.append(anchor);
   anchor.click();
   anchor.remove();
