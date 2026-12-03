@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="photos/steps.webp">
+<title>Stream reaches · Taller del Páramo</title>
+<link rel="stylesheet" href="reaches.css">
+<header><span>Taller del Páramo</span><span>Cajas field studies</span></header>
+<main>
+<h1>Streams &amp; cascades</h1>
+<div class="workspace">
+<section class="stage" aria-label="Interactive stream scene">
+<div class="viewport"><canvas id="scene" aria-label="Three-dimensional stream reach. Drag to rotate or use the view buttons."></canvas><p id="status">Preparing the stream scene…</p></div>
+<div class="tools"><div role="group" aria-label="Camera view"><button id="bankView">Bank view</button><button id="above">From above</button></div><div role="group" aria-label="Zoom"><button id="closer" aria-label="Zoom in">+</button><button id="farther" aria-label="Zoom out">−</button></div><button id="motion">Pause water</button></div>
+</section>
+<aside aria-label="Reach controls">
+<label class="small" for="reach">Channel form</label>
+<select id="reach"><option value="steps">Boulder staircase</option><option value="shelf">Bedrock curtain</option><option value="meadow">Meadow meander</option><option value="run">Mossy slab run</option></select>
+<p id="note"></p>
+<label class="bank-rocks"><input type="checkbox" id="bankRocks" checked> Llaviucu bank boulders</label>
+<div class="setting"><label for="bank">Bank relief</label><output id="bankOut" for="bank"></output><input id="bank" type="range" min="0" max="6" step=".1"></div>
+<div class="setting"><label for="fall">Fall over 32 m</label><output id="fallOut" for="fall"></output><input id="fall" type="range" min="0" max="12" step=".1"></div>
+<div class="setting"><label for="ledge">Fall at ledges</label><output id="stepsOut" for="ledge"></output><input id="ledge" type="range" min="0" max="100" step="1"></div>
+<figure class="profile"><figcaption>Channel profile <span>UPSTREAM → DOWNSTREAM</span></figcaption>
+<svg viewBox="0 0 320 68" role="img" aria-label="Longitudinal elevation profile over 32 metres"><path id="fill"></path><path id="line"></path></svg></figure>
+<button id="reset">Restore reach settings</button>
+</aside>
+</div>
+<section class="references"><h2>Field references</h2><div id="photos"></div></section>
+<details><summary>Study notes and sources</summary>
+<p>The Toreadora study compared downhill routing on a 40 m grid with two mapped streams. Its western trace came within one grid cell at 50 of 55 stations, its northwest trace at 6 of 33. The earlier Ravine cascade study animated a fixed composition.</p>
+<p>These four synthetic reaches explore the smaller forms visible in the field photographs. The controls set the height of the banks, the total descent over a 32 m baseline, and the fraction of that descent concentrated at ledges. Taller’s cobble, moraine, jointed crag and tuff forms share the banks with its Puya, Gaultheria and Eryngium models and procedural tussocks. Placement and dimensions are illustrative. Foam follows local slope, impact zones and boulder wakes. Flow rate and erosion are outside the model.</p>
+<p>The field photographs are visual references supplied for this study. None has been registered to either mapped Toreadora reach.</p>
+<p><a href="https://github.com/travispence/taller-del-paramo/blob/main/lab/drainage/study.md">Toreadora drainage study</a> · <a href="https://github.com/travispence/taller-del-paramo/tree/main/examples/ravine-cascade">Ravine cascade artwork</a> · <a href="https://github.com/travispence/cajas-expedition/blob/main/experiments/flight/js/field-landscape.js">Cajas stream renderer</a></p>
+</details>
+</main>
+<dialog id="lightbox"><form method="dialog"><button autofocus>Close photo</button></form><img id="large" alt=""><p id="caption"></p></dialog>
+<script type="module" src="viewer.mjs"></script>
+</html>

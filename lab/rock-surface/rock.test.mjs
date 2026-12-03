@@ -125,6 +125,7 @@ test('GLB imports with positions, normals, colors, indices and an exact recipe',
     assert.equal(header.getUint32(8, true), bytes.byteLength);
     const {asset, scene} = await new GLTFLoader().parseAsync(bytes.buffer, '');
     const mesh = scene.children[0];
+    assert.deepEqual(mesh.userData.collider,{type:'trimesh',mesh:0,primitive:0});
     assert.deepEqual(mesh.geometry.attributes.position.array, first.geometry.positions);
     assert.deepEqual(mesh.geometry.attributes.normal.array, first.geometry.normals);
     assert.deepEqual(mesh.geometry.attributes.color.array, rockColors(first, mode));

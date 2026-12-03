@@ -23,3 +23,7 @@ button{cursor:pointer}button:hover{border-color:var(--gold)}:focus-visible{outli
 .primary{background:var(--gold);border-color:var(--gold);color:#22180f;font-weight:750}
 .footnote{margin-top:1.7rem;align-items:baseline}.footnote>*{flex:1}.footnote h2{font:500 1.45rem Georgia,serif;margin:.3rem 0}
 @media(max-width:46rem){.workspace{grid-template-columns:1fr}.stage{min-height:24rem}.footnote{display:block}.footnote>div+div{margin-top:1.3rem}}
+
+.stage-bottom > span{background:rgb(18 23 18 / .85);border-radius:.3rem;padding:.2rem .45rem;color:var(--ink)}
+
+#field-photo{margin:0}#field-image{width:100%;display:block;aspect-ratio:1.85;object-fit:contain;background:#191e19}#field-photo figcaption{font-size:.8rem;color:var(--muted);margin-top:.2rem}

@@ -26,14 +26,14 @@ export function encodeFungiGLB(model) {
     asset:{version:'2.0',generator:`Taller del Páramo Fungi v${VERSION}`},
     scene:0, scenes:[{nodes:[0]}],
     nodes:[{mesh:0,name:PRESETS[recipe.preset].name,extras:{
-      recipe, version:VERSION, units:'metres',
-      anchor:recipe.support==='trunk'?'origin on bark; +Z outward; +Y up':'origin on contact plane; +Y outward',
+      recipe, version:VERSION, units:'metres', roots:model.roots,
+      anchor:['trunk','log'].includes(recipe.support)?'origin on bark; +Z outward; +Y up':'origin on contact plane; +Y outward',
       provenance:'Photo-inspired procedural form. Dimensions and habitat are illustrative; no reference photos are embedded.',
     }}],
     meshes:[{primitives:[{attributes:{POSITION:0,NORMAL:1,COLOR_0:2},indices:3,material:0}]}],
     materials:[{pbrMetallicRoughness:{metallicFactor:0,roughnessFactor:.86}}],
     buffers:[{byteLength:size}],bufferViews,
-    accessors:arrays.map((a,i)=>({bufferView:i,componentType:i===3?5123:5126,
+    accessors:arrays.map((a,i)=>({bufferView:i,componentType:i===3?(a.BYTES_PER_ELEMENT===4?5125:5123):5126,
       count:i===3?a.length:a.length/3,type:i===3?'SCALAR':'VEC3',
       ...(i===0?{min:geometry.boundingBox.min.toArray(),max:geometry.boundingBox.max.toArray()}:{}),
     })),
@@ -46,7 +46,9 @@ export function encodeFungiGLB(model) {
   view.setUint32(20+n,size,true); view.setUint32(24+n,0x004e4942,true);
   arrays.forEach((array,i)=>array.forEach((v,j)=>{
     const offset=start+bufferViews[i].byteOffset+j*array.BYTES_PER_ELEMENT;
-    if(i===3)view.setUint16(offset,v,true);else view.setFloat32(offset,v,true);
+    if(i!==3)view.setFloat32(offset,v,true);
+    else if(array.BYTES_PER_ELEMENT===4)view.setUint32(offset,v,true);
+    else view.setUint16(offset,v,true);
   }));
   return result;
 }

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Llaviucu boulder study · Taller del Páramo</title><link rel="icon" href="../../studio/icons.svg"><link rel="stylesheet" href="../rock-surface/styles.css"><link rel="stylesheet" href="./study.css"></head>
+<body><header class="heading"><a href="../../index.html">← Taller del Páramo</a><h1>Llaviucu boulder study</h1></header>
+<main><section aria-label="Generated boulder patch">
+<div class="stage"><canvas id="stage" aria-label="Generated boulders seated in terrain. Drag to orbit or use the rotation buttons."></canvas>
+<p id="loading" role="status">Preparing the boulders…</p>
+<div class="orbit"><button type="button" id="left" aria-label="Rotate left">↶</button><button type="button" id="right" aria-label="Rotate right">↷</button></div></div>
+<fieldset class="views"><legend class="sr-only">Viewing distance</legend>
+<label><input type="radio" name="view" value="patch" checked> Whole patch</label>
+<label><input type="radio" name="view" value="rock"> Boulder</label>
+<label><input type="radio" name="view" value="face"> Exposed face</label>
+<label><input type="radio" name="view" value="lichen"> Branching lichen</label>
+<label><input type="radio" name="view" value="pocket"> Moss pocket</label></fieldset>
+<p id="readout" role="status"></p><a href="#comparison">Compare the boulder with the field photo ↓</a></section>
+<aside><figure><a id="full" href="./erratic.webp"><img id="reference" src="./erratic.webp" alt="One large fractured boulder above grass and two smaller low stones."></a>
+<figcaption id="caption">Llaviucu meadow · field photograph</figcaption></figure>
+<label for="site">Field setting</label><select id="site"><option value="meadow">Meadow erratics</option><option value="bed">Stony channel</option></select>
+<label for="layout">Placement</label><select id="layout"><option value="field">Photo-guided groups</option><option value="scatter">Independent scatter</option></select>
+<label for="burial">Burial</label><select id="burial"><option value=".2">Shallow</option><option selected value="1">Field estimate</option><option value="1.5">Deep</option></select>
+<label for="treatment">Rock surface</label><select id="treatment"><option value="field">Mixed cover</option><option value="crust">Lichen islands</option><option value="seam">Moss seams</option><option value="bare">Bare stone</option></select>
+<label for="fungus">Fungi in moss pockets</label><select id="fungus"><option value="model" selected>Pocket model · illustrative</option><option value="none">None</option><option value="tan-puffballs">Tan puffballs</option><option value="ash-puffballs">Ash puffballs</option><option value="silver-fans">Silver rosettes</option></select>
+<label for="host">Inspect boulder</label><select id="host"></select>
+<button type="button" id="export">Download patch recipe</button>
+</aside></main>
+<section id="comparison" aria-labelledby="comparison-heading">
+<h2 id="comparison-heading">Lichen and moss on the Llaviucu boulder</h2>
+<div class="matched-views">
+<figure><a href="./erratic.webp"><img src="./erratic.webp" alt="The Llaviucu meadow erratic above the grass." loading="lazy"></a><figcaption>Llaviucu field photograph</figcaption></figure>
+<figure><a href="./cover-before.webp"><img src="./cover-before.webp" alt="Fractured boulder before the crown and lichen study." loading="lazy"></a><figcaption>Before · previous surface</figcaption></figure>
+<figure><a href="./cover-after.webp"><img src="./cover-after.webp" alt="The same boulder with moss across parts of the crown, pale branching tufts and broken crust." loading="lazy"></a><figcaption>After · revised surface</figcaption></figure>
+</div><p>Boulder 1 at the same seed, seat, light and camera. The Llulluchas lichen and Racar moss photographs informed the modeled cover.</p>
+<details id="fractures"><summary>Earlier fracture and ground-contact comparison</summary>
+<div class="matched-views">
+<figure><a href="./erratic.webp"><img src="./erratic.webp" alt="The Llaviucu erratic with pale rock shoulders, dark joints and grass at its foot." loading="lazy"></a><figcaption>Field photograph · full frame</figcaption></figure>
+<figure><a href="./before.webp"><img src="./before.webp" alt="Original seeded boulder with a shallow horizontal joint and an exposed lower edge." loading="lazy"></a><figcaption>Before</figcaption></figure>
+<figure><a href="./after.webp"><img src="./after.webp" alt="The same boulder with intersecting recessed faces, moss and grass along the lower edge." loading="lazy"></a><figcaption>After</figcaption></figure>
+</div><p>Meadow boulder 1, 2.9 m modeled span. Both renders use the same placement, camera, light and crop.</p>
+</details>
+<a href="../stream-reaches/#steps">See the boulders in the stream builder →</a></section><footer><a href="./study.md">Field observations and Cajas handoff</a> · <a href="../rock-surface/">Rock generator</a> · <a href="../fungi/">Fungi Studio</a></footer>
+<script type="module" src="./viewer.mjs"></script></body></html>

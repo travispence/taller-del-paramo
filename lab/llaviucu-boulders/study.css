@@ -1,0 +1,23 @@
+body{max-width:88rem}.heading{margin-block:1rem}.heading a{font-size:.93rem}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,19rem);gap:1.3rem;align-items:start}
+.stage{height:clamp(23rem,58vw,42rem);position:relative;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#dbdfcf}
+#stage{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#stage:active{cursor:grabbing}
+.orbit{position:absolute;right:.6rem;bottom:.6rem;display:flex;gap:.25rem}
+button,select{font:inherit;min-height:48px;background:var(--paper);color:var(--ink);border:1px solid #85927c;border-radius:4px;padding:.4rem .7rem}
+button{cursor:pointer}.orbit button{min-width:48px;font-size:1.4rem}
+#loading{position:absolute;top:.6rem;left:.6rem;padding:.45rem .7rem;background:var(--paper);margin:0}
+.views{display:flex;gap:0 1rem;flex-wrap:wrap;margin-top:.4rem}.views label{min-height:48px;display:inline-flex;align-items:center;gap:.35rem;cursor:pointer}.views input{accent-color:var(--accent)}
+#readout,figcaption,footer{color:var(--muted);font-size:.9rem}#readout{margin:.1rem 0}
+aside{border-inline-start:1px solid var(--line);padding-inline-start:1.2rem;display:grid}aside>label{font-size:.91rem;font-weight:650;margin:.5rem 0 .15rem}aside select{width:100%}
+figure{margin:0 0 .4rem}figure img{display:block;width:100%;max-height:14rem;object-fit:contain;background:#e8eade;border-radius:4px}figcaption{margin-top:.25rem}#export{margin-top:.8rem}footer{margin:1.5rem 0}
+@media(max-width:750px){body{width:calc(100% - 1.2rem)}main{display:block}.heading h1{font-size:2.15rem}.stage{height:clamp(19rem,48svh,32rem)}aside{border:0;border-top:1px solid var(--line);padding:.8rem 0 0;margin-top:.65rem}figure img{max-height:13rem}.views{gap:0 .6rem}.views label{font-size:.92rem}}
+
+#comparison{border-top:1px solid var(--line);padding-block:1rem;margin-top:1.5rem;container-type:inline-size}
+#comparison h2{font-size:clamp(1.5rem,1rem + 1.4vw,2.3rem);margin:.3rem 0 .8rem}
+.matched-views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.matched-views img{aspect-ratio:1.5;width:100%;height:auto;max-height:none;object-fit:contain}
+.matched-views figcaption{margin-top:.4rem}.matched-views figure{margin:0}
+@container(max-width:38rem){.matched-views{grid-template-columns:1fr}}
+
+#full.detail-crop{position:relative;display:block;overflow:hidden;border-radius:4px}
+.detail-crop #reference{position:absolute;max-width:none;max-height:none;height:auto;border-radius:0}

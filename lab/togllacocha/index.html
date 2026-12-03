@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Togllacocha · Taller del Páramo</title>
+<link rel="stylesheet" href="../stream-reaches/reaches.css">
+<style>
+header a,main a{color:var(--green)}main{max-width:1380px}.comparison{container-type:inline-size}.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem}
+figure{margin:0;min-width:0}figure img{width:100%;aspect-ratio:16/9;display:block;object-fit:cover}figcaption{margin-top:.3rem;color:var(--muted);font-size:.92rem}h1{margin-bottom:.3em}
+@container(max-width:640px){.pair{grid-template-columns:1fr;gap:.7rem}}
+</style></head><body><header><a href="../">Taller del Páramo</a><span>Route 4 · Cajas</span></header>
+<main><h1>Togllacocha wetland bend</h1>
+<section class="comparison" aria-label="Field photographs and fixed views of the same bend">
+<div class="pair"><figure><a href="channel.webp"><img src="channel.webp" alt="A narrow channel winds through an ochre mat beside the lake."></a><figcaption>Field photograph · Channel through the mat</figcaption></figure>
+<figure><a href="condor.webp"><img id="condor" src="condor.webp" alt="Condor view of the modeled channel and its opening to the lake."></a><figcaption>Taller · From the condor</figcaption></figure></div>
+<div class="pair"><figure><a href="margins.webp"><img src="margins.webp" alt="Low green margins interrupt the darker open water at Togllacocha."></a><figcaption>Field photograph · Green lake margin</figcaption></figure>
+<figure><a href="walk.webp"><img id="walk" src="walk.webp" alt="Eye-level view across the sedge and cushion edge toward open water."></a><figcaption>Taller · On foot</figcaption></figure></div>
+</section><p>Both views use the same bend. The mapped lake and surrounding elevations come from Cajas Expedition. The channel and mat edge are interpreted from Travis Pence’s two photographs.</p><button type="button" id="render">Render both views from the current model</button> <span role="status" id="status-note"></span></main>
+<script type="module" src="./render.mjs"></script>
+</body></html>

@@ -11,20 +11,21 @@
   <header class="taller-bar"><a class="taller-bar-brand" href="../../index.html">Taller del Páramo</a><a href="../../index.html#threads">Experiments</a></header>
   <main>
     <header class="intro"><p class="label">Field observation / Forest floor &amp; deadwood</p><h1>Forest Fungi Studio</h1>
-      <p>Grow ruffled shelves, weathered puffballs and silver rosettes from seven field-photo studies. Export the cluster by itself for Cajas Expedition.</p></header>
+      <p>Compare the field photograph with the generated colony. Choose a study to inspect the cap, attachment and substrate.</p></header>
     <div class="workspace">
       <section class="stage" aria-label="3D specimen preview">
         <canvas id="stage" aria-label="Interactive 3D fungi. Drag to orbit, scroll or pinch to zoom."></canvas>
         <div class="stage-top"><span>SPECIMEN VIEW</span><output id="stats" aria-live="polite"></output></div>
         <p id="stage-error" role="alert" hidden>WebGL is unavailable. You can still generate and download the mesh.</p>
-        <div class="stage-bottom"><button id="angle" type="button">Underside view</button><button id="reset-view" type="button">Reset view</button><span>Drag to orbit · scroll or pinch to zoom</span></div>
+        <div class="stage-bottom"><button id="angle" type="button">Underside view</button><button id="reset-view" type="button">Reset view</button><span>Drag to orbit · scroll or pinch to zoom<span id="mount-hint"> · tap the host to place</span></span></div>
       </section>
       <section class="panel" aria-label="Generator controls">
         <label for="preset">Photo study</label><select id="preset"></select>
+        <figure id="field-photo" hidden><a id="field-record"><img id="field-image" alt=""></a><figcaption>Field photograph · <span id="field-location"></span></figcaption></figure>
         <p class="note" id="notes"></p>
         <div class="row"><div><label for="seed">Seed</label><input type="number" id="seed" min="0" max="4294967295" step="1" value="4182"></div><button id="variant" type="button">New variant</button></div>
         <div class="row"><div><label for="count">Bodies per cluster</label><input type="number" id="count" min="1" max="16" step="1"></div><div><label for="scale">Size multiplier</label><input type="number" id="scale" min="0.4" max="2.5" step="0.1" value="1"></div></div>
-        <label for="support">Mounting surface</label><select id="support"><option value="trunk">Trunk or log face</option><option value="floor">Forest floor</option><option value="rock">Moss / litter on rock ledge</option></select>
+        <label for="support">Mounting surface</label><select id="support"><option value="trunk">Polylepis bark</option><option value="log">Fallen wood</option><option value="floor">Forest floor</option><option value="rock">Mossy moraine boulder</option></select>
         <label for="lod">Mesh detail</label><select id="lod"><option value="detail">Close-up</option><option value="game">Game prop (lower triangle count)</option></select>
         <div class="toggles"><label><input id="context" type="checkbox" checked> Preview surface</label><label><input id="wire" type="checkbox"> Wireframe</label></div>
         <button class="primary" id="export" type="button">Download GLB</button>
@@ -33,7 +34,7 @@
     </div>
     <section class="footnote">
       <div><h2>Place it in the forest</h2><p>Use shelves on bark seams and deadwood, puffball clusters among moss and litter, and a few silver fans on mossy ledges. The ledge mode is a scenery variant, not evidence of growth on bare rock.</p></div>
-      <div><h2>Field references</h2><p>These are visual studies, not species identifications or measured specimens. The original photos are not included in the site or export.</p></div>
+      <div><h2>Field references</h2><p><a style="color:var(--gold)" href="./references/stem-comparison.webp">Compare moss cushions, curled leaves and roots</a> · <a style="color:var(--gold)" href="./references/ground-comparison.webp">Compare moss and leaf litter</a> · <a style="color:var(--gold)" href="./references/field-comparison.webp">Compare cap flecks and bark</a></p><p>These are visual studies, not species identifications or measured specimens. Three album previews accompany the stream-bank studies. GLB exports contain the procedural fungi.</p></div>
     </section>
   </main>
 </body>

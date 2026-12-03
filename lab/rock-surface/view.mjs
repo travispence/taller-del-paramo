@@ -1,3 +1,4 @@
+import {mineralGrain} from './mineral-grain.mjs';
 import * as THREE from '../../vendor/three/three.module.js';
 import {generateRockGeometry, growRockSurface, ROCK_DEFAULTS, ROCK_SURFACES, ROCK_SURFACE_DEFAULTS, ROCK_SHAPES, rockColors, rockGeometryMatches, SHARED_ROCK_SUPPORT} from './rock.mjs';
 import {encodeRockGLB} from './export.mjs';
@@ -114,7 +115,7 @@ function createGraphics() {
   const fill = new THREE.DirectionalLight(0xc3d8dc, 0.66);
   fill.position.set(3.2, 2.8, -3.3);
   scene.add(key, fill);
-  return {renderer, pose, scene, mesh, matte, flat, shadows, width: 0, height: 0};
+  return {renderer, pose, scene, mesh, matte, grain:mineralGrain(matte.clone()), flat, shadows, width: 0, height: 0};
 }
 
 byId('rock-shape').replaceChildren(...Object.entries(ROCK_SHAPES).map(([id, {label}]) => new Option(label,id)));
@@ -265,6 +266,7 @@ function draw() {
     pose.updateProjectionMatrix();
     mesh.geometry = stageMesh(mode);
     mesh.material = ['bare', 'surface', 'shape'].includes(mode) ? matte : flat;
+    if (state.surfaceStyle !== 'legacy' && ['bare','surface'].includes(mode)) mesh.material = graphics.grain;
     renderer.setViewport(x, y, w, h);
     renderer.setScissor(x, y, w, h);
     renderer.render(scene, pose);

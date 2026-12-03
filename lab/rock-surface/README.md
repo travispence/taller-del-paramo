@@ -28,8 +28,7 @@ to export uncolonized stone. Layers are vertex colors, not reusable 2D maps.
 For Cajas use a few seeded variants with **Shared support**. Export
 resolution 24 for distant rocks or the base collision mesh; resolution 48
 adds visual samples on the exact same faces. Both share nominal size,
-anchor and transform. The previous walking-contact test is specific to
-the original boulders; no new in-game contact test has been performed.
+anchor and transform. Across the playable Cajas terrain, nearby rocks use the same exported triangles for rendering and walking contact. A distant visual tier keeps the full-detail collider. The itinerary test casts onto all five transformed rock families.
 For an actual ridge, use several crag or ledge blocks with terrain rather
 than scaling one prop over the entire escarpment.
 
@@ -125,7 +124,7 @@ On the development Mac, a single warmed Node process generated both stages in ap
 
 ## Export and verify
 
-Use the button next to Specimen to download the current single view. Compare downloads the ecology surface. GLB encodes one indexed mesh with normals and vertex colors. The exact canonical parameters and generator version are stored under `asset.extras`. Camera and the viewer’s footprint shadow stay in the preview. No photographs or external textures are embedded. Diagnostic GLBs use an unlit material. The study’s original code, output and photographs have no blanket reuse license. [Studio credits and reuse terms](../../CREDITS.md) · [glTF 2.0 specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html)
+Use the button next to Specimen to download the current single view. Compare downloads the ecology surface. GLB encodes one indexed mesh with normals and vertex colors. The rock node’s `extras.collider` identifies mesh 0, primitive 0 as a local-space triangle collider. Importers can reuse its POSITION and index accessors with the node and instance transform. The exact canonical parameters and generator version are stored under `asset.extras`. Camera and the viewer’s footprint shadow stay in the preview. No photographs or external textures are embedded. Diagnostic GLBs use an unlit material. The study’s original code, output and photographs have no blanket reuse license. [Studio credits and reuse terms](../../CREDITS.md) · [glTF 2.0 specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html)
 
 ```sh
 node --test lab/rock-surface/rock.test.mjs

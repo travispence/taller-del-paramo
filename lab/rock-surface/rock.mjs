@@ -213,7 +213,7 @@ const frames = [
   [[ 0, 0,-1], [-1, 0,  0], [0, 1,  0]],
 ];
 
-function surfaceVectors(positions, indices) {
+export function surfaceVectors(positions, indices) {
   const normals = new Float32Array(positions.length);
   const laplacian = new Float32Array(positions.length);
   const edgeEnergy = new Float32Array(positions.length / 3);
@@ -340,7 +340,7 @@ function sampledRockGeometry(options) {
   };
 }
 
-function subdivideSupport(base) {
+export function subdivideSupport(base) {
   const baseCount = base.positions.length / 3;
   // Each edge is shared by two triangles on the closed base mesh.
   const count = baseCount + base.indices.length / 2;
@@ -541,12 +541,18 @@ export function growRockSurface(geometry, options = {}) {
       const satellite = small + .38 + (breakup-.5)*.58;
       const outline = Math.min(main,satellite);
       const edge = .95 + favor;
-      const crust = params.lichenCover === 0 ? 0 : 1 - smooth(edge-.10,edge+.055,outline);
+      // Colonies break across exposed mineral ridges and merge on quieter faces.
+      const weathering = smooth(.28, .72, mineral * .65 + plume * .35);
+      const rimDistance = outline - edge + .24 * (weathering - .5);
+      const crust = params.lichenCover === 0 ? 0 : 1 - smooth(-.10, .055, rimDistance);
       lichen[v] = crust;
       const islandTone = sample(habitat, lichenFreq*.59, seed+211);
       const warm = smooth(.40,.76,islandTone+.16*exposure[v]);
-      const crustPaint = blend(palette.crust[0], blend(palette.crust[1],palette.crust[2],warm),
+      const cortex = blend(palette.crust[0], blend(palette.crust[1],palette.crust[2],warm),
         limit(.48+.37*breakup+.27*grainFine-.25*smooth(.65,1.06,outline)));
+      // A thin pale growing rim sits over the darker, weathered centre.
+      const rim = smooth(-.35, -.11, rimDistance) * (1 - smooth(-.11, .02, rimDistance));
+      const crustPaint = blend(cortex, palette.crust[1], rim * .58);
       const shelves = smooth(.15,.55,up) * (1-smooth(.77,.99,height));
       const cushion = sample([habitat[0] / recipe.elongation, habitat[1] * recipe.elongation, habitat[2]], mossFreq, seed+223);
       const lobes = sample(habitat, mossFreq*2.55, seed+233);
@@ -557,7 +563,7 @@ export function growRockSurface(geometry, options = {}) {
       moss[v] = mat;
       const mossTipTint = blend(palette.moss[1],palette.moss[2],smooth(.19,.81,exposure[v]-moisture[v]*.22));
       const tuft = blend(palette.moss[0],mossTipTint,
-        limit(.07+.39*lobes+.34*fibers+.18*up+.14*smooth(.56,.82,mossPotential)));
+        limit(.02 + .28*lobes + .25*fibers + .12*up + .36*smooth(.58,.83,cushion) - .16*crevice));
       surface.set(blend(blend(rock,crustPaint,crust*.96),tuft,mat*.98),i);
       continue;
     }

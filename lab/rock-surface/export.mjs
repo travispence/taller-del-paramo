@@ -10,7 +10,7 @@ const UNSIGNED_SHORT = 5123;
 const align = (size) => Math.ceil(size / 4) * 4;
 
 /** Encode a rock stage as portable glTF 2.0 with embedded version and recipe. */
-export function encodeRockGLB(rock, mode = 'surface') {
+export function encodeRockGLB(rock, mode = 'surface', {habitat = false} = {}) {
   const {geometry, ecology} = rock;
   const {positions, normals, indices, bounds, version} = geometry;
   const colors = rockColors(rock, mode);
@@ -20,6 +20,14 @@ export function encodeRockGLB(rock, mode = 'surface') {
     [colors, ARRAY_BUFFER],
     [indices, ELEMENT_ARRAY_BUFFER],
   ];
+  if (habitat) {
+    const mask = new Float32Array(ecology.fields.moss.length * 2);
+    for (let i = 0; i < ecology.fields.moss.length; i++) {
+      mask[i*2] = ecology.fields.moss[i];
+      mask[i*2+1] = geometry.fields.joint[i];
+    }
+    views.push([mask, ARRAY_BUFFER]);
+  }
   let binaryLength = 0;
   const bufferViews = views.map(([array, target]) => {
     const bufferView = {buffer: 0, byteOffset: binaryLength, byteLength: array.byteLength, target};
@@ -39,7 +47,10 @@ export function encodeRockGLB(rock, mode = 'surface') {
     }},
     scene: 0,
     scenes: [{nodes: [0]}],
-    nodes: [{mesh: 0, name: `Boulder seed ${geometry.params.seed}`}],
+    nodes: [{mesh: 0, name: `Boulder seed ${geometry.params.seed}`, extras: {
+      // Node-local indices, with the same transform as the visible stone.
+      collider: {type:'trimesh', mesh:0, primitive:0},
+    }}],
     meshes: [{primitives: [{attributes: {POSITION: 0, NORMAL: 1, COLOR_0: 2}, indices: 3, material: 0}]}],
     materials: [{
       name: mode,
@@ -55,6 +66,10 @@ export function encodeRockGLB(rock, mode = 'surface') {
       {bufferView: 3, componentType: UNSIGNED_SHORT, count: indices.length, type: 'SCALAR'},
     ],
   };
+  if (habitat) {
+    doc.meshes[0].primitives[0].attributes._MOSS_JOINT = 4;
+    doc.accessors.push({bufferView:4, componentType:FLOAT, count, type:'VEC2'});
+  }
   if (diagnostic) doc.extensionsUsed = ['KHR_materials_unlit'];
   const json = new TextEncoder().encode(JSON.stringify(doc));
   const jsonLength = align(json.byteLength);
