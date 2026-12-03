@@ -246,23 +246,28 @@
         <article class="thread" id="boulders">
           <img src="lab/research/previews/boulder.webp" width="424" height="240" loading="lazy" alt="A squat angular boulder has bare stone shoulders and green lower seams.">
           <div>
-            <p class="meta"><span class="status cand">Candidate</span><span>Level 7 export candidate</span></p>
+            <p class="meta"><span class="status game">In the game</span><span>Shared walking surface</span></p>
             <h4>Boulders and foot contact</h4>
-            <p class="lede">Seeded stones with bare shoulders, moss in the recesses and a footprint shadow, exported as matching coarse and fine meshes that share one walking surface.</p>
+            <p class="lede">Photo-guided boulder groups, fractures and surface growth, fitted to the ground the hiker walks on.</p>
             <dl>
-              <dt>What we learned</dt><dd>A separate collider was rejected: at the edges it blocked a 16.5 cm step the visible rock left clear. The shared-surface version agreed at all 14,884 sampled positions. On Ruta 1 the gentle placement seats within 14.4 cm; the steep one leaves a 36.9 cm gap.</dd>
-              <dt>In Cajas</dt><dd>The development build uses five rock families across the terrain and adds a Llaviucu boulder-bank preview.</dd>
-              <dt>Still open</dt><dd>Check how boulder seating reads from the walking camera at more steep-bank sites.</dd>
+              <dt>What we learned</dt><dd>One large stone, smaller neighbors and open grass read as a group in the Llaviucu photo. Sampling the terrain under the whole footprint helps seat that group on a slope. An earlier, separate collider blocked a 16.5 cm step the visible mesh left clear. Matching the walking surface to the rendered faces fixed that discrepancy.</dd>
+              <dt>In Cajas</dt><dd>Five rock families follow geology and landform. The Llaviucu bank reuses Taller’s grouping and fits it to the playable terrain. Inside bends get smaller stones along a curved margin, and steep banks seat their rocks deeper.</dd>
+              <dt>Still open</dt><dd>The photographs leave actual rock dimensions and burial depths uncertain. Steeper sites are the most sensitive to the seating rule.</dd>
             </dl>
-            <p class="links"><a class="go" href="lab/rock-surface/?seed=4477&amp;support=shared-v1&amp;resolution=48&amp;surfaceStyle=silver-mosaic">Open the rock generator</a><a href="lab/llaviucu-boulders/">Llaviucu boulder study</a><a href="experiments/rock-handoff/terrain-contact.webp">Compare the two slopes</a><a href="lab/learn.html#terrain">Lesson: terrain</a><a href="https://github.com/travispence/taller-del-paramo/blob/main/experiments/rock-handoff/README.md">Handoff record</a></p>
+            <p class="links"><a class="go" href="lab/llaviucu-boulders/">Open the Llaviucu boulder study</a><a href="lab/learn.html#boulders-to-game">Learn how the boulders seat</a><a href="https://travispence.github.io/cajas-expedition/experiments/flight/?watch=llaviucu-boulders">Walk the Llaviucu boulder bank ↗</a><a href="lab/rock-surface/?seed=4477&amp;support=shared-v1&amp;resolution=48&amp;surfaceStyle=silver-mosaic">Open the rock generator</a></p>
           </div>
         </article>
         <article class="thread noimg" id="fungi">
           <div class="thread-copy">
-            <p class="eyebrow">Forest floor &amp; deadwood</p>
+            <p class="meta"><span class="status game">In the game</span><span>Forest floor, rock and deadwood</span></p>
             <h4>Forest fungi and placement</h4>
-            <p>Seven photo-inspired recipes for bark shelves, ash and tan puffballs, and grey litter rosettes. Build a seeded cluster, choose a mounting surface, and export a GLB for Cajas Expedition.</p>
-            <p class="links"><a class="go" href="lab/fungi/">Open the Fungi Studio</a></p>
+            <p class="lede">Photo-inspired colonies fitted to moss, leaf litter, rock seams and bark.</p>
+            <dl>
+              <dt>What we learned</dt><dd>The stem base or shelf edge makes a colony read as part of its host. A point on a mesh triangle sets the contact and its surface direction sets the angle. In matched views, uneven moss and leaves around the bases strengthen that contact.</dd>
+              <dt>In Cajas</dt><dd>Fungi attach to rocks and nearby detailed Polylepis. Three stream-bank stops show scarlet caps in moss, a brown cap in litter and shelves along fallen wood.</dd>
+              <dt>Still open</dt><dd>The field photos guide form and substrate. Species, local moisture and where a colony would fruit in the park remain uncertain.</dd>
+            </dl>
+            <p class="links"><a class="go" href="lab/fungi/?preset=red-litter">Open the Fungi Studio</a><a href="lab/learn.html#fungi-to-game">Learn how fungi attach</a><a href="https://travispence.github.io/cajas-expedition/experiments/flight/?watch=red-litter">Visit scarlet caps in Cajas ↗</a></p>
           </div>
         </article>
       </div>
@@ -343,11 +348,11 @@
             <h4>Andean teal</h4>
             <p class="lede">A rigged duck with swim, takeoff, flight and landing clips, plus studies of how it touches down and how a small group shares the shallows.</p>
             <dl>
-              <dt>What we learned</dt><dd>Both feet meet the water about 0.44 s into the landing. With steering on, three swimming teal kept at least 0.49 m apart; without it they closed to 0.11 m.</dd>
-              <dt>In Cajas</dt><dd>Three detail levels ship to the Toreadora lagoon: close (14,660 triangles), flock (4,720) and Canvas (1,600).</dd>
-              <dt>Still open</dt><dd>Speeds and spacing are authored. A filmed time sequence would let them be tuned to real behavior.</dd>
+              <dt>What we learned</dt><dd>The landing replay locates first foot contact at about 0.44 s. The flock replay shows why swimmers need both neighbor steering and room to turn along the edge. At 30 seconds the same Toreadora pair went from about 8 mm apart in the previous game build to 4.62 m in the revised one.</dd>
+              <dt>In Cajas</dt><dd>Swimming routes read the same wet ground and reed density as the scenery. The tested flocks used reed edges and open gaps and stayed out of dense reeds and off dry land while swimming.</dd>
+              <dt>Still open</dt><dd>Speeds and spacing describe the game. Film of real flocks would help tune both.</dd>
             </dl>
-            <p class="links"><a class="go" href="examples/wildlife/andean-teal/group.html">Replay the swimming group</a><a href="examples/wildlife/andean-teal/">Scrub the landing</a><a href="lab/learn.html#interaction">Lesson: plant–animal interaction</a><a href="https://github.com/travispence/taller-del-paramo/blob/main/examples/wildlife/andean-teal/README.md">Model notes</a></p>
+            <p class="links"><a class="go" href="examples/wildlife/andean-teal/group.html">Replay the swimming group</a><a href="examples/wildlife/andean-teal/">Scrub the landing</a><a href="lab/learn.html#shore-habitat-to-game">Learn how teal read the shore</a><a href="https://travispence.github.io/cajas-expedition/experiments/flight/?watch=teals">Watch the Toreadora teal ↗</a></p>
           </div>
         </article>
 
@@ -358,26 +363,41 @@
             <h4>Taitachugo inlet and reeds</h4>
             <p class="lede">A shore rebuilt from one photograph: bank, exposed rock, open water and reed fringe, with a water level you can raise and lower.</p>
             <dl>
-              <dt>What we learned</dt><dd>Six landmarks fit within 5.1 px. Clustered reeds match 11 of 12 clear sections of the shoreline, but leave the longest open-water gap twice as wide as the photo shows.</dd>
-              <dt>In Cajas</dt><dd>Not a game asset. It is the testbed for how shoreline vegetation should be distributed around the game's lakes.</dd>
-              <dt>Still open</dt><dd>Does the reed model transfer? The next step is an independently annotated second shore.</dd>
+              <dt>What we learned</dt><dd>The fitted reed strip matched 11 of 12 clear sections. It also joined two stands and made the longest gap twice as wide as in the photo. Counting occupied sections can miss the openings that shape a view or give a swimmer room to pass.</dd>
+              <dt>In Cajas</dt><dd>The fitted waterline, bank grade and estimated shelter guide the planting rule. It produced 1,308 patches on 277 of 307 lakes, with the same rooted clumps visible on foot and from the condor.</dd>
+              <dt>Still open</dt><dd>The game uses modeled reed boundaries. Independently annotated shore photos would help check the spacing.</dd>
             </dl>
-            <p class="links"><a class="go" href="lab/inlet/?view=transect">Compare reeds and open water</a><a href="lab/inlet/">Change the water level</a><a href="lab/learn.html#field-comparison">Lesson: photo to reconstruction</a><a href="https://github.com/travispence/taller-del-paramo/blob/main/lab/inlet/transect-study.md">Transect notes</a></p>
+            <p class="links"><a class="go" href="lab/inlet/?view=transect">Compare reeds and open water</a><a href="lab/inlet/">Change the water level</a><a href="lab/learn.html#shore-habitat-to-game">Learn how reed gaps carry into Cajas</a><a href="https://github.com/travispence/cajas-expedition/blob/main/docs/gameplay/shore-habitat/README.md">Compare three game shores ↗</a></p>
           </div>
         </article>
 
         <article class="thread" id="streams">
           <img src="lab/research/previews/stream.webp" width="424" height="240" loading="lazy" alt="Solid and dashed stream traces run from a small lake across a slope toward Toreadora.">
           <div>
-            <p class="meta"><span class="status study">Study</span><span>Level 2 terrain study</span></p>
-            <h4>Streams near Laguna Toreadora</h4>
-            <p class="lede">Water routed downhill across the same 40 m elevation grid the game uses, then compared with two mapped streams.</p>
+            <p class="meta"><span class="status game">In the game</span><span>Mapped courses and playable banks</span></p>
+            <h4>Streams and cascades</h4>
+            <p class="lede">Mapped drainage sets the route. A finer bed profile shapes the steps, pools and banks you see on foot.</p>
             <dl>
-              <dt>What we learned</dt><dd>On the west reach the predicted route stays within one cell of the mapped stream at 50 of 55 stations. On the northwest reach only 6 of 33 agree, and the route stalls in a small lake.</dd>
-              <dt>In Cajas</dt><dd>The development build fits Taller’s stream builder to mapped courses at Toreadora, Taitachugo and three longer preview walks.</dd>
-              <dt>Still open</dt><dd>Flats, lake outlets and real channel positions need more evidence.</dd>
+              <dt>What we learned</dt><dd>Downhill routing matched 50 of 55 west Toreadora stations within one grid cell and only 6 of 33 to the northwest. The 40 m grid helps screen broad drops. The finer builder decides how that fall is divided between short ledges, pools and running water.</dd>
+              <dt>In Cajas</dt><dd>Toreadora and Taitachugo use one generator for two 32 m pilots. Three longer walks fit cascades and meadow bends to mapped reaches, including a 987 m route along Coles Surcu inside the park.</dd>
+              <dt>Still open</dt><dd>Osohuaycu shows how mapped and playable profiles can disagree. The reconstructed confluence is an optional preview, and the downstream bed needs independent evidence.</dd>
             </dl>
-            <p class="links"><a class="go" href="lab/drainage/?view=mapped&amp;reach=west">Compare the west reach</a><a href="lab/drainage/?view=mapped&amp;reach=northwest">Compare the northwest reach</a><a href="lab/stream-reaches/">Shape a stream or cascade</a><a href="lab/learn.html#terrain">Lesson: terrain and rivers</a><a href="https://github.com/travispence/taller-del-paramo/blob/main/lab/drainage/study.md">Study notes</a></p>
+            <p class="links"><a class="go" href="lab/stream-reaches/">Shape a stream or cascade</a><a href="lab/learn.html#streams-to-game">Learn how streams fit the terrain</a><a href="https://travispence.github.io/cajas-expedition/docs/waterways/">Open the Cajas Waterway Atlas ↗</a><a href="https://travispence.github.io/cajas-expedition/experiments/flight/?watch=coles-surcu-cascades&amp;walkView=first">Walk Coles Surcu ↗</a></p>
+          </div>
+        </article>
+
+        <article class="thread" id="togllacocha">
+          <img src="lab/togllacocha/condor.webp" width="1152" height="648" loading="lazy" alt="From above, curved channels cut between low green cushions into Togllacocha.">
+          <div>
+            <p class="meta"><span class="status game">In the game</span><span>Route 4 wetland study</span></p>
+            <h4>Togllacocha cushion wetland</h4>
+            <p class="lede">A channel through a cushion mat, read from the condor and explored on foot.</p>
+            <dl>
+              <dt>What we learned</dt><dd>The open channel gives the bend its shape from the air. At walking height, low cushion tips, dark peat gaps and sedge shoulders give the same edge its relief. We can refine the cover while keeping the water and footing where they were.</dd>
+              <dt>In Cajas</dt><dd>The Taller generator follows the fitted lake shape. The northern bend covers about 2.4 modeled hectares. Two further reaches widen on gentle ground and narrow around the steeper point.</dd>
+              <dt>Still open</dt><dd>The modeled mat extent, inlet dimensions and cover patterns are interpretations of the photos and terrain.</dd>
+            </dl>
+            <p class="links"><a class="go" href="lab/togllacocha/">Compare the Togllacocha field photos</a><a href="lab/learn.html#wetlands-to-game">Learn how the wetland fits the shore</a><a href="https://travispence.github.io/cajas-expedition/experiments/flight/?watch=togllacocha-shore">Walk the western bank ↗</a><a href="https://travispence.github.io/cajas-expedition/experiments/flight/?watch=togllacocha-shore-condor">See both added banks from the condor ↗</a></p>
           </div>
         </article>
       </div>
@@ -473,6 +493,7 @@
           <p class="feeds">Feeds every thread through the <a href="#field-notebook">Field Notebook</a></p>
           <ul>
             <li><a href="lab/learn.html#field-comparison">From photo to reconstruction</a></li>
+            <li><a href="lab/learn.html#field-to-game">From field study to Cajas Expedition</a></li>
             <li><a href="lab/learn.html#glossary">Math and graphics glossary</a></li>
           </ul>
         </li>
