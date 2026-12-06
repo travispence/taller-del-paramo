@@ -6,7 +6,7 @@ import { examples } from '../examples/catalog.js';
 import { LSYSTEM_PLANTS } from './plant_lsystem3d_svg.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
-const files = ['server.mjs'];
+const files = ['server.mjs', 'workshop-nav.js'];
 for (const folder of ['studio', 'scripts', 'examples', 'tools']) {
   const entries = await readdir(path.join(root, folder), { recursive: true });
   files.push(...entries.filter(file => /\.m?js$/.test(file)).map(file => path.join(folder, file)));

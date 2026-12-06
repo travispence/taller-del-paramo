@@ -8,18 +8,27 @@ const options = new URL(import.meta.url).searchParams;
 const narrow = matchMedia('(max-width: 40rem)');
 const position = () => (narrow.matches && options.get('narrow')) || options.get('pos') || 'bottom-left';
 
+const STATUS_LABELS = { game: 'In the game', cand: 'Candidate', study: 'Study', tool: 'Method' };
+
+// Readiness belongs to a workshop thread, which can have both shipped and candidate work.
 const THREADS = {
-  'field-notebook': ['Observation records and photo alignment', 'Method'],
-  polylepis: ['Polylepis woodland', 'In the game'],
-  fungi: ['Forest fungi and placement', 'Study'],
-  boulders: ['Boulders and foot contact', 'Candidate'],
-  puya: ['Woolly Puya', 'In the game'],
-  tucshi: ['Tucshi shrubs', 'Study'],
-  'plant-library': ['Plant library and growth studio', 'In the game'],
-  teal: ['Andean teal', 'In the game'],
-  inlet: ['Taitachugo inlet and reeds', 'Study'],
-  streams: ['Streams near Laguna Toreadora', 'Study'],
-  bear: ['Oso de anteojos and the flowering Puya', 'In the game'],
+  'field-notebook': { title: 'Observation records and photo alignment', statuses: ['tool'] },
+  polylepis: { title: 'Polylepis woodland', statuses: ['game'] },
+  boulders: { title: 'Boulders and foot contact', statuses: ['game'] },
+  fungi: { title: 'Forest fungi and placement', statuses: ['game'] },
+  puya: {
+    title: 'Woolly Puya',
+    statuses: ['game', 'cand'],
+    qualifiers: { game: 'ordinary Puya', cand: 'woolly Puya' },
+  },
+  tucshi: { title: 'Tucshi shrubs', statuses: ['study'] },
+  'plant-library': { title: 'Plant library and growth studio', statuses: ['game'] },
+  communities: { title: 'Where plants grow', statuses: ['study'] },
+  teal: { title: 'Andean teal', statuses: ['game'] },
+  inlet: { title: 'Taitachugo inlet and reeds', statuses: ['study'] },
+  streams: { title: 'Streams and cascades', statuses: ['game'] },
+  togllacocha: { title: 'Togllacocha cushion wetland', statuses: ['game'] },
+  bear: { title: 'Oso de anteojos and the flowering Puya', statuses: ['game'] },
 };
 
 // [path from the site root, title, thread id]. Order defines previous / next.
@@ -47,12 +56,14 @@ export const PLACES = [
     ['experiments/gynoxys/', 'Tucshi shoots', 'tucshi'],
     ['plant-studio.html', 'Plant growth studio', 'plant-library'],
     ['collection.html', 'Collection viewer', 'plant-library'],
+    ['lab/index.html#community', 'Where plants grow', 'communities'],
   ]],
   ['Lake shores and streams', [
     ['examples/wildlife/andean-teal/', 'Andean teal viewer', 'teal'],
     ['examples/wildlife/andean-teal/group.html', 'Teal in the shallows', 'teal'],
     ['lab/inlet/', 'Taitachugo inlet', 'inlet'],
     ['lab/drainage/', 'Streams near Toreadora', 'streams'],
+    ['lab/togllacocha/', 'Togllacocha cushion wetland', 'togllacocha'],
   ]],
   ['Wildlife encounters', [
     ['examples/wildlife/spectacled-bear-puya/', 'Oso de anteojos and the Puya', 'bear'],
@@ -60,9 +71,10 @@ export const PLACES = [
 ];
 
 const flat = PLACES.flatMap(([, items]) => items);
-const normalise = path => path.replace(/index\.html$/, '');
+const normalise = path => path.replace(/index\.html(?=#|$)/, '');
 const here = normalise(decodeURI(location.pathname).slice(decodeURI(root.pathname).length));
-const index = flat.findIndex(([path]) => normalise(path) === here);
+const linkedStudy = flat.findIndex(([path]) => normalise(path) === here + location.hash);
+const index = linkedStudy < 0 ? flat.findIndex(([path]) => normalise(path) === here) : linkedStudy;
 const current = flat[index];
 const href = path => new URL(path, root).href;
 
@@ -93,25 +105,56 @@ button { font: inherit; color: inherit; cursor: pointer }
 .now { padding-bottom: .7rem; margin-bottom: .4rem; border-bottom: 1px solid #d0d9ca }
 .now small { display: block; color: #52634e; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700 }
 .now strong { display: block; font: 500 1.2rem/1.25 Georgia, serif; margin: .1rem 0 .3rem }
-.chip { display: inline-block; padding: 0 .5rem; border-radius: 1rem; font-size: .75rem; font-weight: 700; margin-inline-end: .4rem }
-.chip.g { color: #2f6a4a; background: #dcebdf } .chip.c { color: #8a5a12; background: #f4e6c8 }
-.chip.s { color: #4d5f7a; background: #e2e8f1 } .chip.m { color: #6b4d73; background: #ece2ee }
+.badges { display: flex; flex-wrap: wrap; gap: .25rem }
+.now .badges { margin-bottom: .3rem }
+.status { padding: 0 .5rem; border-radius: 1rem; font-size: .75rem; font-weight: 700 }
+.status.game { color: #2f6a4a; background: #dcebdf } .status.cand { color: #8a5a12; background: #f4e6c8 }
+.status.study { color: #4d5f7a; background: #e2e8f1 } .status.tool { color: #6b4d73; background: #ece2ee }
 .steps { display: flex; justify-content: space-between; gap: .5rem; margin-top: .6rem }
 .steps a { display: inline-flex; align-items: center; min-height: 36px; max-width: 48%; font-size: .85rem }
 .steps a:last-child { text-align: right; margin-inline-start: auto }
 h3 { margin: .8rem 0 .15rem; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: #52634e }
 ul { margin: 0; padding: 0; list-style: none }
-li a { display: flex; align-items: center; min-height: 36px; padding: 0 .5rem; border-radius: .35rem; text-decoration: none }
+li a { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; min-height: 36px; padding: .3rem .5rem; border-radius: .35rem; text-decoration: none }
 li a:hover { background: #e8ede2 }
 li a[aria-current] { background: #305940; color: white; font-weight: 600 }
-li a span { margin-inline-start: auto; font-size: .72rem; opacity: .75 }
+li a .badges { margin-inline-start: auto }
 .foot { margin-top: .8rem; padding-top: .6rem; border-top: 1px solid #d0d9ca; font-size: .85rem }
 @media print { :host { display: none } }
 `;
 
-function chip(status) {
-  const kind = { 'In the game': 'g', Candidate: 'c', Study: 's', Method: 'm' }[status];
-  return `<span class="chip ${kind}">${status}</span>`;
+function readinessBadges(thread) {
+  return thread.statuses.map(status => {
+    const qualifier = thread.qualifiers?.[status];
+    const label = STATUS_LABELS[status] + (qualifier ? ' · ' + qualifier : '');
+    return `<span class="status ${status}">${label}</span>`;
+  }).join(' ');
+}
+
+function renderWorkshopMap() {
+  const glance = document.querySelector('.glance');
+  if (!glance) return;
+  const cards = [...document.querySelectorAll('#threads .thread')];
+  const threads = cards.map(card => {
+    const thread = THREADS[card.id];
+    if (thread) {
+      const meta = card.querySelector('.meta');
+      meta.querySelectorAll('.status').forEach(badge => badge.remove());
+      meta.insertAdjacentHTML('afterbegin', readinessBadges(thread));
+    }
+    return thread;
+  });
+  const countStatus = status => threads.filter(thread => thread?.statuses.includes(status)).length;
+  const candidates = countStatus('cand');
+  const lessons = document.querySelectorAll('#learn .path a[href^="lab/#"]').length;
+  const waves = document.querySelectorAll('#log .log > li').length;
+  glance.innerHTML = `
+    <li><strong>${cards.length}</strong> experiment threads</li>
+    <li><strong>${countStatus('game')}</strong> threads with work in Cajas</li>
+    <li><strong>${candidates}</strong> ${candidates === 1 ? 'thread' : 'threads'} awaiting a game trial</li>
+    <li><strong>${lessons}</strong> interactive algorithm lessons</li>
+    <li><strong>${waves}</strong> research waves</li>`;
+  glance.hidden = false;
 }
 
 function panelHtml() {
@@ -119,14 +162,15 @@ function panelHtml() {
   const next = flat[(index + 1) % flat.length];
   const thread = current?.[2] && THREADS[current[2]];
   const now = current ? `<div class="now"><small>You are here</small><strong>${current[1]}</strong>
-      ${thread ? `${chip(thread[1])}<a href="${href('index.html#' + current[2])}">${thread[0]} on the workshop map</a>` : ''}
+      ${thread ? `<span class="badges">${readinessBadges(thread)}</span><a href="${href('index.html#' + current[2])}">${thread.title} on the workshop map</a>` : ''}
       <div class="steps"><a href="${href(prev[0])}" rel="prev">‹ ${prev[1]}</a><a href="${href(next[0])}" rel="next">${next[1]} ›</a></div></div>` : '';
   const groups = PLACES.map(([title, items]) => `<h3>${title}</h3><ul>${items.map(([path, name, id]) =>
-    `<li><a href="${href(path)}"${path === current?.[0] ? ' aria-current="page"' : ''}>${name}${id && THREADS[id] ? `<span>${THREADS[id][1]}</span>` : ''}</a></li>`).join('')}</ul>`).join('');
+    `<li><a href="${href(path)}"${path === current?.[0] ? ' aria-current="page"' : ''}>${name}${id && THREADS[id] ? ` <span class="badges">${readinessBadges(THREADS[id])}</span>` : ''}</a></li>`).join('')}</ul>`).join('');
   return `${now}${groups}<p class="foot">Each experiment's lesson, evidence and game status are on the <a href="${href('index.html#threads')}">workshop map</a>.</p>`;
 }
 
 function mount() {
+  renderWorkshopMap();
   const bar = document.querySelector('.taller-bar');
   const host = document.createElement('div');
   host.className = bar ? 'docked-host' : `floating ${position()}`;
@@ -154,7 +198,11 @@ function mount() {
     if (show) { (panel.querySelector('[aria-current]') ?? panel.querySelector('a'))?.focus({ preventScroll: true }); panel.scrollTop = 0; }
   };
   open.addEventListener('click', event => { event.stopPropagation(); toggle(panel.hidden); });
-  panel.addEventListener('click', event => event.stopPropagation());
+  panel.addEventListener('click', event => {
+    event.stopPropagation();
+    const link = event.target.closest('a');
+    if (link?.pathname === location.pathname && link.hash && !event.metaKey && !event.ctrlKey) toggle(false);
+  });
   document.addEventListener('click', () => toggle(false));
   host.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !panel.hidden) { toggle(false); open.focus(); event.stopPropagation(); }

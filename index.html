@@ -31,6 +31,7 @@
     .button { display: inline-flex; align-items: center; min-height: 48px; padding: .4rem 1rem; border-radius: .4rem; border: 1px solid var(--link); text-decoration: none; font-weight: 600 }
     .button.primary { background: var(--link); color: white }
     .glance { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 1.8rem 0 0; padding: 0; list-style: none; color: var(--soft); font-size: .95rem }
+    .glance[hidden] { display: none }
     .glance strong { display: block; color: var(--ink); font: 1.7rem Georgia, serif }
 
     /* Pipeline */
@@ -141,13 +142,7 @@
         <a class="button" href="lab/learn.html">Start learning</a>
         <a class="button" href="https://travispence.github.io/cajas-expedition/">Play Cajas Expedition ↗</a>
       </div>
-      <ul class="glance" aria-label="At a glance">
-        <li><strong>11</strong> experiment threads</li>
-        <li><strong>5</strong> already in the game</li>
-        <li><strong>2</strong> exports waiting for a game trial</li>
-        <li><strong>19</strong> algorithm lessons</li>
-        <li><strong>8</strong> research waves</li>
-      </ul>
+      <ul class="glance" role="list" aria-label="At a glance" hidden></ul>
     </div>
   </header>
 
@@ -192,8 +187,8 @@
       <h2 id="threads-heading">Experiments, by where they belong in the game</h2>
       <p class="intro">Each thread collects one subject's studies, renders and notes. Open it to try the experiment, read the lesson behind it, or check the evidence.</p>
       <ul class="legend" aria-label="Status key">
-        <li><span class="status game">In the game</span> Cajas ships an asset from this thread</li>
-        <li><span class="status cand">Candidate</span> an export is ready for a game trial</li>
+        <li><span class="status game">In the game</span> Cajas uses work from this thread</li>
+        <li><span class="status cand">Candidate</span> work from this thread awaits a game trial</li>
         <li><span class="status study">Study</span> learning and reference, no game asset yet</li>
         <li><span class="status tool">Method</span> a workshop tool every thread uses</li>
       </ul>
@@ -212,7 +207,7 @@
         <article class="thread" id="field-notebook">
           <img src="lab/research/previews/alignment.webp" width="424" height="240" loading="lazy" alt="Paired markers show the bank, rock and reed fringe in the blended inlet images.">
           <div>
-            <p class="meta"><span class="status tool">Method</span><span>Level 3 workshop tool</span></p>
+            <p class="meta"><span>Level 3 workshop tool</span></p>
             <h4>Observation records and photo alignment</h4>
             <p class="lede">Mark features on a field photo, attach a render, and fit one to the other from paired landmarks. Records save as small JSON files; your photos never leave the device.</p>
             <dl>
@@ -232,7 +227,7 @@
         <article class="thread" id="polylepis">
           <img src="lab/research/previews/upper-crown.webp" width="424" height="240" loading="lazy" alt="The model tree has sloping sprays above an open fork.">
           <div>
-            <p class="meta"><span class="status game">In the game</span><span>Stage 34 in Cajas · stage 39 study at level 4</span></p>
+            <p class="meta"><span>Stage 34 in Cajas · stage 39 study at level 4</span></p>
             <h4>Polylepis woodland</h4>
             <p class="lede">Twisted paper-bark trees grown from trunk, fork and shoot rules, reviewed over 39 numbered stages against field photos.</p>
             <p class="links thread-actions">
@@ -255,7 +250,7 @@
         <article class="thread" id="boulders">
           <img src="lab/research/previews/boulder.webp" width="424" height="240" loading="lazy" alt="A squat angular boulder has bare stone shoulders and green lower seams.">
           <div>
-            <p class="meta"><span class="status game">In the game</span><span>Shared walking surface</span></p>
+            <p class="meta"><span>Shared walking surface</span></p>
             <h4>Boulders and foot contact</h4>
             <p class="lede">Photo-guided boulder groups, fractures and surface growth, fitted to the ground the hiker walks on.</p>
             <dl>
@@ -268,7 +263,7 @@
         </article>
         <article class="thread noimg" id="fungi">
           <div class="thread-copy">
-            <p class="meta"><span class="status game">In the game</span><span>Forest floor, rock and deadwood</span></p>
+            <p class="meta"><span>Forest floor, rock and deadwood</span></p>
             <h4>Forest fungi and placement</h4>
             <p class="lede">Photo-inspired colonies fitted to moss, leaf litter, rock seams and bark.</p>
             <dl>
@@ -288,7 +283,7 @@
         <article class="thread" id="puya">
           <img src="lab/research/previews/woodland.webp" width="424" height="240" loading="lazy" alt="A pale flowering Puya stands beside a trail sheltered by branching trees.">
           <div>
-            <p class="meta"><span class="status game">In the game</span><span class="status cand">Candidate</span><span>Close-up at level 4 · detail switching at level 7</span></p>
+            <p class="meta"><span>Close-up at level 4 · detail switching at level 7</span></p>
             <h4>Woolly Puya</h4>
             <p class="lede">The giant woolly rosette near Estrellascocha: brown bracts, blue flowers and pale felt, rebuilt from one field photo and tested at walking distance.</p>
             <dl>
@@ -303,7 +298,7 @@
         <article class="thread" id="tucshi">
           <img src="experiments/gynoxys/renders/8127-shoots-candidate.webp" loading="lazy" alt="Silvery paired leaves and small yellow flower heads crowd the tips of a tucshi shrub.">
           <div>
-            <p class="meta"><span class="status study">Study</span><span>Level 4 visual study</span></p>
+            <p class="meta"><span>Level 4 visual study</span></p>
             <h4>Tucshi shrubs (Gynoxys)</h4>
             <p class="lede">Compact silver-green shrubs, modeled from field photos as tucshi and tucshi hembra, with compact, mature and exposed forms.</p>
             <dl>
@@ -318,7 +313,7 @@
         <article class="thread" id="plant-library">
           <img class="plate" src="examples/plants/oreocallis-racemes/master.svg" loading="lazy" alt="Botanical illustration of an Oreocallis flowering branch.">
           <div>
-            <p class="meta"><span class="status game">In the game</span><span>Shipped through the pinned importer</span></p>
+            <p class="meta"><span>Shipped through the pinned importer</span></p>
             <h4>Plant library and growth studio</h4>
             <p class="lede">98 botanical illustrations and variants, 21 of which regrow in 3D with adjustable stage, density, flowering and wind.</p>
             <dl>
@@ -333,7 +328,7 @@
         <article class="thread" id="communities">
           <img src="lab/community-evidence/toreadora-phone.jpg" style="object-position: 50% 74%" loading="lazy" alt="Map of Laguna Toreadora with wet-margin and upland plant placements shaded by suitability.">
           <div>
-            <p class="meta"><span class="status study">Study</span><span>Level 2 teaching study</span></p>
+            <p class="meta"><span>Level 2 teaching study</span></p>
             <h4>Where plants grow</h4>
             <p class="lede">Habitat and spacing rules that decide which plant form belongs where: wet margins by the water, upland forms on drier ground.</p>
             <dl>
@@ -353,7 +348,7 @@
         <article class="thread" id="teal">
           <img src="lab/research/previews/teal.webp" width="424" height="240" loading="lazy" alt="Three brown ducks leave wakes along the edge of a shallow pond.">
           <div>
-            <p class="meta"><span class="status game">In the game</span><span>Landing and group swim at level 6</span></p>
+            <p class="meta"><span>Landing and group swim at level 6</span></p>
             <h4>Andean teal</h4>
             <p class="lede">A rigged duck with swim, takeoff, flight and landing clips, plus studies of how it touches down and how a small group shares the shallows.</p>
             <dl>
@@ -368,7 +363,7 @@
         <article class="thread" id="inlet">
           <img src="lab/research/previews/reeds.webp" width="424" height="240" loading="lazy" alt="Small adjacent rectangles sample the reed strip on the modeled shore.">
           <div>
-            <p class="meta"><span class="status study">Study</span><span>Level 4 reconstruction</span></p>
+            <p class="meta"><span>Level 4 reconstruction</span></p>
             <h4>Taitachugo inlet and reeds</h4>
             <p class="lede">A shore rebuilt from one photograph: bank, exposed rock, open water and reed fringe, with a water level you can raise and lower.</p>
             <dl>
@@ -383,7 +378,7 @@
         <article class="thread" id="streams">
           <img src="lab/research/previews/stream.webp" width="424" height="240" loading="lazy" alt="Solid and dashed stream traces run from a small lake across a slope toward Toreadora.">
           <div>
-            <p class="meta"><span class="status game">In the game</span><span>Mapped courses and playable banks</span></p>
+            <p class="meta"><span>Mapped courses and playable banks</span></p>
             <h4>Streams and cascades</h4>
             <p class="lede">Mapped drainage sets the route. A finer bed profile shapes the steps, pools and banks you see on foot.</p>
             <dl>
@@ -398,7 +393,7 @@
         <article class="thread" id="togllacocha">
           <img src="lab/togllacocha/condor.webp" width="1152" height="648" loading="lazy" alt="From above, curved channels cut between low green cushions into Togllacocha.">
           <div>
-            <p class="meta"><span class="status game">In the game</span><span>Route 4 wetland study</span></p>
+            <p class="meta"><span>Route 4 wetland study</span></p>
             <h4>Togllacocha cushion wetland</h4>
             <p class="lede">A channel through a cushion mat, read from the condor and explored on foot.</p>
             <dl>
@@ -417,7 +412,7 @@
 
         <article class="thread noimg" id="bear">
           <div>
-            <p class="meta"><span class="status game">In the game</span><span>Staged encounter</span></p>
+            <p class="meta"><span>Staged encounter</span></p>
             <h4>Oso de anteojos and the flowering Puya</h4>
             <p class="lede">A 22-second encounter: the spectacled bear grips, breaks and eats a flowering Puya. Orbit it or scrub the timeline.</p>
             <dl>
@@ -543,7 +538,7 @@
         <li><h3><a href="collection.html?group=landscapes">Landscapes</a></h3><p>Seeded scenes like <i>Wind over Lagunas</i>; change the seed for another view.</p></li>
         <li><h3><a href="collection.html?group=studies">Built environment</a></h3><p>Cuenca's cathedral, tram and the blue footbridge.</p></li>
         <li><h3><a href="plant-studio.html">Plant growth studio</a></h3><p>Regrow any of the 21 models and keep your settings in the browser.</p></li>
-        <li><h3><a href="lab/">Algorithm lab</a></h3><p>All 19 interactive studies, each stating what it implements and what it doesn't.</p></li>
+        <li><h3><a href="lab/">Algorithm lab</a></h3><p>Interactive studies, each stating what it implements and what it doesn't.</p></li>
       </ul>
     </div>
   </section>
