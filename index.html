@@ -23,10 +23,26 @@
     .intro { max-width: 68ch; color: var(--soft); margin: 0 0 1.5rem }
 
     /* Hero */
-    .hero { padding-block: 3rem 2.5rem }
-    .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); margin: 0 0 .3rem }
-    .hero .tag { font: italic 1.3rem Georgia, serif; color: var(--soft); margin: 0 0 1rem }
+    .hero { padding-block: clamp(2rem, 4vw, 3rem) 2.5rem }
+    .hero-layout { display: grid; gap: 1.1rem }
+    .hero h1 { font-size: clamp(2rem, 10vw, 2.4rem); margin: 0 0 .3rem }
+    .hero .tag { font: italic 1.3rem Georgia, serif; color: var(--soft); margin: 0 }
     .hero p { max-width: 64ch }
+    .hero-copy p:first-child { margin-top: 0 }
+    .hero-copy p:last-child { margin-bottom: 0 }
+    .hero-inlet, .inlet-pair figure { margin: 0; min-width: 0 }
+    .inlet-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.4rem, 1.1vw, .75rem) }
+    .inlet-pair img { display: block; width: 100%; height: auto; border-radius: .4rem; background: var(--card) }
+    .inlet-pair figcaption, .inlet-credit { color: var(--soft); font-size: .85rem }
+    .inlet-pair figcaption { margin-top: .25rem }
+    .inlet-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-top: .75rem }
+    .inlet-caption h2 { margin: 0; font-size: 1.35rem }
+    .inlet-credit { margin: .15rem 0 0 }
+    @media (min-width: 52rem) {
+      .hero-layout { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); column-gap: clamp(1.5rem, 3.6vw, 3rem) }
+      .hero h1 { font-size: clamp(2.4rem, 4.5vw, 4rem) }
+      .hero-inlet { grid-area: 1 / 2 / span 2; align-self: center }
+    }
     .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem }
     .button { display: inline-flex; align-items: center; min-height: 48px; padding: .4rem 1rem; border-radius: .4rem; border: 1px solid var(--link); text-decoration: none; font-weight: 600 }
     .button.primary { background: var(--link); color: white }
@@ -133,14 +149,41 @@
 
   <header class="hero">
     <div class="wrap">
-      <h1>Taller del Páramo</h1>
-      <p class="tag">The workshop behind Cajas Expedition</p>
-      <p>Field photographs from the Cajas massif become procedural plants, stones, streams and wildlife here. Each experiment is a small study with an honest verdict: what it reproduces, what it doesn't yet, and whether it's ready to walk past in the game.</p>
-      <p>This page gathers every experiment in one place. Read it by <a href="#threads">where it belongs in the game</a>, follow the <a href="#learn">learning path</a> to understand the techniques, or check the <a href="#log">research log</a> for what changed most recently.</p>
-      <div class="actions">
-        <a class="button primary" href="#threads">Browse the experiments</a>
-        <a class="button" href="lab/learn.html">Start learning</a>
-        <a class="button" href="https://travispence.github.io/cajas-expedition/">Play Cajas Expedition ↗</a>
+      <div class="hero-layout">
+        <div>
+          <h1>Taller del Páramo</h1>
+          <p class="tag">The workshop behind Cajas Expedition</p>
+        </div>
+        <figure class="hero-inlet" aria-labelledby="hero-inlet-title">
+          <div class="inlet-pair">
+            <figure>
+              <img src="examples/photo-scenes/taitachugo-inlet/reference.webp" width="960" height="540" fetchpriority="high"
+                alt="A lone rock sits beyond the foreground reeds between the banks of Taitachugo inlet.">
+              <figcaption>Field photo</figcaption>
+            </figure>
+            <figure>
+              <img src="lab/inlet/notebook-fitted-v1-483.webp" width="960" height="540" fetchpriority="high"
+                alt="The reconstruction shows the same overlap of the banks, with the rock and patches of reeds in the corresponding parts of the frame.">
+              <figcaption>Fitted reconstruction</figcaption>
+            </figure>
+          </div>
+          <figcaption class="inlet-caption">
+            <div>
+              <h2 id="hero-inlet-title">Taitachugo inlet</h2>
+              <p class="inlet-credit">Photo by Travis Pence</p>
+            </div>
+            <a class="button" href="lab/inlet/">Open the inlet study</a>
+          </figcaption>
+        </figure>
+        <div class="hero-copy">
+          <p>Field photographs from the Cajas massif become procedural plants, stones, streams and wildlife here. Each experiment is a small study with an honest verdict: what it reproduces, what it doesn't yet, and whether it's ready to walk past in the game.</p>
+          <div class="actions">
+            <a class="button primary" href="#threads">Browse the experiments</a>
+            <a class="button" href="lab/learn.html">Start learning</a>
+            <a class="button" href="https://travispence.github.io/cajas-expedition/">Play Cajas Expedition ↗</a>
+          </div>
+          <p>This page gathers every experiment in one place. Read it by <a href="#threads">where it belongs in the game</a>, follow the <a href="#learn">learning path</a> to understand the techniques, or check the <a href="#log">research log</a> for what changed most recently.</p>
+        </div>
       </div>
       <ul class="glance" role="list" aria-label="At a glance" hidden></ul>
     </div>
