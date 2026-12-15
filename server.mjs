@@ -27,6 +27,11 @@ route('/lab/', 'lab/index.html', html);
 staticFile('/lab/index.html', html);
 staticFile('/lab/learn.html', html);
 const researchPages = {
+  '/lab/river-memory': ['river.css', 'study.mjs', 'memory.mjs', 'plate.mjs', 'README.md'],
+  '/lab/after-rain': ['rain.css', 'view.mjs', 'basin.mjs', 'fields.mjs', 'bed.mjs', 'land.mjs',
+    'surface.mjs', 'scene.mjs', 'tracer.mjs', 'flow.bin', 'README.md', 'ford.webp'],
+  '/lab/puya-watch': ['watch.css', 'view.mjs', 'watch.mjs', 'scene.mjs', 'backdrop.mjs', 'bird.mjs',
+    'README.md', 'sources.md', 'contact.webp', 'rig-check.webp'],
   '/lab/togllacocha': ['bend.mjs', 'render.mjs', 'basin.json', 'channel.webp', 'margins.webp', 'condor.webp', 'walk.webp', 'comparison.webp'],
   '/lab/llaviucu-boulders': ['viewer.mjs', 'placement.mjs', 'terrain.mjs', 'growth.mjs', 'study.css', 'study.md', 'erratic.webp', 'streambed.webp', 'comparison.webp', 'before.webp', 'after.webp', 'cover-before.webp', 'cover-after.webp', 'cover-comparison.webp'],
   '/lab/research': ['waves.css', 'previews/field-marks.webp', 'previews/upper-crown.webp', 'previews/boulder.webp',
@@ -58,6 +63,7 @@ const researchPages = {
     'README.md', 'detail-2611.webp', 'detail-7319.webp', 'notebook-estrellascocha-wool-v1-2611.webp'],
 };
 const researchTypes = { html, css, mjs: js, json: 'application/json', md: 'text/plain; charset=utf-8',
+  bin: 'application/octet-stream',
   jpg: 'image/jpeg', webp: 'image/webp', glb: 'model/gltf-binary' };
 staticFile('/CREDITS.md', researchTypes.md);
 staticFile('/experiments/rock-handoff/shared-support.webp', researchTypes.webp);

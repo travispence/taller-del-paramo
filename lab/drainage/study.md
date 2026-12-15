@@ -2,6 +2,8 @@
 
 [Open the study](index.html) · [Synthetic terrain lesson](../learn.html#terrain)
 
+In [After the rain](../after-rain/), the 107 contributing cells at the original inspection point supply a delayed runoff experiment. The raw directions and endpoints below remain the control. [Water balance and assumptions](../after-rain/README.md)
+
 This experiment applies a single-receiver D8 method to the workshop's real Cajas elevation grid. The fixed Toreadora window is 64 by 53 cells, about 2.56 by 2.12 km. Columns 289–352 run east and rows 279–331 run north in the source grid. Elevations run from 3,798.25 to 4,251 m. The numeric resolution is quarter metres in the encoded file. That precision reflects encoding. The source elevation and lake boundaries still reflect the spatial resolution and accuracy of their inputs. Toreadora is named and outlined in the bundled metadata. The Cajas bathymetry survey identifies it as CJ-003. [Terrain metadata](../../examples/dem-scenes/cajas/terrain.json) · [Taller source credits](../../CREDITS.md#cajas-terrain-and-lakes) · [Cajas survey provenance](https://github.com/travispence/cajas-expedition/blob/f178d79/experiments/flight/DATA-SOURCES.md) · [Mosquera et al. dataset](https://doi.org/10.5061/dryad.sn058)
 
 ## From relief to contributing area

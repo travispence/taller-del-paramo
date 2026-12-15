@@ -6,10 +6,6 @@
   <title>Taller del Páramo · the workshop behind Cajas Expedition</title>
   <meta name="description" content="Procedural plants, stones, water and wildlife from the Ecuadorian páramo: every experiment, what it taught us, and where it fits in Cajas Expedition.">
   <link rel="stylesheet" href="site-nav.css">
-  <script>
-    // The collection viewer used to live at this address: keep old ?group=, ?item= and ?plant= links working.
-    if (/[?&](group|item|plant)=/.test(location.search)) location.replace('collection.html' + location.search + location.hash);
-  </script>
   <style>
     * { box-sizing: border-box }
     :root { --ink: #263b30; --soft: #52634e; --line: #d0d9ca; --paper: #faf9f3; --card: #f1f2e9; --link: #305940;
@@ -182,7 +178,7 @@
             <a class="button" href="lab/learn.html">Start learning</a>
             <a class="button" href="https://travispence.github.io/cajas-expedition/">Play Cajas Expedition ↗</a>
           </div>
-          <p>This page gathers every experiment in one place. Read it by <a href="#threads">where it belongs in the game</a>, follow the <a href="#learn">learning path</a> to understand the techniques, or check the <a href="#log">research log</a> for what changed most recently.</p>
+          <p>Watch a stream rise in <a href="lab/after-rain/">After the rain</a> or photograph a hummingbird in <a href="lab/puya-watch/">The next flower</a>. Follow the <a href="#learn">learning path</a> or explore earlier studies in the <a href="#log">research log</a>.</p>
         </div>
       </div>
       <ul class="glance" role="list" aria-label="At a glance" hidden></ul>
@@ -388,6 +384,21 @@
         <h3>Lake shores and streams</h3>
         <p>The expedition runs from Laguna Toreadora to Lagunas Unidas. These threads reconstruct shores, trace water across the terrain and bring ducks to the shallows.</p>
 
+        <article class="thread" id="after-rain">
+          <img src="lab/after-rain/ford.webp" width="900" height="506" loading="lazy" alt="A rocky stream running over two ledges through golden tussocks.">
+          <div>
+            <p class="meta"><span>Wave 10 · Playable study</span></p>
+            <h4>After the rain</h4>
+            <p class="lede">Replay a downpour. Watch the stepping stones disappear and float a leaf past the centre rock at two different water levels.</p>
+            <dl>
+              <dt>What we learned</dt><dd>In the wet-ground trial, the stream keeps rising for four minutes after the rain stops. At peak flow the leaf takes the other side of the rock.</dd>
+              <dt>In Cajas</dt><dd>A candidate for a crossing the player can revisit. The 107 contributing cells come from the Toreadora grid. The close-up channel is an invented test site in Taller.</dd>
+              <dt>Still open</dt><dd>Can a player read the change from the sound and the exposed stones alone?</dd>
+            </dl>
+            <p class="links"><a class="go" href="lab/after-rain/">Replay the storm</a><a href="lab/river-memory/">The river remembers</a><a href="lab/learn.html#rain-to-game">Read the lesson</a><a href="#streams">Streams and cascades</a></p>
+          </div>
+        </article>
+
         <article class="thread" id="teal">
           <img src="lab/research/previews/teal.webp" width="424" height="240" loading="lazy" alt="Three brown ducks leave wakes along the edge of a shallow pond.">
           <div>
@@ -452,6 +463,21 @@
       <div class="place" id="place-encounters">
         <h3>Wildlife encounters</h3>
         <p>Staged moments the player can watch from a distance.</p>
+
+        <article class="thread" id="puya-watch">
+          <img src="lab/puya-watch/contact.webp" width="917" height="591" loading="lazy" alt="A green hummingbird touches a turquoise flower on the woolly Puya head.">
+          <div>
+            <p class="meta"><span>Wave 9 · Playable study</span></p>
+            <h4>The next flower</h4>
+            <p class="lede">Predict five visits, catch bill contact with the camera and change how quickly one flower refills. Try the same watch on a second plant.</p>
+            <dl>
+              <dt>What we learned</dt><dd>Removing wind changed all five destinations on one plant and none on the other. A change early in a route can leave a different flower full later.</dd>
+              <dt>In Cajas</dt><dd>The game’s plant loader and hummingbird rig passed a separate contact test. The encounter is playable here in Taller.</dd>
+              <dt>Still open</dt><dd>Can a player recognize a visit through the field camera on a real outing in the game?</dd>
+            </dl>
+            <p class="links"><a class="go" href="lab/puya-watch/">Watch the hummingbird</a><a href="lab/learn.html#puya-to-game">Read the lesson</a><a href="lab/puya-watch/README.md">Game trial</a><a href="#puya">Woolly Puya</a></p>
+          </div>
+        </article>
 
         <article class="thread noimg" id="bear">
           <div>
@@ -529,7 +555,7 @@
         </li>
         <li>
           <h3>6 · Motion and contact</h3>
-          <p class="feeds">Feeds the <a href="#teal">teal</a> and the <a href="#bear">bear encounter</a></p>
+          <p class="feeds">Feeds the <a href="#teal">teal</a>, <a href="#puya-watch">hummingbird watch</a> and <a href="#bear">bear encounter</a></p>
           <ul>
             <li><a href="lab/learn.html#physics">Plant mechanics</a><span><a href="lab/#physics">try</a></span></li>
             <li><a href="lab/learn.html#interaction">Plant–animal interaction</a><span><a href="lab/#interaction">try</a></span></li>
@@ -553,6 +579,8 @@
       <h2 id="log-heading">Research log</h2>
       <p class="intro">Studies are published in numbered waves. Newest first; each links to its full write-up and back to its thread above.</p>
       <ol class="log" reversed>
+        <li><span class="n">Wave 10</span><p><strong><a href="lab/research/#wave-10">After the rain</a></strong> · Rain stops before the flood peak. Watch the side channel open and trace the current with a leaf. <a href="#after-rain">Water thread</a></p></li>
+        <li><span class="n">Wave 9</span><p><strong><a href="lab/research/#wave-9">The next flower</a></strong> · A hummingbird passes one bloom and probes another. Change one refill rate to see where its route splits. <a href="#puya-watch">Hummingbird thread</a></p></li>
         <li><span class="n">Wave 8</span><p><strong><a href="lab/research/#wave-8">Align a photograph and a reconstruction</a></strong> · Least-squares fit from paired landmarks, with one held back to measure the error. <a href="#field-notebook">Field notebook thread</a></p></li>
         <li><span class="n">Wave 7</span><p><strong><a href="lab/research/#wave-7">Woolly Puya on a woodland walk</a></strong> · Distance switching used about 27% fewer Puya triangles on two camera paths. <a href="#puya">Puya thread</a></p></li>
         <li><span class="n">Wave 6</span><p><strong><a href="lab/research/#wave-6">Three Andean teal in the shallows</a></strong> · Steering keeps the closest pair 0.49 m apart on two seeded replays. <a href="#teal">Teal thread</a></p></li>

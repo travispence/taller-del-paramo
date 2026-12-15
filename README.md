@@ -12,6 +12,10 @@ A local field-art studio for the plants, wildlife and landscapes of the Ecuadori
 
 ## Work from a field observation
 
+**[After the rain](lab/after-rain/)** follows runoff from 107 Toreadora terrain cells into a modeled stream. Change the storm and ground, listen to the current and float a leaf past the same boulder twice. [Play locally](http://127.0.0.1:8788/lab/after-rain/) · [Read the study](lab/after-rain/README.md)
+
+**[The next flower](lab/puya-watch/)** turns the woolly Puya near Estrellascocha into a five-visit photography challenge. Predict which bloom a hummingbird will choose, catch the moment its bill reaches the flower and change one refill rate to find out when the route splits. [Play locally after starting the studio](http://127.0.0.1:8788/lab/puya-watch/) · [Read the field evidence](lab/puya-watch/sources.md)
+
 Open the [Field Notebook](https://travispence.github.io/taller-del-paramo/lab/field-notebook/) to compare the Taitachugo inlet, an Estrellascocha Puya and a Polylepis woodland with their artwork. Switch on landmarks to see which features constrain each reconstruction. To start from your own hike, [create a local observation](https://travispence.github.io/taller-del-paramo/lab/field-notebook/local/), choose a photo and optionally add an exported reconstruction. Compare them side by side or blend the artwork over a landmark. Save the JSON with the two original files to reopen the same comparison on another device. Both images stay on your device.
 
 - **Shore and stream.** Vary the water level in the [Taitachugo inlet reconstruction](lab/inlet/), trace contributing land area on the [40 m Toreadora elevation grid](lab/drainage/), or switch the [plant community study](lab/index.html#community) to Laguna Toreadora and see which placements meet the habitat and spacing rules.

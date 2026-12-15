@@ -8,6 +8,10 @@ Open the [field study](polylepis.html) to rotate a seeded tree, inspect its wood
 
 ## Observation-driven studies
 
+[The river remembers](river-memory/) compares two tributaries at Quebrada Osohuaycu. Change the west headwaters, then compare visits at the same level on either side of the peak. [Field guide](learn.html#river-memory) · [Storm model](river-memory/README.md)
+
+[After the rain](after-rain/) follows the 107 cells above the Toreadora inspection point into a simulated ford. Compare the same storm on wet and dry ground, then float a leaf on either side of the flood peak. [Field guide](learn.html#rain-to-game) · [Timing and flow tests](after-rain/README.md)
+
 Start with a photograph in the [Field Notebook](field-notebook/) or [record a new local observation](field-notebook/local/). Follow a landmark into the [Taitachugo reconstruction](inlet/), or study how a [jointed rock](rock-surface/) carries surface cover at close range and appears in the inlet. The [Toreadora drainage study](drainage/) uses a fixed window of the 40 m DEM. The [Estrellascocha Puya](../experiments/puya/) and [terminal spray comparison](../experiments/polylepis/terminal-forks.md) hold cameras and seeds fixed for shape review.
 
 See the [research record](research/manager.md) for selections and open questions, the [capability inventory](research/capabilities.md) for the 19 original study implementations and the [asset handoff](research/asset-handoff.md) for revision-specific downstream contracts.
@@ -125,6 +129,8 @@ Read [Field guide to procedural worlds](learn.html) for graphics foundations, ma
 - **Scope and next step:** Deterministic depth-first traversal, not a behavioral foraging model. Next: food, branch diameter, path selection and animation.
 - **Application:** Beetle movement and bird perches
 - **Before promotion:** compare fixed-seed output with the source method, record parameter limits and performance, and document any biological assumptions. Do not claim scientific validation without evidence.
+
+[The next flower](puya-watch/) extends this lesson with individual flower positions, development and environmental feedback. Follow a hovering bird through five visits, then compare its route with a bird that ignores depletion. [Worked example](learn.html#puya-to-game) · [Cajas trial](puya-watch/README.md)
 
 ### 13. Environmental growth — 1996
 

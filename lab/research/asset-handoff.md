@@ -41,6 +41,18 @@ Counts come from the checked-in glTF index accessors. The bundle lives in `exper
 
 The checked-in [Taller forest renderer](../polylepis-forest.mjs) and [walking benchmark](../../experiments/polylepis/benchmark-forest.mjs) provide a repeatable tree source and viewing conditions. A checked-in exporter for the exact game glTF and texture bundle was not identified in either repository. The current consumer can verify its bundle, but the bake cannot yet be rebuilt from the recorded pin and seeds alone. The next woodland promotion should capture geometry reduction and normalized height, material and atlas export, individual identities, an exact file list and byte or structured comparison. Preserve the verified bundle until that candidate has game evidence.
 
+## A crossing after rain
+
+[After the rain](../after-rain/) pairs the original Toreadora drainage window with a separate 21 m crossing. The stored [flow data](../after-rain/flow.bin) only match [this bed and these rocks](../after-rain/bed.mjs). A different cross-section needs a fresh solve. The water meshes, wet marks, stone observations and leaf path all share the same local metres and direction of flow. [Format and replay](../after-rain/README.md)
+
+For a first game trial, keep the crossing optional. Show the side channel from the air and the same five stones from a bank camera. Compare the player’s observations before and after a storm without the workshop chart. Measure visibility, sound, frame time and restoration of the event clock on return. The local experiment leaves the Cajas stream renderer, terrain, walking rules and saves unchanged.
+
+## Photographing a hummingbird on a Puya
+
+[The next flower](../puya-watch/) uses the Estrellascocha close-up preset at seeds 2611 and 7319. The [exporter](../../experiments/puya/export.mjs) writes one `flowers.json` per seed beside its full and mid GLBs. A record needs the plant instance, seed and bract number to identify the same lip after a detail change. Transform the lip with the plant, including its sway. The [trial adapter](../puya-watch/cajas-visitor.mjs) fits the game metaltail’s posed bill to that target. [Loader test, measurements and cameras](../puya-watch/README.md)
+
+Keep this trial separate from the pinned Botanical Walk plant and the bear’s breakable stalk. The rig identifies a useful point to measure. Its use here makes no species identification for the field photograph. For a first game trial, retain the hover image and ask for a second photo showing the bill reaching the flower. Check for wool and wing occlusion through the field camera before writing a contact observation. The existing game assets and save format are unchanged.
+
 ## Bear and flowering Puya
 
 The [Taller viewer](../../examples/wildlife/spectacled-bear-puya/index.html) renders the supplied standalone encounter with orbit and timeline controls. The [Cajas encounter](https://github.com/travispence/cajas-expedition/blob/f178d79/experiments/flight/FAUNA.md) imports a separate bear model and flowering Puya under `experiments/flight/data/fauna/models/`. In WebGL the encounter code controls motion, splits and caps flowering Puya geometry, aligns its grip points to the bear, represents progressive bites and emits debris. The rooted plant remains visible. This animated plant has its own geometry and contract beyond the separate botanical walk Puya. [Cajas encounter source](https://github.com/travispence/cajas-expedition/tree/f178d79/experiments/flight/js/fauna/bear-puya) · [Break and bite test](https://github.com/travispence/cajas-expedition/blob/f178d79/experiments/flight/tests/bear-puya.test.mjs)

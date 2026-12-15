@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The next flower · Taller del Páramo</title>
+  <link rel="stylesheet" href="../field-notebook/notebook.css">
+  <link rel="stylesheet" href="../../site-nav.css">
+  <link rel="stylesheet" href="./watch.css">
+  <script type="module" src="../../workshop-nav.js"></script>
+  <script type="module" src="./view.mjs"></script>
+</head>
+<body>
+  <div class="taller-bar" role="navigation" aria-label="Workshop">
+    <a class="taller-bar-brand" href="../../index.html">Taller del Páramo</a>
+    <a href="../../index.html#threads">Experiments</a>
+    <a href="../learn.html#puya-to-game">Field guide</a>
+    <a href="../research/#wave-9">Research log</a>
+  </div>
+  <main>
+    <header>
+      <h1>The next flower</h1>
+      <p>Woolly Puya <span>·</span> Simulated encounter</p>
+    </header>
+    <section class="watch" aria-label="Hummingbird watch">
+      <div class="lens">
+        <canvas aria-label="A hovering hummingbird and three flowers on a woolly Puya" role="img"></canvas>
+        <div id="markers" aria-hidden="true"></div>
+        <p id="loading" role="status">Growing the Puya…</p>
+        <noscript>This encounter needs JavaScript.</noscript>
+      </div>
+      <div class="prompt">
+        <div class="counter"><span id="number"></span><span id="wind"></span></div>
+        <div id="choose">
+          <h2 tabindex="-1" id="question-title">Which flower next?</h2>
+          <p id="clue"></p>
+          <div id="choices" aria-label="Predict a flower" role="group"></div>
+          <p class="advice">Pick a flower, then photograph the moment the bill touches a bloom. Keep an earlier hover for comparison.</p>
+        </div>
+        <div id="camera" hidden>
+          <h2 id="action"></h2>
+          <p id="feedback" role="status"></p>
+          <button class="primary" id="shutter">Take photo</button>
+          <div class="slider">
+            <label for="frame">Slow motion</label>
+            <span class="value" id="clock"></span>
+            <input type="range" id="frame" min="0" max="300" step="1" value="0">
+          </div>
+          <div class="transport">
+            <button id="play">Play</button>
+            <button id="step">Next moment</button>
+          </div>
+          <p class="advice"><span id="hint">Try a photo at the first hover, then another at contact. Press C for the shutter.</span><a id="hover-photo" hidden download>Download the hover photo</a></p>
+        </div>
+        <div id="record" hidden>
+          <h2 id="result" tabindex="-1"></h2>
+          <p id="caption"></p>
+          <button class="primary" id="next">Next visit</button>
+          <a id="save" download>Download photo</a>
+          <button class="plain" id="review" hidden>Compare photos</button>
+        </div>
+      </div>
+    </section>
+    <div class="under">
+      <span id="identity"></span>
+      <button class="plain" id="swap">Try the second plant</button>
+      <span id="mode" hidden>Canvas illustration · Bird drawn in front</span>
+    </div>
+    <section class="log" id="log" hidden>
+      <h2>Contact sheet</h2>
+      <p id="tally"></p>
+      <div id="prints"></div>
+      <p class="advice">Select a frame to download it. Photos stay here until you reload the page.</p>
+      <div id="pairs"></div>
+      <button id="resume" class="plain" hidden>Back to the watch</button>
+    </section>
+    <details id="compare">
+      <summary>What changes the route?</summary>
+      <div class="study">
+        <div>
+          <p>Each visit empties one flower. The bird skips that flower on the next pass. It weighs the remaining nectar, shelter and distance to each of the others.</p>
+          <table aria-label="Flower visited on each pass and total nectar collected">
+            <thead><tr><th>Rule</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>Total</th></tr></thead>
+            <tbody id="routes"></tbody>
+            <tbody id="variant"></tbody>
+          </table>
+          <p>One full flower gives one unit. Underlined letters show where a route changes. The second bird assumes every flower is full. The third flies in calm air.</p>
+          <p id="explanation"></p>
+        </div>
+        <div>
+          <h3>Change one flower</h3>
+          <p id="question"></p>
+          <div class="slider">
+            <label for="refill" id="control-label"></label>
+            <output for="refill" class="value" id="amount"></output>
+            <input id="refill" type="range" min="0" max="100" step="1">
+          </div>
+          <p id="difference" role="status"></p>
+          <a id="try" target="_blank" rel="noopener">Play this variation in a new tab</a>
+        </div>
+      </div>
+    </details>
+    <section class="notes">
+      <h2>From field photograph to flight</h2>
+      <p>Travis Pence’s photograph near Estrellascocha shows turquoise flowers among woolly bracts. The two plants here grow from that one reference. The hummingbird, wind and nectar supply are simulated. Three marked flowers on each plant take part.</p>
+      <p>A photograph can show bill contact. It cannot tell us how much nectar the bird found or whether it carried pollen.</p>
+      <p><a href="../../experiments/puya/">Compare the photograph</a> · <a href="../learn.html#puya-to-game">How a flower becomes a target</a> · <a href="./sources.md">Field evidence and papers</a> · <a href="./README.md">Measurements and game trial</a></p>
+    </section>
+  </main>
+</body>
+</html>

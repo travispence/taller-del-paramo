@@ -239,10 +239,10 @@ function sliver(mesh, frame, length, width, c) {
 // a single white-woolly peduncle over 1 m tall, covered in brown, woolly,
 // long-pointed bracts up to 10 cm; blue-green flowers 2.5 cm with yellow-orange
 // stamens in the club-shaped head (Minga et al. 2016).
-function puya(options, fieldHead = false, woolGroups) {
+function puya(options, fieldHead = false, woolGroups, flowers) {
   const o = plantSettings('puya', options);
   const c = {wool: hex('#cfd1cc'), bract: hex('#685b4b'), flower: hex('#56899e'), stamen: hex('#df8c2a'), leaf: hex('#54553e'), dry: hex('#82735a')};
-  const fieldCrown = fieldHead ? puyaWoollyHead(o.seed, o.flowering, woolGroups) : null;
+  const fieldCrown = fieldHead ? puyaWoollyHead(o.seed, o.flowering, woolGroups, flowers) : null;
   const leaves = o.leaves, nodes = o.bracts, rise = o.rise, base = 0.14, top = nodes * rise, headStart = Math.min(o.headStart, top * 0.9);
   // Position in the woolly head, 0 at its base and 1 at the tip; negative on the peduncle.
   const inHead = z => (z - headStart) / (top - headStart);
@@ -306,12 +306,13 @@ function puyaFlower(mesh, frame, stage, c) {
     const mouth = orient(frame, [['f', 0.02]]);
     for (let k = 0; k < 3; k++) blade(mesh, orient(mouth, [['/', k * 120], ['&', 55]]), {length: 0.016, width: v => 0.008 * Math.sin(Math.PI * Math.min(1, v * 1.1)) + 0.001, bend: -0.6, nu: 2, nv: 3, colour: () => c.flower});
     for (let k = 0; k < 3; k++) sliver(mesh, orient(mouth, [['/', k * 120 + 60], ['&', 15]]), 0.012, 0.002, c.stamen);
+    return mouth;
   }
 }
 
 // The Estrellascocha candidate varies the silhouette and wool together. A
 // smooth field around the spiral groups neighbouring bracts into patches.
-function puyaWoollyHead(seed, flowering, woolGroups) {
+function puyaWoollyHead(seed, flowering, woolGroups, flowers) {
   const phase = random(seed ^ 0x70ae)() * 2 * Math.PI;
   const c = {
     wool: hex('#e8e7dc'), shadow: hex('#97968a'), bract: hex('#514637'),
@@ -393,7 +394,10 @@ function puyaWoollyHead(seed, flowering, woolGroups) {
       const ring = Math.exp(-((t - 0.48) ** 2) / 0.055) + 0.4 * Math.exp(-((t - 0.88) ** 2) / 0.02);
       if (t > 0.12 && t < 0.98 && bloom() < flowering * ring * (0.18 + exposure * 0.82)) {
         const f = orient(frame, [['&', lerp(52, 78, bloom())], ['/', lerp(-40, 40, bloom())], ['f', size * 0.59]]);
-        puyaFlower(mesh, f, (t - 0.12) / 0.85, c);
+        const lip = puyaFlower(mesh, f, (t - 0.12) / 0.85, c);
+        // The lip is shared by all three petals. Record it before thinning
+        // the wool, so a visit belongs to the bract across both mesh tiers.
+        if (lip) flowers?.push({ bract: n, mouth: lip.pos, outward: lip.H });
       }
     }
   };
@@ -405,8 +409,8 @@ export const growEstrellascochaPuyaV1 = options => puya(options, true);
 // Filter the already-grown individual. Keep the larger strands on each bract;
 // a higher fringe quota preserves more of the irregular outline at a distance.
 export function growEstrellascochaPuyaDetailV1(options) {
-  const groups = [];
-  const full = puya(options, true, groups);
+  const groups = [], flowers = [];
+  const full = puya(options, true, groups, flowers);
   const omit = new Uint8Array(full.idx.length);
   for (const { felt, fringe } of groups) {
     for (const [strands, proportion] of [[felt, 0.31], [fringe, 0.55]]) {
@@ -427,7 +431,7 @@ export function growEstrellascochaPuyaDetailV1(options) {
     }
     middle.idx.push(compacted[original]);
   }
-  return { full, middle };
+  return { full, middle, flowers };
 }
 
 // Chuquiraga jussieui. A shrub of 0.5–2 m with short, sturdy stems from the

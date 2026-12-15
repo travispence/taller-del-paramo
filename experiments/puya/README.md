@@ -27,6 +27,8 @@ node experiments/puya/export.mjs variation
 
 The viewer draws the orthographic head plates from the preset in the browser. The export recipe writes complete plant SVG and GLB files under `out/puya/estrellascocha-wool-v1-<seed>/`. The fixture checks mesh determinism for both seeds and confirms that the current default generator reproduces the bundled SVG and GLB bytes.
 
+Both export levels also write the same `flowers.json` for a given seed. It records the lip and direction of each open flower in plant coordinates for [The next flower](../../lab/puya-watch/). [Format and loader comparison](../../lab/puya-watch/README.md)
+
 ## Mid-distance export
 
 The mid-detail export grows the same individual once. It retains the largest 31% of felt ribbons and 55% of outer fringe ribbons per bract, rounding each quota up and ranking by length × width. All retained triangles keep their exact positions and colors. The bloom schedule, bracts, core and rosette are shared with the full-detail mesh. The verification fixture checks the ordered triangle subset, deterministic output and byte equality for the original default and both full-detail GLBs.

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>After the rain · Taller del Páramo</title>
+  <link rel="stylesheet" href="../field-notebook/notebook.css">
+  <link rel="stylesheet" href="../../site-nav.css">
+  <link rel="stylesheet" href="rain.css">
+  <script type="module" src="../../workshop-nav.js"></script>
+  <script type="module" src="view.mjs"></script>
+</head>
+<body>
+  <nav class="taller-bar" aria-label="Workshop">
+    <a class="taller-bar-brand" href="../../index.html">Taller del Páramo</a>
+    <a href="../../index.html#threads">Experiments</a>
+    <a href="../learn.html#rain-to-game">Field guide</a>
+    <a href="../research/#wave-10">Research log</a>
+  </nav>
+  <main>
+    <header><h1>After the rain</h1><p>Laguna Toreadora · Simulated crossing</p></header>
+    <section class="desk" aria-label="Water experiment">
+      <div class="stage">
+        <div class="frame">
+          <canvas tabindex="0" id="water" aria-label="Rocky páramo stream. Drag or use the arrow keys to change the view. Tap water to float a leaf."></canvas>
+          <p id="status" role="status">Tracing water through the valley…</p>
+          <noscript>Enable JavaScript to run the water model.</noscript>
+        </div>
+        <div class="tools">
+          <div id="views" class="switch" role="group" aria-label="View">
+            <button data-view="bank" aria-pressed="true">Bank</button>
+            <button data-view="close" aria-pressed="false">Rapids</button>
+            <button data-view="above" aria-pressed="false">Above</button>
+          </div>
+          <span id="fallback" hidden>Flow map · Canvas</span>
+          <button class="plain" id="sound" aria-pressed="false">Sound off</button>
+          <button class="plain" id="motion">Pause water</button>
+        </div>
+        <p class="hint" id="pointer">Drag to look around. Tap the current to release a leaf.</p>
+      </div>
+      <div class="gauge">
+        <div class="reading"><h2 id="phase">At the ford</h2><output id="clock" for="minute"></output></div>
+        <div class="legend"><span>Flow <strong id="flow"></strong></span><span>Rain <strong id="rain"></strong></span></div>
+        <div class="chart">
+          <svg viewBox="0 0 300 95" preserveAspectRatio="none" role="img" aria-label="Stream flow curve with rainfall bars and the selected time">
+            <path id="fill"/><path id="curve"/><path id="bars"/>
+            <line id="cursor" y1="0" y2="95"/><circle id="dot" r="4"/>
+          </svg>
+          <input id="minute" aria-label="Minute of storm" type="range" min="0" max="75" step=".25" value="0">
+        </div>
+        <div class="times">
+          <button data-time="before">Before</button>
+          <button data-time="rain">Rain stops</button>
+          <button data-time="peak">Peak</button>
+          <button data-time="after">After</button>
+        </div>
+        <button id="run" class="primary" disabled>Replay storm</button>
+        <div class="controls">
+          <div><span>Rainfall</span><div class="switch" role="group" aria-label="Rainfall">
+            <button data-storm="shower" aria-pressed="false">Shower</button>
+            <button data-storm="downpour" aria-pressed="true">Downpour</button>
+          </div></div>
+          <div><span>Ground</span><div class="switch" role="group" aria-label="Initial ground">
+            <button data-soil="dry" aria-pressed="false">Dry</button>
+            <button data-soil="wet" aria-pressed="true">Wet</button>
+          </div></div>
+        </div>
+        <div class="crossing">
+          <div class="stats"><span>Stone tops exposed</span><strong id="stones"></strong></div>
+          <div class="stats"><span>Side channel</span><strong id="branch"></strong></div>
+          <button id="leaf" disabled>Float a leaf</button>
+          <label id="trace-option" hidden><input type="checkbox" id="overlay" checked> Dotted path before the rain</label>
+          <p id="track" class="hint">Watch which way it goes around the big rock.</p>
+        </div>
+      </div>
+    </section>
+    <section class="below">
+      <div>
+        <h2>Where did the water come from?</h2>
+        <p id="story"></p>
+        <p>Choose <b>Before</b>, then <b>Above</b> and <b>Float a leaf</b>. Repeat at <b>Peak</b>. Watch the split around the rock just upstream of the five stepping stones. The yellow line follows the current at the selected minute.</p>
+        <details><summary>Read the water balance</summary>
+          <p>Totals cover the full 75 minutes and exclude the steady background stream. Soil storage includes interception and infiltration. The last row includes water still on its way to the gauge.</p>
+          <dl id="budget"></dl>
+          <p>Rain travels over an existing 40 m terrain grid near Laguna Toreadora. The linked 21 m crossing is an invented test site. Flow, rainfall, stone heights and timing are game parameters. This study cannot tell you where or when to cross a real stream.</p>
+        </details>
+        <p class="links"><a href="../learn.html#rain-to-game">Read the lesson</a> · <a href="../stream-reaches/">Shape a stream</a> · <a href="README.md">Model and tests</a></p>
+      </div>
+      <figure>
+        <canvas id="basin" width="640" height="400" role="img" aria-label="Relief of the area west of Laguna Toreadora. Contributing land cells are shaded gold and drain to a white gauge. North is up."></canvas>
+        <figcaption>107 cells feed the white point. North is up. <a href="../drainage/">Explore the terrain</a> · <a href="../../CREDITS.md">Source credits</a></figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The river remembers · Taller del Páramo</title>
+  <link rel="stylesheet" href="../field-notebook/notebook.css">
+  <link rel="stylesheet" href="../../site-nav.css">
+  <link rel="stylesheet" href="river.css">
+  <script type="module" src="../../workshop-nav.js"></script>
+  <script type="module" src="study.mjs"></script>
+</head>
+<body>
+  <nav class="taller-bar" aria-label="Workshop">
+    <a class="taller-bar-brand" href="../../index.html">Taller del Páramo</a>
+    <a href="../learn.html#river-memory">Field guide</a>
+  </nav>
+  <main>
+    <header>
+      <h1>The river remembers</h1>
+      <span>Quebrada Osohuaycu · Simulated confluence</span>
+    </header>
+    <div class="desk">
+      <figure>
+        <div class="plate">
+          <canvas id="water" width="1200" height="840" role="img" aria-label="Illustrated overhead view. The west branch enters from the left across a low gravel bar. The north branch enters from the top. Both flow out at lower right."></canvas>
+          <div class="caption west">West <span id="w-trend"></span></div>
+          <div class="caption north">North <span id="n-trend"></span></div>
+          <div class="caption bar" id="bar"></div>
+          <button id="motion" type="button" aria-pressed="false">Pause water</button>
+        </div>
+        <figcaption><span><span>Illustrative streambed · </span><a href="README.md">Model and assumptions</a></span>
+          <a id="game" href="https://travispence.github.io/cajas-expedition/experiments/flight/?watch=osohuaycu&amp;walkView=first">Walk in Cajas ↗</a>
+        </figcaption>
+      </figure>
+      <section aria-label="Storm controls">
+        <div class="row"><h2 id="phase">After the rain</h2><output id="clock" for="minute"></output></div>
+        <div class="legend"><span>West branch</span><span>North branch</span></div>
+        <div class="chart">
+          <svg viewBox="0 0 300 112" role="img" aria-label="Relative stream levels over 75 simulated minutes. Rain stops at minute 13." preserveAspectRatio="none">
+            <path d="M0 103H300 M0 55H300 M0 7H300" fill="none" stroke="var(--line)" stroke-width=".7"/>
+            <path d="M0 7H52V103H0Z" fill="#59674f" opacity=".085"/>
+            <g fill="none" stroke-width="2.4">
+              <path id="west" stroke="var(--west)"/>
+              <path id="north" stroke="var(--north)" stroke-dasharray="6 3"/>
+            </g>
+            <line id="cursor" y1="1" y2="109" stroke="var(--ink)" stroke-width="1.1"/>
+            <circle id="dot-w" r="4.8" stroke="white" fill="var(--west)"/>
+            <circle id="dot-n" r="4.8" stroke="white" fill="var(--north)"/>
+          </svg>
+          <input id="minute" type="range" min="0" max="75" step=".1" aria-label="Minute of storm">
+        </div>
+        <div class="axis"><span>0</span><span>25</span><span>50</span><span>75 min</span></div>
+        <div class="times">
+          <button data-time="0">Before</button><button data-time="13">Rain ends</button>
+          <button data-time="21">Bar opens</button><button data-time="48">Drying</button>
+        </div>
+        <button id="play">Replay storm</button>
+        <fieldset>
+          <legend>West headwaters</legend>
+          <div class="switch">
+            <button data-kind="0">Steep slope</button><button data-kind="2">Wetland</button><button data-kind="3">Lake</button>
+          </div>
+        </fieldset>
+        <div class="compare">
+          <h2>Same water level</h2>
+          <p id="note">Compare the west bank before and after its peak.</p>
+          <div class="switch"><button id="rise">On the rise</button><button id="fall">On the way down</button></div>
+        </div>
+      </section>
+    </div>
+    <noscript>Enable JavaScript to run the storm experiment.</noscript>
+  </main>
+</body>
+</html>

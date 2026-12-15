@@ -27,7 +27,9 @@ const THREADS = {
   teal: { title: 'Andean teal', statuses: ['game'] },
   inlet: { title: 'Taitachugo inlet and reeds', statuses: ['study'] },
   streams: { title: 'Streams and cascades', statuses: ['game'] },
+  'after-rain': { title: 'After the rain', statuses: ['cand'] },
   togllacocha: { title: 'Togllacocha cushion wetland', statuses: ['game'] },
+  'puya-watch': { title: 'The next flower', statuses: ['cand'] },
   bear: { title: 'Oso de anteojos and the flowering Puya', statuses: ['game'] },
 };
 
@@ -59,6 +61,8 @@ export const PLACES = [
     ['lab/index.html#community', 'Where plants grow', 'communities'],
   ]],
   ['Lake shores and streams', [
+    ['lab/river-memory/', 'The river remembers', 'after-rain'],
+    ['lab/after-rain/', 'After the rain', 'after-rain'],
     ['examples/wildlife/andean-teal/', 'Andean teal viewer', 'teal'],
     ['examples/wildlife/andean-teal/group.html', 'Teal in the shallows', 'teal'],
     ['lab/inlet/', 'Taitachugo inlet', 'inlet'],
@@ -66,6 +70,7 @@ export const PLACES = [
     ['lab/togllacocha/', 'Togllacocha cushion wetland', 'togllacocha'],
   ]],
   ['Wildlife encounters', [
+    ['lab/puya-watch/', 'The next flower', 'puya-watch'],
     ['examples/wildlife/spectacled-bear-puya/', 'Oso de anteojos and the Puya', 'bear'],
   ]],
 ];
@@ -134,6 +139,12 @@ function readinessBadges(thread) {
 function renderWorkshopMap() {
   const glance = document.querySelector('.glance');
   if (!glance) return;
+  // Preserve links to the old collection viewer on the local server too,
+  // where the workshop map cannot run an inline script.
+  if (/[?&](group|item|plant)=/.test(location.search)) {
+    location.replace(href('collection.html') + location.search + location.hash);
+    return;
+  }
   const cards = [...document.querySelectorAll('#threads .thread')];
   const threads = cards.map(card => {
     const thread = THREADS[card.id];
