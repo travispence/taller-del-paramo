@@ -8,7 +8,8 @@
   },
   "scripts": {
     "start": "node server.mjs",
-    "check": "node scripts/check.mjs",
+    "test": "node --test \"lab/**/*.test.mjs\" \"scripts/**/*.test.mjs\"",
+    "check": "node scripts/check.mjs && npm test",
     "svg": "node scripts/svg-tool.mjs"
   },
   "dependencies": {

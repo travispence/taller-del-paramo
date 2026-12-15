@@ -25,4 +25,9 @@ The game uses the same memory.mjs and exposes its west gravel bar below 0.43. On
 
 ## Check the model
 
-Run `node --test lab/river-memory/memory.test.mjs` from the Taller root. The standalone game carries an identical copy in `experiments/flight/js/after-rain/memory.mjs`.
+Run `node --test lab/river-memory/memory.test.mjs` from the Taller root. For a game handoff, compare the copies and exercise the crossing with the game’s own inputs. Set `CAJAS_GAME` to that checkout.
+
+```sh
+cmp lab/river-memory/memory.mjs "${CAJAS_GAME:?Set the game checkout}/experiments/flight/js/after-rain/memory.mjs"
+node --test "$CAJAS_GAME/experiments/flight/tests/after-rain.test.mjs"
+```

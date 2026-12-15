@@ -59,8 +59,11 @@ The Gynoxys field-shrub models offer [tucshi hembra](https://travispence.github.
 
 The editor lives in `studio/`, the catalog and ready-to-use artwork in `examples/`, and the generators in `scripts/`. You can use the SVGs and models without starting the editor. The Cajas Expedition flora builder reads the generator modules and plant folders from this checkout. The game keeps its own runtime and copy of its selected assets. [Cajas Expedition](https://github.com/travispence/cajas-expedition)
 
+Run `npm run check` to check syntax, catalog references and model behavior without generating assets. Use `npm test` for all model tests or `node --test lab/river-memory/memory.test.mjs` for one study. When transferring a shared model, check [the game handoff](lab/river-memory/README.md) separately.
+
+These export commands write files.
+
 ```sh
-npm run check
 node scripts/build-lsystem-plants.mjs puya
 node tools/render-seeds.mjs shore 230
 ```
