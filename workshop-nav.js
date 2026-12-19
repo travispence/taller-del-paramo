@@ -29,7 +29,8 @@ const THREADS = {
   streams: { title: 'Streams and cascades', statuses: ['game'] },
   'after-rain': { title: 'After the rain', statuses: ['cand'] },
   togllacocha: { title: 'Togllacocha cushion wetland', statuses: ['game'] },
-  'puya-watch': { title: 'The next flower', statuses: ['cand'] },
+  'puya-watch': { title: 'The next flower', statuses: ['game'] },
+  'reed-patrol': { title: 'Reed patrol', statuses: ['game'] },
   bear: { title: 'Oso de anteojos and the flowering Puya', statuses: ['game'] },
 };
 
@@ -70,6 +71,7 @@ export const PLACES = [
     ['lab/togllacocha/', 'Togllacocha cushion wetland', 'togllacocha'],
   ]],
   ['Wildlife encounters', [
+    ['lab/reed-patrol/', 'Reed patrol', 'reed-patrol'],
     ['lab/puya-watch/', 'The next flower', 'puya-watch'],
     ['examples/wildlife/spectacled-bear-puya/', 'Oso de anteojos and the Puya', 'bear'],
   ]],

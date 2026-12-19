@@ -27,6 +27,7 @@ route('/lab/', 'lab/index.html', html);
 staticFile('/lab/index.html', html);
 staticFile('/lab/learn.html', html);
 const researchPages = {
+  '/lab/reed-patrol': ['flight.mjs', 'plate.mjs', 'study.mjs', 'study.css', 'README.md', 'patrol.webp'],
   '/lab/river-memory': ['river.css', 'study.mjs', 'memory.mjs', 'plate.mjs', 'README.md'],
   '/lab/after-rain': ['rain.css', 'view.mjs', 'basin.mjs', 'fields.mjs', 'bed.mjs', 'land.mjs',
     'surface.mjs', 'scene.mjs', 'tracer.mjs', 'flow.bin', 'README.md', 'ford.webp'],

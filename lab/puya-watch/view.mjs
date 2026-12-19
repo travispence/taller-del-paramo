@@ -267,6 +267,10 @@ function adjustRefill() {
   url.searchParams.set('seed', seed);
   url.searchParams.set('refill', value);
   $('try').href = url.href;
+  const local=['localhost','127.0.0.1'].includes(location.hostname);
+  const game=new URL(local?'http://'+location.hostname+':8794/experiments/flight/':'https://travispence.github.io/cajas-expedition/experiments/flight/');
+  game.search=new URLSearchParams({watch:'puya',seed,refill:value});
+  $('try-game').href=game.href;
 }
 
 function compare() {

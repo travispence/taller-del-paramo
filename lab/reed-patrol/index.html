@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" type="image/webp" href="./patrol.webp">
+  <title>Reed patrol · Taller del Páramo</title>
+  <link rel="stylesheet" href="../field-notebook/notebook.css">
+  <link rel="stylesheet" href="../../site-nav.css">
+  <link rel="stylesheet" href="./study.css">
+  <script type="module" src="../../workshop-nav.js"></script>
+  <script type="module" src="./study.mjs"></script>
+</head>
+<body>
+  <nav class="taller-bar" aria-label="Workshop">
+    <a class="taller-bar-brand" href="../../index.html">Taller del Páramo</a>
+    <a href="../../index.html#threads">Experiments</a>
+    <a href="../puya-watch/">The next flower</a>
+  </nav>
+  <main>
+    <header><h1>Reed patrol</h1><p>Red dragonfly &nbsp;·&nbsp; Simulated flight</p></header>
+    <section class="study" aria-label="Interception replay">
+      <div class="viewer">
+        <canvas id="pond" width="1000" height="600" role="img" aria-label="Side view of a red dragonfly launching from the left to intercept a midge travelling from right to left."></canvas>
+        <div class="transport">
+          <button id="play" type="button">Replay</button>
+          <input id="time" type="range" min="0" max="6.05" step=".01" aria-label="Replay time in seconds">
+          <output id="clock" for="time"></output>
+          <button id="impact" type="button">At strike</button>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="outcome" role="status">
+          <h2 id="status"></h2>
+          <p id="gap"></p>
+        </div>
+        <label for="course">Midge pace
+          <select id="course">
+            <option value="0">Steady</option>
+            <option value="1">Quick</option>
+            <option value="2">Darting</option>
+          </select>
+        </label>
+        <label for="launch">Launch time <output id="delay" for="launch"></output></label>
+        <input id="launch" type="range" min="0" max="8.33" step=".01" value="2.6">
+        <label for="wind">Wind drift <output id="drift" for="wind"></output></label>
+        <input id="wind" type="range" min="-100" max="100" step="1" value="0">
+        <div class="presets" role="group" aria-label="Wind presets">
+          <button data-wind="-60" type="button">Headwind</button>
+          <button data-wind="0" type="button">Still</button>
+          <button data-wind="70" type="button">Tailwind</button>
+        </div>
+        <label class="switch"><input type="checkbox" id="paths" checked>Show both paths</label>
+        <button id="solve" type="button">Find a launch time</button>
+      </div>
+    </section>
+    <footer><a id="export" download="reed-patrol.png" href="#">Save frame as PNG</a><a id="share" href="./">Link to this flight</a><a id="game" href="https://travispence.github.io/cajas-expedition/experiments/flight/?watch=dragonfly">Try this wind in Cajas ↗</a></footer>
+    <article>
+      <h2>Where the paths meet</h2>
+      <p>The red dot marks the midge at the instant the dragonfly closes its legs. If the dot falls inside the circle, the dragonfly catches it. Follow the gold curve from the reed and the dashed line from the right.</p>
+      <p>Start at 2.60 seconds in still air. Switch to a headwind without touching the timer. In this experiment the wind shifts only the dragonfly. Should it leave earlier or wait for the midge to come closer?</p>
+      <p>Quick and darting flights use the narrower catch circles from the second and third game courses. Each flight takes 1.15 seconds to reach the strike in slow motion. The distance scale belongs to this drawing. The timing, flight path and reach are invented for the game. <a href="./README.md">How the model works</a></p>
+    </article>
+  </main>
+</body>
+</html>
