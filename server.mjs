@@ -1,4 +1,5 @@
 import { createServer } from 'node:http';
+import { previewWorld, previewWaterways } from './lab/terrain/preview-world.mjs';
 import { readFile } from 'node:fs/promises';
 import { optimizeSvg, traceSvg, tracePresets } from './scripts/svg-tool.mjs';
 import { examples } from './examples/catalog.js';
@@ -26,7 +27,38 @@ route('/', 'studio/index.html', html);
 route('/lab/', 'lab/index.html', html);
 staticFile('/lab/index.html', html);
 staticFile('/lab/learn.html', html);
+// The local terrain lab shares the sibling game's public renderer and data.
+// Keep the server usable without that checkout. Never mount a project directory.
+const flight = '../cajas-expedition';
+const terrainPreview = '/lab/terrain/cajas/experiments/flight/js/taller-world.js';
+const streamPreview = '/lab/terrain/cajas/experiments/flight/js/taller-waterways.js';
+const previews = new Map([[terrainPreview, previewWorld], [streamPreview, previewWaterways]]);
+try {
+  const files = JSON.parse(await readFile(new URL(flight + '/files.json', import.meta.url), 'utf8'));
+  const types = { js, mjs: js, bin: 'application/octet-stream', json: 'application/json',
+    glb: 'model/gltf-binary', gltf: 'model/gltf+json', webp: 'image/webp', md: 'text/plain; charset=utf-8' };
+  const allow = [
+    /^\/studio\/dem-render\.js$/,
+    /^\/examples\/plants\/[\w-]+\/model\.glb$/,
+    /^\/experiments\/flight\/(?:DATA-SOURCES\.md|botanical\/plants\.js)$/,
+    /^\/experiments\/flight\/js\/(?:(?:taller-boulders|after-rain)\/)?[\w-]+\.m?js$/,
+    /^\/experiments\/flight\/vendor\/(?:addons\/[\w-]+\/[\w-]+|three\.(?:core|module))\.js$/,
+    /^\/experiments\/flight\/data\/(?:aerial|satellite|scenery|routes|terrain|land-cover|lake-surface|shorelines|shore-bank-grades|after-rain)\.\w+$/,
+    /^\/experiments\/flight\/data\/(?:(?:flora|polylepis|field-props)\/[\w-]+\.\w+|field\/(?:zones|sites)\.bin)$/,
+  ];
+  for (const path of files) {
+    if (!allow.some(pattern => pattern.test(path))) continue;
+    const type = types[path.split('.').at(-1)];
+    if (type) route('/lab/terrain/cajas' + path, flight + path, type);
+    if (path === '/experiments/flight/js/world.js') route(terrainPreview, flight + path, js);
+    if (path === '/experiments/flight/js/field-landscape.js') route(streamPreview, flight + path, js);
+  }
+} catch (error) {
+  if (error.code !== 'ENOENT') console.warn('Terrain Studio could not load the Cajas manifest.', error.message);
+}
+
 const researchPages = {
+  '/lab/terrain': ['studio.css', 'studio.mjs', 'model.mjs', 'lake-editor.mjs', 'lake-field.mjs', 'live-lakes.mjs', 'landscape.mjs', 'materials.mjs', 'travel.mjs', 'ground.mjs', 'contact.mjs', 'README.md'],
   '/lab/reed-patrol': ['flight.mjs', 'plate.mjs', 'study.mjs', 'study.css', 'README.md', 'patrol.webp'],
   '/lab/river-memory': ['river.css', 'study.mjs', 'memory.mjs', 'plate.mjs', 'README.md'],
   '/lab/after-rain': ['rain.css', 'view.mjs', 'basin.mjs', 'fields.mjs', 'bed.mjs', 'land.mjs',
@@ -202,7 +234,9 @@ createServer(async (req, res) => {
   if (req.method === 'GET' && assets.has(pathname)) {
     const [file, type] = assets.get(pathname);
     try {
-      send(res, 200, type, await readFile(new URL(file, import.meta.url)), pathname === '/lab/polylepis-crossing.html');
+      const bytes = await readFile(new URL(file, import.meta.url));
+      const body = previews.has(pathname) ? previews.get(pathname)(bytes.toString('utf8')) : bytes;
+      send(res, 200, type, body, pathname === '/lab/polylepis-crossing.html');
     } catch (error) {
       console.error(error.message);
       send(res, 500, 'text/plain', 'Could not read this studio asset.');

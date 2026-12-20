@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Terrain Studio · Taller del Páramo</title>
+  <link rel="icon" type="image/svg+xml" href="../../studio/icons.svg">
+  <link rel="stylesheet" href="../../studio/styles.css">
+  <link rel="stylesheet" href="./studio.css">
+  <script type="module" src="./studio.mjs"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <a href="../../" title="Back to Taller del Páramo" aria-label="Back to Taller del Páramo"><img src="../../studio/icons.svg" alt="" width="30" height="30"></a>
+      <h1>Terrain Studio</h1>
+    </div>
+    <div class="station" id="station" inert>
+      <select id="site" aria-label="Viewpoint"></select>
+      <div class="choices" role="group" aria-label="Travel">
+        <button id="walk" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="4" r="2"/><path d="m6 12 2-3 5-2-2 7 4 3 1 5m-5-8-2 5-4 2m8-13 3 4 4 1"/></svg>Walk</button>
+        <button id="flight" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 10 20-8-8 20-3-9-9-3Zm9 3L22 2"/></svg>Fly</button>
+      </div>
+      <button class="icon-button" id="home" title="Reset viewpoint" aria-label="Reset viewpoint"><svg aria-hidden="true"><use href="../../studio/icons.svg#replay"/></svg></button>
+    </div>
+    <div class="actions">
+      <button class="icon-button" id="help" title="Controls and sources" aria-label="Controls and sources"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.7 2.7 0 1 1 4 2.4c-.9.5-1.4 1-1.4 2.1m0 3h.01"/></svg></button>
+      <button class="button quiet" id="presets" aria-label="Presets" title="Presets" disabled><svg aria-hidden="true"><use href="../../studio/icons.svg#folder"/></svg><span>Presets</span></button>
+      <button class="button primary" id="save" disabled>Save<span> preset</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="preview" aria-label="Live landscape">
+      <div id="view">
+        <canvas id="scene" tabindex="0" aria-label="Cajas terrain. Drag to look around. Use W A S D to travel and arrow keys to look. In Fly, click a lake to edit its elevation or select it under Relief."></canvas>
+        <div id="comparison" hidden>
+          <button id="leftLabel" title="Show only the reference"></button>
+          <button id="rightLabel" title="Show only the edit"></button>
+          <div id="handle" role="slider" tabindex="0" aria-label="Reference share of the view" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg>
+          </div>
+        </div>
+        <div id="coordinates"><span id="height"></span><span id="clearance"></span></div>
+        <div id="message" role="status" hidden></div>
+        <div class="loading" id="loading">
+          <canvas id="profile" aria-hidden="true" width="1440" height="760"></canvas>
+          <div role="status">
+            <h2 id="loadingTitle">Opening Cajas</h2>
+            <progress id="progress" max="100" value="2"></progress>
+            <p id="loadingText">Connecting to the local landscape…</p>
+            <button id="retry" class="button secondary" hidden>Reload studio</button>
+          </div>
+        </div>
+      </div>
+      <div class="transport" id="transport" inert>
+        <button class="button" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="symbol" d="M6 4v16l13-8z"/></svg><span>Glide</span></button>
+        <select id="sky" aria-label="Lighting for both views"></select>
+        <span id="hint">Drag to look · WASD to move</span>
+        <button class="button" id="compare" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 2v20m-6-9 2-2 2 2m5 2 2-3 2 3"/></svg>Compare</button>
+        <button class="icon-button" id="focus" aria-label="Hide inspector" title="Hide inspector"><svg aria-hidden="true"><use href="../../studio/icons.svg#fit"/></svg></button>
+      </div>
+    </section>
+    <aside id="editor" aria-label="Terrain inspector" inert>
+      <div id="referenceBox" hidden>
+        <label for="reference">Left reference</label>
+        <select id="reference"></select>
+        <button class="button quiet" id="pin" title="Copy the current terrain and style to the left">Pin current</button>
+      </div>
+      <div class="row">
+        <h2 id="styleHeading">Style</h2>
+        <button class="button quiet" id="reset">Reset style</button>
+      </div>
+      <div id="looks" role="group" aria-labelledby="styleHeading"></div>
+      <div id="sectionList" class="choices" role="group" aria-label="Adjustments">
+        <button aria-pressed="true" data-panel="surface">Surface</button>
+        <button aria-pressed="false" data-panel="color">Color</button>
+        <button aria-pressed="false" data-panel="landforms">Relief</button>
+        <button aria-pressed="false" data-panel="plants">Plants</button>
+      </div>
+      <section id="surface" aria-label="Surface">
+        <label for="source">Ground texture</label>
+        <select id="source">
+          <option value="aerial">Aerial imagery · 2010</option>
+          <option value="satellite">Sentinel-2 · 2025–26</option>
+          <option value="illustrated">Illustrated ground</option>
+        </select>
+        <div data-controls="mix rock wet scale"></div>
+        <p class="note" id="sourceNote"></p>
+      </section>
+      <section id="color" aria-label="Color and finish" hidden>
+        <div data-controls="warmth saturation facets ink pixels"></div>
+      </section>
+      <section id="landforms" aria-label="Relief" hidden>
+        <fieldset class="fitting">
+          <legend>Fit to terrain</legend>
+          <label><input id="trails" type="checkbox" checked> Trails</label>
+          <label><input id="streams" type="checkbox" checked> Streams</label>
+          <label><input id="lakes" type="checkbox" checked> Lakes</label>
+        </fieldset>
+        <button id="baseline" class="button secondary">Compare original ground</button>
+        <div id="lakeLevels" role="group" aria-labelledby="lakeHeading">
+          <div class="row">
+            <h3 id="lakeHeading">Lake elevation</h3>
+            <button class="button quiet" id="mapped" title="Restore mapped elevations for all lakes">Reset all</button>
+          </div>
+          <div class="row" id="lakeChoice">
+            <select id="lake" aria-label="Lake to edit"></select>
+            <button class="icon-button" id="locateLake" title="Fly to selected lake" aria-label="Fly to selected lake">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg>
+            </button>
+          </div>
+          <div id="lakeEdit" hidden>
+            <div class="row">
+              <label for="lakeElevation"><input id="lakeElevation" type="number" step="0.1" inputmode="decimal" required aria-label="Lake elevation in metres above sea level" aria-describedby="lakeNote"> m ASL</label>
+              <output id="lakeValue" for="lakeLevel lakeElevation"></output>
+              <button class="icon-button" id="resetLake" aria-label="Restore mapped lake elevation"><svg aria-hidden="true"><use href="../../studio/icons.svg#replay"/></svg></button>
+            </div>
+            <input type="range" id="lakeLevel" step="0.1" aria-label="Change from mapped elevation in metres" aria-describedby="lakeNote">
+          </div>
+          <p id="lakeNote" class="note"></p>
+        </div>
+        <p class="note">Hill strengths on the 40 m elevation grid</p>
+        <div class="row relief-actions">
+          <button class="button secondary" id="plain">No added hills</button>
+          <button class="button secondary" id="defaults">Cajas hills</button>
+        </div>
+        <div data-controls="broad fold shoulder"></div>
+        <div class="row rebuild">
+          <button class="button secondary" id="apply" disabled>Rebuild terrain</button>
+          <button class="button quiet" id="undo" disabled>Discard</button>
+        </div>
+        <p id="pending" class="note" role="status"></p>
+      </section>
+      <section id="plants" aria-label="Plants and stones" hidden>
+        <div data-controls="grass trees scree"></div>
+        <p class="note">Thin the existing placements. Try the Polylepis grove on foot to see individual trees and tussocks.</p>
+      </section>
+    </aside>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <form method="dialog" class="row"><h2 id="guideTitle">Exploring Cajas</h2><button class="button quiet">Close</button></form>
+    <p>Choose a place and switch between its walking and flying viewpoints. Reset returns to the starting view.</p>
+    <dl>
+      <dt>Look</dt><dd>Drag the landscape or use the arrow keys.</dd>
+      <dt>Walk</dt><dd>W and S move forward and back. A and D sidestep. Choose Ruta 1 or the grove and press Play to follow the trail.</dd>
+      <dt>Fly</dt><dd>Hold W or choose Glide. Steer with A and D. Aim up or down to climb or dive. E lifts and Q descends while moving. S brakes.</dd>
+      <dt>Both</dt><dd>Space starts or stops travel. Hold Shift to speed up. Escape stops and restores the inspector.</dd>
+    </dl>
+    <h3>Two views, one route</h3>
+    <p>Compare keeps the left side fixed while you edit the right. Pin current copies your settings to the left. Drag the divider or use its arrow keys. Select either style name in the view to see it alone. Select again to return to the split. The right side guides movement. Each walker stays 1.85 m above its own ground. Flight matches altitude unless clearance requires a lift.</p>
+    <p>Changing styles keeps your hill settings. Use Rebuild terrain only after changing hill strengths or fitting switches. Save a preset to keep the result and viewpoint in this browser.</p>
+    <h3>Trails and water</h3>
+    <p>Under Relief, choose Compare original ground to see the same style before fitting. Try Ruta 1 hillside for a cut path, Hillside stream for a channel on a slope and Los Zharos for the lake basin. Change the checkboxes and rebuild to isolate each effect.</p>
+    <p>In Fly, click or tap a lake to pause and open its elevation under Relief. You can also choose a lake from the list and use the target button to fly there. Drag the slider or type an elevation up to 50 m above or below the mapped level. The water, islands and banks move as you edit. Save a preset to keep your changes.</p>
+    <p>The reset arrow restores one lake. Reset all restores every mapped elevation. Choose Mapped levels as the left reference to compare the changes. Press Escape to clear the highlight.</p>
+    <h3>Local data</h3>
+    <p>Copernicus GLO-30 · IGM / ETAPA lakes · © OpenStreetMap contributors · ESA WorldCover 2021 · Cuenca municipal orthophotography (CC BY-NC 2.0) · modified Copernicus Sentinel data 2025–26. The hills and individual placements are modeled.</p>
+    <a href="./cajas/experiments/flight/DATA-SOURCES.md" target="_blank" rel="noopener">Cajas data sources and credits ↗</a>
+  </dialog>
+  <dialog id="saveDialog" aria-labelledby="saveTitle">
+    <form method="dialog" class="row"><h2 id="saveTitle">Save preset</h2><button class="button quiet">Cancel</button></form>
+    <form id="saveForm">
+      <label for="name">Preset name</label>
+      <input id="name" type="text" required maxlength="48" autocomplete="off">
+      <p class="note">Includes the edited terrain, lighting and current viewpoint. The game stays unchanged.</p>
+      <p id="saveError" role="alert"></p>
+      <div class="row">
+        <button class="button secondary" id="export" type="button">Download JSON</button>
+        <button class="button primary" id="store">Save in browser</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="library" aria-labelledby="libraryTitle">
+    <form method="dialog" class="row"><h2 id="libraryTitle">Saved presets</h2><button class="button quiet">Close</button></form>
+    <div id="records"></div>
+    <p id="importError" role="alert"></p>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <button class="button secondary" id="open">Import JSON</button>
+  </dialog>
+</body>
+</html>

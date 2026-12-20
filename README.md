@@ -10,6 +10,10 @@ A local field-art studio for the plants, wildlife and landscapes of the Ecuadori
 
 **[Open the workshop map](https://travispence.github.io/taller-del-paramo/)** to read every experiment in one place. It groups the studies by where they belong in Cajas Expedition (field notebook, Ruta 1 and the Polylepis grove, the botanical walk, lake shores and streams, wildlife encounters). Each one shows what it taught us, whether it is already in the game, and which lesson explains the technique. A learning path ties the 19 algorithm lessons to the experiments they feed. The [collection viewer](https://travispence.github.io/taller-del-paramo/collection.html) still opens the plants, insects, landscapes and built environment.
 
+## Terrain Studio
+
+[Open Terrain Studio locally](http://127.0.0.1:8788/lab/terrain/) from **Explore** in the local editor. Compare six styles on the same walk or flight, adjust hills, fit trails and waterways into the ground, and save a browser preset or JSON. In **Fly**, click any lake and drag its elevation slider. The water and surrounding terrain move together as you drag. Run `npm start` here with the current `cajas-expedition` checkout beside this folder. The local preview uses the game’s WebGL 2 renderer. [Lower Charco 1](http://127.0.0.1:8788/lab/terrain/?site=charco&compare=levels) · [Compare the shoreline at Los Zharos](http://127.0.0.1:8788/lab/terrain/?site=zharos&compare=ground) · [Controls, sources and setup](lab/terrain/README.md)
+
 ## Work from a field observation
 
 **[After the rain](lab/after-rain/)** follows runoff from 107 Toreadora terrain cells into a modeled stream. Change the storm and ground, listen to the current and float a leaf past the same boulder twice. [Play locally](http://127.0.0.1:8788/lab/after-rain/) · [Read the study](lab/after-rain/README.md)
