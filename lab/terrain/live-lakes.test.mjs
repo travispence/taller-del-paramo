@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BufferAttribute } from 'three';
-import { makeGround } from './ground.mjs';
+import { lakeField } from './lake-field.mjs';
 import { liveLakes, livePlacements } from './live-lakes.mjs';
 
 // Two small lakes clip the same DEM triangle. The strip between them
@@ -16,11 +16,16 @@ function setup() {
     water:[6,1,100, 6.25,1,100, 6,1.25,100, 6.75,1,60, 7,1,60, 6.75,1.25,60],
     land:[6.25,1,100, 6.75,1,60, 6.75,1.25,60],
   }] };
-  const ground = makeGround({lakes:false});
-  ground.basins({meta,shoreData});
+  // Give the two shores their nearest half-cell samples. The clipped
+  // faces above determine the exact weights between the water planes.
+  const columns = 2*meta.nx-1, count = columns*(2*meta.ny-1);
+  const nearest = Int16Array.from({length:count},(_,i)=>+(i%columns>13));
+  const second = nearest.map(id=>1-id);
+  const distance = ids=>Float32Array.from(ids,(id,i)=>(i%columns-12-2*id)**2);
+  const field = lakeField({meta,shoreData},{columns,nearest,second,d1:distance(nearest),d2:distance(second)});
   const world = { lakes:meta.lakes, baseElevation:50, sampleBase:()=>7, sampleHeight:()=>8,
     sampleWaterLevel:x=>x===0 ? 50 : undefined, gridToWorld:(x,z,y=7)=>({x,y,z}) };
-  return { world, levels:liveLakes(world,ground.levels) };
+  return { world, levels:liveLakes(world,field) };
 }
 
 const attribute = (data, stride=3) => new BufferAttribute(new Float32Array(data),stride);

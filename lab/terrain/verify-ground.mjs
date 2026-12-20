@@ -2,9 +2,7 @@
 // checkout are sufficient. Keep changes in memory as Taller's server does.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { registerHooks } from 'node:module';
-import { previewWorld, previewWaterways } from './preview-world.mjs';
-import { makeGround } from './ground.mjs';
+import { lakeField } from './lake-field.mjs';
 import { liveLakes } from './live-lakes.mjs';
 import { style, originalGround, siteLakes } from './model.mjs';
 
@@ -16,22 +14,7 @@ const { shoreRingSegments } = await import(flight('js/shore-habitat.js'));
 const routes = JSON.parse(await readFile(flight('data/routes.json'),'utf8'));
 const hike = makeHike(routes);
 const source = flight('js/world.js');
-const transforms = new Map([
-  [source.href, previewWorld], [flight('js/field-landscape.js').href, previewWaterways],
-]);
-registerHooks({
-  resolve(specifier,context,next) {
-    return next(specifier==='./taller-waterways.js' && context.parentURL===source.href
-      ? './field-landscape.js' : specifier,context);
-  },
-  load(url,context,next) {
-    const module = next(url,context);
-    const edit = transforms.get(url);
-    if (!edit) return module;
-    const text = typeof module.source==='string' ? module.source : new TextDecoder().decode(module.source);
-    return { ...module, source:edit(text) };
-  },
-});
+const { makeGround, expeditionTerrain } = await import(flight('js/terrain/ground.js'));
 globalThis.fetch = async url => {
   const path = new URL(url);
   assert.ok(path.href.startsWith(flight('').href),'unexpected asset '+url);
@@ -43,8 +26,8 @@ globalThis.fetch = async url => {
 };
 const { createWorld } = await import(source);
 async function landscape(settings) {
-  const studioGround = makeGround(settings);
-  const world = await createWorld(new Scene(), { studioGround, hillRelief:settings, trailData:routes,
+  const studioGround = makeGround(settings,lakeField);
+  const world = await createWorld(new Scene(), { groundFit:studioGround, hillRelief:settings, trailData:routes,
     withPlantTextures:false, withTerrainMesh:settings.lakes, withMappedReaches:true, withFieldSites:true });
   return { world, studioGround };
 }
@@ -238,6 +221,7 @@ function uphill(world) {
 }
 
 const edit=style('original');
+for (const key of Object.keys(expeditionTerrain)) assert.deepEqual(edit[key],expeditionTerrain[key],key+' differs from the game');
 const reference=await landscape(originalGround(edit));
 const fitted=await landscape(edit);
 const levels=verifyLevels(reference.world,fitted.world,edit);

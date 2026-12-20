@@ -1,12 +1,13 @@
 import * as T from './cajas/experiments/flight/vendor/three.module.js';
-import { createWorld } from './cajas/experiments/flight/js/taller-world.js';
+import { createWorld } from './cajas/experiments/flight/js/world.js';
 import { createRoutes } from './cajas/experiments/flight/js/routes.js';
 import { makeHike } from './cajas/experiments/flight/js/expedition-route.js';
 import { loadGroundTexture } from './cajas/experiments/flight/js/scenery.js';
-import { makeFinish, terrainControls, blendGround, bankTextures, lakeSelection } from './materials.mjs';
-import { makeGround, bankAtlas } from './ground.mjs';
+import { makeFinish, terrainControls, lakeSelection } from './materials.mjs';
+import { makeGround } from './cajas/experiments/flight/js/terrain/ground.js';
+import { prepareTerrain } from './cajas/experiments/flight/js/terrain/detail.js';
 import { liveLakes, livePlacements } from './live-lakes.mjs';
-import { refineCell } from './contact.mjs';
+import { lakeField } from './lake-field.mjs';
 import { appliedLevels, worldPool, style } from './model.mjs';
 import { travel, cameraHeight, lakeView } from './travel.mjs';
 
@@ -68,10 +69,9 @@ export async function landscape(canvas, progress, notice) {
   const quality = canvas.clientWidth < 640 ? 'medium' : 'high';
   const pool = worldPool(async hillRelief => {
     const scene = new T.Scene();
-    const { lakes, streams } = hillRelief;
-    const studioGround = makeGround(hillRelief);
+    const groundFit = makeGround(hillRelief, lakeField);
     const world = await createWorld(scene, {
-      hillRelief, studioGround, trailData: routes, withGroundImagery: true, withWildFlora: true,
+      hillRelief, groundFit, trailData: routes, withGroundImagery: true, withWildFlora: true,
       withFieldSites: true, withMappedReaches: true, withPlantTextures: true, onProgress: progress,
     });
     await imagesReady;
@@ -89,22 +89,12 @@ export async function landscape(canvas, progress, notice) {
     const trails = createRoutes(world, routes, true);
     trails.configure({ osm: true, etapa: true, guides: false });
     scene.add(trails.group);
-    const field = studioGround.field;
-    if (field?.incision) {
-      const cut = new T.BufferAttribute(field.incision, 1);
-      world.streamMesh.geometry.setAttribute('studyCut', cut);
-      for (const mesh of world.streams.chunks.children) mesh.geometry.setAttribute('studyCut', cut);
-    }
     const configure = terrainControls(world, textures);
-    const levels = attachLakes(world, trails.group, studioGround.levels);
-    const detail = field && localGround(world, field, levels);
-    // Distances depend only on the mapped rings and channel lines. Share
-    // the atlas across terrain rebuilds and both sides of a comparison.
-    if ((lakes || streams) && !shores) {
-      const atlas = bankAtlas(world.meta, world.field?.drainage?.lines ?? [], renderer.capabilities.maxTextureSize);
-      shores = bankTextures(world, atlas);
-    }
-    blendGround(world, trails.group, hillRelief, shores);
+    const levels = attachLakes(world, trails.group, groundFit.levels);
+    // Both sides of a comparison share the same plan-view bank distances.
+    const surface = prepareTerrain(world, renderer.capabilities.maxTextureSize, {levels, maps:shores});
+    shores = surface.maps;
+    const detail = surface.update;
     const water = world.waterGroup.getObjectByName('Mapped Cajas lakes');
     const highlight = lakeSelection(water, world.lakes);
     const illuminate = lighting(scene, world);
@@ -318,99 +308,4 @@ function attachLakes(world, routes, field) {
     for (const mesh of dynamic) if (mesh.visible) instances(mesh);
   }
   return { set:levels.set, sample:field.sample, terrain, placements };
-}
-
-// Reuse the game's original indexed chunks outside a close, moving window.
-// Replace complete 40 m cells while they are close. Only those small ranges
-// are uploaded again on a cell crossing. Far triangles remain in their chunks.
-function localGround(world, field, levels) {
-  const { nx, ny, cell } = world.meta;
-  const parts = new Map(), visible = new Map();
-  let previous, stride = Infinity;
-  for (const mesh of world.terrainGroup.children) {
-    const match = /^Terrain (\d+),(\d+)$/.exec(mesh.name);
-    if (!match) continue;
-    const sx = +match[1], sy = +match[2];
-    if (sx > 0) stride = Math.min(stride, sx);
-    parts.set(sy*nx+sx, { geometry: mesh.geometry });
-  }
-  if (!Number.isFinite(stride)) throw Error('Cannot locate Cajas terrain chunks.');
-  function ranges(part) {
-    if (part.ranges) return part.ranges;
-    const { index, attributes: { position: p } } = part.geometry;
-    const cells = new Map();
-    // Keep each cell in a contiguous index range, including clipped shore
-    // triangles. Slivers on cell boundaries can round into the next cell.
-    for (let i=0; i<index.count; i+=3) {
-      const a=index.array[i], b=index.array[i+1], c=index.array[i+2];
-      const x=(p.getX(a)+p.getX(b)+p.getX(c))/3, z=(p.getZ(a)+p.getZ(b)+p.getZ(c))/3;
-      const id=Math.floor((world.depth/2-z)/cell)*nx+Math.floor((x+world.width/2)/cell);
-      if (!cells.has(id)) cells.set(id,[]);
-      cells.get(id).push(a,b,c);
-    }
-    let offset = 0;
-    for (const [id, faces] of cells) {
-      index.array.set(faces, offset);
-      cells.set(id, [offset, offset + faces.length]);
-      offset += faces.length;
-    }
-    upload(index, 0, offset);
-    return part.ranges = cells;
-  }
-  function upload(index, start, size) {
-    index.addUpdateRange(start, size);
-    index.needsUpdate = true;
-  }
-  function open(id) {
-    const gx = id % nx, gy = Math.floor(id/nx);
-    const part = parts.get((gy-gy%stride)*nx + gx-gx%stride);
-    if (!part) return;
-    const range = ranges(part).get(id);
-    if (!range) return;
-    const [start,end] = range;
-    const data = refineCell(part.geometry, start, end, field);
-    if (!data) return;
-    const geometry = new T.BufferGeometry();
-    geometry.setAttribute('position', new T.BufferAttribute(data.positions,3));
-    geometry.setAttribute('color', new T.BufferAttribute(data.colors,3));
-    geometry.setAttribute('normal', new T.BufferAttribute(data.normals,3));
-    geometry.setAttribute('streamBank', new T.BufferAttribute(data.bank,1));
-    geometry.setAttribute('studyFit', new T.BufferAttribute(data.profile,4));
-    geometry.setIndex(data.ids);
-    const mesh = new T.Mesh(geometry, world.terrainMaterial);
-    mesh.receiveShadow = true;
-    mesh.name = 'Fitted ground ' + id;
-    const unbind = levels.terrain(geometry);
-    const { index } = part.geometry, saved = index.array.slice(start,end);
-    index.array.fill(0,start,end);
-    upload(index, start, saved.length);
-    world.terrainGroup.add(mesh);
-    return () => {
-      unbind();
-      world.terrainGroup.remove(mesh);
-      geometry.dispose();
-      index.array.set(saved, start);
-      upload(index, start, saved.length);
-    };
-  }
-  return camera => {
-    const { x,y,z } = camera.position;
-    const gx = Math.floor((x + world.width/2)/cell), gy = Math.floor((world.depth/2-z)/cell);
-    const high = y - world.sampleBase(x,z) > 180;
-    const key = high ? -1 : gy*nx + gx;
-    if (key === previous) return;
-    previous = key;
-    const need = new Set();
-    if (!high) for (let j=gy-3; j<=gy+3; j++) for (let i=gx-3; i<=gx+3; i++) {
-      if (i<0 || i>=nx-1 || j<0 || j>=ny-1) continue;
-      const id = j*nx+i;
-      if (visible.has(id)) { need.add(id); continue; }
-      const west=i*cell-world.width/2, north=world.depth/2-(j+1)*cell;
-      for (let u=0; u<=cell && !need.has(id); u+=8) for (let v=0; v<=cell; v+=8) {
-        if (field.nearby(west+u,north+v)) { need.add(id); break; }
-      }
-    }
-    for (const [id, close] of visible) if (!need.has(id)) { close?.(); visible.delete(id); }
-    for (const id of need) if (!visible.has(id)) visible.set(id, open(id));
-  };
 }
