@@ -12,7 +12,7 @@ A local field-art studio for the plants, wildlife and landscapes of the Ecuadori
 
 ## Acoustic Landscape Studio
 
-[Walk toward Chica Hunanchi](http://127.0.0.1:8788/lab/acoustic/) from **Explore → Acoustic Landscape Studio** in the local editor. Put on headphones, choose **Listen** and **Follow trail**, and compare a field recording with a spatial mix of wind, grass, water and bird calls. Bring a local recording or a set of separate clips. [Controls and sound model](lab/acoustic/README.md)
+[Walk toward Chica Hunanchi](https://travispence.github.io/taller-del-paramo/lab/acoustic/) or open **Explore → Acoustic Landscape Studio** in the [local editor](http://127.0.0.1:8788/lab/acoustic/). Put on headphones, choose **Listen** and **Follow trail**, and compare a field recording with a spatial mix of wind, grass, water and bird calls. Eight recordings by Travis Pence are included. You can also open your own clips. [Controls and sound model](lab/acoustic/README.md)
 
 ## Terrain Studio
 

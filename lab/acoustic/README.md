@@ -1,6 +1,6 @@
 # Acoustic Landscape Studio
 
-[Open the listening walk](http://127.0.0.1:8788/lab/acoustic/) after starting Taller with `npm start`. The three-dimensional scene is an interpretation of the descent toward Chica Hunanchi in Cajas. Distances, slopes, shelter, shore and sound locations are simulated. The scene has no surveyed coordinates.
+[Open the listening walk](https://travispence.github.io/taller-del-paramo/lab/acoustic/) or run `npm start` and [listen locally](http://127.0.0.1:8788/lab/acoustic/). The three-dimensional scene is an interpretation of the descent toward Chica Hunanchi in Cajas. Distances, slopes, shelter, shore and sound locations are simulated. The scene has no surveyed coordinates.
 
 ## First listen
 
@@ -10,11 +10,11 @@
 4. Choose **Solo** to hear one layer. **Solo** on Birds previews a call when available. Press the same button again for the full mix. **Reset mix** clears Solo and restores the four levels.
 5. **Export profile** downloads settings and measurements for the separate recording set.
 
-## Recording and privacy
+## Recordings
 
-Recordings are private and excluded from Git. On this workstation the local set combines a Chica Hunanchi camera reference with processed camera excerpts from several Cajas outings. The cuts and source notes stay in the ignored `out/acoustic/` folder. The bird species are unidentified. Their positions, behavior and calls in this scene are illustrative.
+The studio loads [eight WAV excerpts](audio/) by Travis Pence at 48 kHz. The 38-second stereo reference comes from near Chica Hunanchi. Seven shorter clips come from camera recordings made on several Cajas outings and edited for Cajas Aire. The layer clips were mixed down to mono, faded and level-matched. Background noise was reduced on the two bird calls. The bird species are unidentified. Their positions and behavior in this scene are illustrative.
 
-On another machine choose **Open audio** to load one reference or select a set of files together. The session accepts browser-decodable mono or stereo audio, up to 64 MiB per file. For automatic local loading place WAV files with the names below in `out/acoustic/` before opening the studio.
+Choose **Open audio** to use another reference or select a set of files together. Use the filenames below for a set. The session accepts browser-decodable mono or stereo audio, up to 64 MiB per file.
 
 | File | Role |
 | --- | --- |
@@ -26,7 +26,7 @@ On another machine choose **Open audio** to load one reference or select a set o
 
 The seven optional clips each accept 0.5–45 seconds. Use short calls or brush contacts since they play once per event. Missing clips fall back to reference bands for wind and grass, simulated water if both shoreline slots are empty, and silence if both calls are absent. The mixer identifies fallback sources.
 
-Opening files replaces the current session only. Reload to return to the local set. The editor decodes and mixes on the device. The loopback server only serves the listed audio slots on requests with the studio header. Raw footage, private source notes and the enclosing directory are outside the route list.
+Opening files replaces the current session only. The editor decodes and mixes on the device. Reload to restore the included recordings.
 
 The version 2 profile contains the loaded slot names, local simulated positions in metres, view angles in radians, level settings in percent, nominal filter frequencies, measured digital levels and a 100 ms level envelope. It excludes the filename, samples and real coordinates. The format is experimental. It has no Cajas runtime importer yet.
 

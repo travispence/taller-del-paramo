@@ -51,12 +51,10 @@ try {
   if (error.code !== 'ENOENT') console.warn('Terrain Studio could not load the Cajas manifest.', error.message);
 }
 
-// Only expose the studio's fixed local slots. The source directory and notes stay private.
-const acousticClips = new Map(['field','wind','grass','brush','water','lap','birds','reply']
-  .map(key => [`/lab/acoustic/${key}.wav`, new URL(`./out/acoustic/${key}.wav`, import.meta.url)]));
-
 const researchPages = {
-  '/lab/acoustic': ['studio.css', 'studio.mjs', 'sound.mjs', 'land.mjs', 'scene.mjs', 'README.md'],
+  '/lab/acoustic': ['studio.css', 'studio.mjs', 'sound.mjs', 'land.mjs', 'scene.mjs', 'README.md',
+    'audio/field.wav', 'audio/wind.wav', 'audio/grass.wav', 'audio/brush.wav',
+    'audio/water.wav', 'audio/lap.wav', 'audio/birds.wav', 'audio/reply.wav'],
   '/lab/terrain': ['studio.css', 'studio.mjs', 'model.mjs', 'lake-editor.mjs', 'lake-field.mjs', 'live-lakes.mjs', 'landscape.mjs', 'materials.mjs', 'travel.mjs', 'README.md'],
   '/lab/reed-patrol': ['flight.mjs', 'plate.mjs', 'study.mjs', 'study.css', 'README.md', 'patrol.webp'],
   '/lab/river-memory': ['river.css', 'study.mjs', 'memory.mjs', 'plate.mjs', 'README.md'],
@@ -94,7 +92,7 @@ const researchPages = {
     'woodland.html', 'woodland.css', 'woodland.mjs', 'woodland-scene.mjs', 'walk-path.mjs',
     'README.md', 'detail-2611.webp', 'detail-7319.webp', 'notebook-estrellascocha-wool-v1-2611.webp'],
 };
-const researchTypes = { html, css, mjs: js, json: 'application/json', md: 'text/plain; charset=utf-8',
+const researchTypes = { html, css, mjs: js, wav: 'audio/wav', json: 'application/json', md: 'text/plain; charset=utf-8',
   bin: 'application/octet-stream',
   jpg: 'image/jpeg', webp: 'image/webp', glb: 'model/gltf-binary' };
 staticFile('/CREDITS.md', researchTypes.md);
@@ -227,17 +225,6 @@ createServer(async (req, res) => {
   if (req.method === 'GET' && (pathname === tealPath || pathname === bearPath || pathname === '/lab' || Object.hasOwn(researchPages, pathname))) {
     res.writeHead(308, { Location: `${pathname}/${search}` });
     res.end();
-    return;
-  }
-
-  // A custom header prevents cross-origin embeds and simple cross-origin requests.
-  if (req.method === 'GET' && acousticClips.has(pathname) && req.headers['x-taller-audio'] === 'local') {
-    try {
-      const bytes = await readFile(acousticClips.get(pathname));
-      send(res, 200, 'audio/wav', bytes);
-    } catch (error) {
-      send(res, error.code === 'ENOENT' ? 204 : 500, 'text/plain', '');
-    }
     return;
   }
 

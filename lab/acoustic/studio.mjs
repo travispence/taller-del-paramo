@@ -183,28 +183,31 @@ async function decode(file) {
   if(file.size>64*1024*1024) throw Error('Choose a clip under 64 MB.');
   return new OfflineAudioContext(2,1,48000).decodeAudioData(await file.arrayBuffer());
 }
-async function localClip(id) {
-  const response=await fetch('./'+id+'.wav',{headers:{'X-Taller-Audio':'local'}});
-  if(response.status===204 || response.status===404) return null;
-  if(!response.ok) throw Error('Could not read local audio. Open a recording to try again.');
+async function bundledClip(id) {
+  const response=await fetch('./audio/'+id+'.wav');
+  if(!response.ok) throw Error('Could not load the Cajas recordings. Reload or open your own audio.');
   return response.blob();
 }
 async function load(files) {
   const token=++revision;
   $('play').disabled=true;
-  status('Reading local audio…');
+  status(files ? 'Reading local audio…' : 'Loading Cajas recordings…');
   try {
     const group=files && files.length>1;
     const byName=new Map(files?.map(file=>[file.name.split('.')[0].toLowerCase(),file]));
     const reference=group ? byName.get('field') : files?.[0];
-    const file=files ? reference : await localClip('field');
-    if(!file) throw Error(group?'Include field.wav as the reference in a set.':'Open a local field recording to listen. WAV or MP3, 2 seconds to 3 minutes.');
+    if(group && !reference) throw Error('Include field.wav as the reference in a set.');
+    if(!files) {
+      await Promise.all(['field',...slots].map(async id=>byName.set(id,await bundledClip(id))));
+      if(token!==revision) return;
+    }
+    const file=reference ?? byName.get('field');
     const input=await decode(file);
     const next=analyse(input);
     const layers={};
     if(!files || group) {
       for(const id of slots) {
-        const clip=files ? byName.get(id) : await localClip(id);
+        const clip=byName.get(id);
         if(token!==revision) return;
         if(clip) layers[id]=prepareLayer(await decode(clip));
       }
@@ -228,7 +231,7 @@ async function load(files) {
     mode(spatial);
     $('volume').oninput();
     mix.update(p,0,settings,{...animal,call:null});
-    drawReference(reference?.name ?? 'Cajas · Local camera excerpt');
+    drawReference(reference?.name ?? 'Chica Hunanchi · Travis Pence');
     $('save').disabled=false;
     status('');
   } catch(error) {

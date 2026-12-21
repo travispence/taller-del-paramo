@@ -12,6 +12,10 @@ The Gynoxys field shrub variants distinguish the two species described in *Flora
 
 The teal’s model notes credit the plumage and motion references. Its viewer links to Ian Davies’s Cajas field recording on xeno-canto. [Andean teal credits](examples/wildlife/andean-teal/README.md#references-and-audio-credit)
 
+## Cajas field recordings
+
+Travis Pence recorded the eight [Acoustic Landscape Studio excerpts](lab/acoustic/audio/) on several outings in Cajas. The stereo reference comes from near Chica Hunanchi. Seven edited mono clips supply the wind, grass, shoreline and bird calls. [Recording details](lab/acoustic/README.md#recordings)
+
 ## Cajas terrain and lakes
 
 The terrain scenes use a 40 m grid prepared from Copernicus GLO-30 via OpenTopography. Lake outlines follow IGM’s *Lagos y Lagunas* layer via the ETAPA public map. Surveyed lake levels come from Mosquera and colleagues’ Cajas Massif lake inventory. Lake labels also draw on P. S. Chalco García’s 2015 toponymy dictionary. [Elevation dataset](https://doi.org/10.5069/G9028PQB) · [Copernicus licence](https://docs.sentinel-hub.com/api/latest/static/files/data/dem/resources/license/License-COPDEM-30.pdf) · [Lake inventory and morphometry, CC0](https://doi.org/10.5061/dryad.sn058)
