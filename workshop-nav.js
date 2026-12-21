@@ -38,7 +38,7 @@ const THREADS = {
 export const PLACES = [
   ['Start here', [
     ['index.html', 'Workshop map'],
-    ...(['localhost', '127.0.0.1'].includes(location.hostname) ? [['lab/terrain/', 'Terrain Studio']] : []),
+    ...(['localhost', '127.0.0.1'].includes(location.hostname) ? [['lab/terrain/', 'Terrain Studio'], ['lab/acoustic/', 'Acoustic Landscape Studio']] : []),
     ['lab/learn.html', 'Learning guide'],
     ['lab/', 'Algorithm lab'],
     ['lab/research/', 'Research log'],

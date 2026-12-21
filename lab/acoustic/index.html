@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Acoustic Landscape Studio · Taller del Páramo</title>
+  <link rel="icon" href="../../studio/icons.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../studio/styles.css">
+  <link rel="stylesheet" href="studio.css">
+  <script type="module" src="studio.mjs"></script>
+</head>
+<body>
+  <header>
+    <a href="../../" aria-label="Back to Taller del Páramo"><img src="../../studio/icons.svg" width="30" height="30" alt=""></a>
+    <h1>Acoustic Landscape Studio</h1>
+    <button class="button quiet" id="open" title="Open audio" aria-label="Open audio"><svg aria-hidden="true"><use href="../../studio/icons.svg#folder"/></svg><span>Open audio</span></button>
+    <input type="file" multiple hidden id="file" accept="audio/*,.wav,.mp3,.m4a,.flac">
+    <button class="button secondary" id="save" title="Export profile" aria-label="Export profile" disabled><svg aria-hidden="true"><use href="../../studio/icons.svg#download"/></svg><span>Export profile</span></button>
+  </header>
+  <main>
+    <section class="preview" aria-label="Listening walk">
+      <div id="view">
+        <canvas id="scene" tabindex="0" aria-label="Simulated Chica Hunanchi valley. Walk with W A S D or the up and down arrows. Turn with left and right arrows or drag."></canvas>
+        <canvas id="plan" width="256" height="256" aria-hidden="true"></canvas>
+        <div id="location"></div>
+        <button id="follow">Follow trail</button>
+        <div id="help"><b>W A S D</b> walk <b>← →</b> turn <b>Drag</b> look</div>
+        <div class="touch">
+          <button data-key="ArrowDown" aria-label="Walk backward">↓</button>
+          <button data-key="ArrowUp" aria-label="Walk forward">↑</button>
+        </div>
+        <p id="fallback" hidden>Map view · 3D needs WebGL 2</p>
+      </div>
+      <div class="transport">
+        <button class="button primary" id="play" disabled><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 3 16 10 5 17Z" fill="currentColor"/></svg><span>Listen</span></button>
+        <div class="wave">
+          <canvas width="1260" height="104" id="wave" aria-label="Peak levels of the field recording"></canvas>
+          <div id="cursor"></div>
+        </div>
+        <span id="time">0:00</span>
+        <div class="modes" role="group" aria-label="Compare playback">
+          <button id="dry" aria-pressed="false">Recording</button>
+          <button id="live" aria-pressed="true">Spatial mix</button>
+        </div>
+      </div>
+      <p id="status" role="status">Reading local audio…</p>
+    </section>
+    <aside>
+      <section>
+        <h2>Chica Hunanchi</h2>
+        <p>Simulated walk · Cajas, Ecuador</p>
+        <nav id="stations" aria-label="Jump to a listening point"></nav>
+        <p class="hint" id="hint"></p>
+      </section>
+      <section>
+        <div class="line"><h3>Spatial mix</h3><button class="button quiet" id="reset">Reset mix</button></div>
+        <div id="layers"></div>
+        <div class="volume">
+          <label for="volume">Volume</label>
+          <input type="range" min="0" max="100" id="volume" value="62">
+          <output for="volume" id="level">62%</output>
+        </div>
+      </section>
+      <section>
+        <h3>Reference recording</h3>
+        <p id="source">No recording loaded</p>
+        <dl id="stats"></dl>
+        <details>
+          <summary>How the mix works</summary>
+          <p>Recording plays the reference clip. Spatial mix places separate field clips in the valley. Use Solo to hear one layer. Solo on Birds also previews a call.</p>
+          <p>Gusts move the grass. The boulder shelters you. Leave the path to brush through tussocks or approach the lake to hear waves. The orange dot tracks a simulated bird. Its call follows it across the trail.</p>
+          <p>Open audio accepts a reference clip alone or a set. Select field.wav together with wind.wav, grass.wav, brush.wav, water.wav, lap.wav, birds.wav and reply.wav. Reload to restore the local set.</p>
+          <p>Missing layers use the reference’s low or high band, simulated water, or silence for birds. The wind bed always uses the reference’s low band. Field clips can include other sounds.</p>
+          <p>The map and sound positions are interpretations. Variation compares quiet and loud 100 ms windows. Profile JSON contains settings and measurements only. Audio stays local.</p>
+        </details>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>
