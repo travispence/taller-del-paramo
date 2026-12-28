@@ -34,12 +34,13 @@ try {
   const types = { js, mjs: js, bin: 'application/octet-stream', json: 'application/json',
     glb: 'model/gltf-binary', gltf: 'model/gltf+json', webp: 'image/webp', md: 'text/plain; charset=utf-8' };
   const allow = [
+    /^\/experiments\/flight\/data\/atmosphere\/(?:morning|inversion|ridge|storm|sunset)\.bin$/,
     /^\/studio\/dem-render\.js$/,
     /^\/examples\/plants\/[\w-]+\/model\.glb$/,
     /^\/experiments\/flight\/(?:DATA-SOURCES\.md|botanical\/plants\.js)$/,
-    /^\/experiments\/flight\/js\/(?:(?:taller-boulders|after-rain|terrain)\/)?[\w-]+\.m?js$/,
+    /^\/experiments\/flight\/js\/(?:(?:taller-boulders|after-rain|terrain|vegetation|hydrology|montane)\/)?[\w-]+\.m?js$/,
     /^\/experiments\/flight\/vendor\/(?:addons\/[\w-]+\/[\w-]+|three\.(?:core|module))\.js$/,
-    /^\/experiments\/flight\/data\/(?:aerial|satellite|scenery|routes|terrain|land-cover|lake-surface|shorelines|shore-bank-grades|after-rain)\.\w+$/,
+    /^\/experiments\/flight\/data\/(?:aerial|satellite|scenery|routes|terrain|land-cover|lake-surface|shorelines|shore-bank-grades|after-rain|night-sky)\.\w+$/,
     /^\/experiments\/flight\/data\/(?:(?:flora|polylepis|field-props)\/[\w-]+\.\w+|field\/(?:zones|sites)\.bin)$/,
   ];
   for (const path of files) {
@@ -51,7 +52,14 @@ try {
   if (error.code !== 'ENOENT') console.warn('Terrain Studio could not load the Cajas manifest.', error.message);
 }
 
+for(const sky of ['morning','inversion','ridge','storm','sunset']){
+  for(const view of ['shore','ridge','clouds']){
+    staticFile('/lab/atmosphere/views/'+sky+'-'+view+'.webp','image/webp');
+  }
+}
+route('/lab/atmosphere/recent.bin','output/atmosphere/recent.bin','application/octet-stream');
 const researchPages = {
+  '/lab/atmosphere': ['studio.css','studio.mjs','viewer.mjs','observation.mjs','README.md'],
   '/lab/acoustic': ['studio.css', 'studio.mjs', 'sound.mjs', 'land.mjs', 'scene.mjs', 'README.md',
     'audio/field.wav', 'audio/wind.wav', 'audio/grass.wav', 'audio/brush.wav',
     'audio/water.wav', 'audio/lap.wav', 'audio/birds.wav', 'audio/reply.wav'],
@@ -234,6 +242,11 @@ createServer(async (req, res) => {
       const bytes = await readFile(new URL(file, import.meta.url));
       send(res, 200, type, bytes, pathname === '/lab/polylepis-crossing.html');
     } catch (error) {
+      if(pathname==='/lab/atmosphere/recent.bin' && error.code==='ENOENT'){
+        res.writeHead(204,{'Cache-Control':'no-store'});
+        res.end();
+        return;
+      }
       console.error(error.message);
       send(res, 500, 'text/plain', 'Could not read this studio asset.');
     }

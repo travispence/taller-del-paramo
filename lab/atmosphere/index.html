@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cajas Atmospheric Observatory · Taller del Páramo</title>
+  <link rel="icon" type="image/svg+xml" href="../../studio/icons.svg">
+  <link rel="stylesheet" href="../../studio/styles.css">
+  <link rel="stylesheet" href="studio.css">
+  <script type="module" src="studio.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="identity">
+      <a class="brand-mark" href="../../" aria-label="Taller del Páramo"><svg aria-hidden="true"><use href="../../studio/icons.svg#pen"></use></svg></a>
+      <h1>Cajas <span>Atmospheric </span>Observatory</h1>
+    </div>
+    <nav id="scenes" aria-label="Sky study"></nav>
+    <button type="button" class="button secondary" id="share" aria-label="Copy view link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 4a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
+  </header>
+  <main>
+    <section id="viewer" aria-label="Toreadora reconstruction">
+      <div id="stage">
+        <img id="preview" alt="Midpoint preview of the simulated sky over Toreadora" fetchpriority="high" src="views/sunset-shore.webp">
+        <canvas id="land" tabindex="0" aria-label="Simulated atmosphere. Drag or use the arrow keys to look around. Plus and minus zoom. Home resets the view."></canvas>
+        <div id="location"><span id="place">Laguna Toreadora</span><span id="elevation"></span></div>
+        <button id="expand" class="icon-button" aria-label="Expand landscape" aria-pressed="false" title="Expand landscape">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+        </button>
+        <div id="notice" role="status">Preview · Loading Cajas terrain…</div>
+        <div id="stage-tools">
+          <div class="group" id="stations" role="group" aria-label="Camera position">
+            <button value="shore">Shore</button><button value="ridge">Summit</button><button value="clouds">Condor</button>
+          </div>
+          <div class="group" id="lens">
+            <button id="minus" aria-label="Zoom out">−</button>
+            <button id="reset" aria-label="Reset lens" title="Reset lens">1×</button>
+            <button id="plus" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="transport">
+        <button id="play" class="button primary"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 4v12l10-6z"/></svg><span>Play</span></button>
+        <div id="timeline">
+          <input type="range" id="seek" min="0" max="60" value="30" step="0.1" aria-label="Reconstruction time in Ecuador">
+          <div id="times" aria-hidden="true"></div>
+        </div>
+        <output id="clock" for="seek"></output>
+        <button class="button secondary" id="compare" aria-pressed="false" title="Use the original procedural sky with the same lighting and camera">Original sky</button>
+      </div>
+    </section>
+    <aside aria-label="Satellite comparison">
+      <div class="heading"><h2>GOES-19</h2>
+        <select id="band" aria-label="Satellite layer">
+          <option value="visible">Visible</option>
+          <option value="infrared">Infrared</option>
+          <option value="mask">Cloud mask</option>
+          <option value="height">Cloud tops</option>
+          <option value="depth">Optical depth</option>
+        </select>
+      </div>
+      <p id="date"></p>
+      <figure>
+        <canvas width="600" height="600" id="scan" tabindex="0" aria-label="North-up scan centred on Toreadora. Use arrow keys to inspect a pixel."></canvas>
+        <canvas width="256" height="4" id="scale" aria-hidden="true"></canvas>
+        <figcaption><span id="legend"></span><output id="readout"></output></figcaption>
+      </figure>
+      <div class="heading"><h2>Central 20 km</h2><span id="focus">Toreadora</span></div>
+      <dl>
+        <div><dt>Cloudy area</dt><dd id="percent">—</dd></div>
+        <div><dt>Median cloud top</dt><dd id="top">—</dd></div>
+      </dl>
+      <p id="note"></p>
+      <details>
+        <summary>How to read the sky</summary>
+        <p>Play compresses 20 minutes into one minute. The map shows the nearest scan. The landscape interpolates between scans. Times are scan midpoints in mainland Ecuador.</p>
+        <p>The white point marks the camera. Its fan shows the direction of view. Point at the map or use the arrow keys to sample a pixel. Home returns to the centre.</p>
+        <p>The square spans 20 km. Its statistics stay fixed as you sample. Cloud cover counts cloudy and probably cloudy pixels. Heights are estimated above sea level.</p>
+        <p>Pink hatching marks missing or rejected measurements. Cloud bases, fog, rain, haze and fine structure are modeled. This study cannot tell you whether a trail is safe.</p>
+        <p>Drag the landscape or use the arrow keys. Use + and − to zoom and Home to reset. Toggle Original sky for the same camera, time and lighting with the game’s procedural clouds.</p>
+        <label>Graphics <select id="quality"><option value="auto">Automatic</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+        <p><a id="source" target="_blank" rel="noopener">NOAA source file</a> · <a href="README.md">Method and sources</a></p>
+      </details>
+    </aside>
+  </main>
+</body>
+</html>
