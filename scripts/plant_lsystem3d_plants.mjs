@@ -239,10 +239,10 @@ function sliver(mesh, frame, length, width, c) {
 // a single white-woolly peduncle over 1 m tall, covered in brown, woolly,
 // long-pointed bracts up to 10 cm; blue-green flowers 2.5 cm with yellow-orange
 // stamens in the club-shaped head (Minga et al. 2016).
-function puya(options, fieldHead = false, woolGroups, flowers) {
+function puya(options, fieldHead = false, woolGroups, flowers, observation) {
   const o = plantSettings('puya', options);
   const c = {wool: hex('#cfd1cc'), bract: hex('#685b4b'), flower: hex('#56899e'), stamen: hex('#df8c2a'), leaf: hex('#54553e'), dry: hex('#82735a')};
-  const fieldCrown = fieldHead ? puyaWoollyHead(o.seed, o.flowering, woolGroups, flowers) : null;
+  const fieldCrown = fieldHead ? puyaWoollyHead(o.seed, o.flowering, woolGroups, flowers, observation) : null;
   const leaves = o.leaves, nodes = o.bracts, rise = o.rise, base = 0.14, top = nodes * rise, headStart = Math.min(o.headStart, top * 0.9);
   // Position in the woolly head, 0 at its base and 1 at the tip; negative on the peduncle.
   const inHead = z => (z - headStart) / (top - headStart);
@@ -266,26 +266,33 @@ function puya(options, fieldHead = false, woolGroups, flowers) {
         const {reach, azimuth, core} = fieldCrown.position(t, phi);
         return [m('F', rise, r * core), m('['), m('/', azimuth), m('&', 90), m('f', r * reach), m('^', 90), m('$'), m('~', 'fieldBract', t, phi, n), m(']'), m('P', n + 1)];
       }
-      return [m('F', rise, r * 1.5), m('['), m('/', n * 137.5), m('&', 90), m('f', r * 0.8), m('^', 90), m('$'), m('~', 'bract', inHead(z)), m(']'), m('P', n + 1)];
+      return [m('F', rise, r * 1.5), m('['), m('/', n * 137.5), m('&', 90), m('f', r * 0.8), m('^', 90), m('$'), m('~', 'bract', inHead(z), n), m(']'), m('P', n + 1)];
     }
   };
   const surfaces = {
     leaf(mesh, frame, [age], rng) {
       const dry = age < 0.24, length = (dry ? 0.84 : 1) * o.leafLength * lerp(0.8, 1, rng());
-      blade(mesh, frame, {length, width: v => 0.028 * (1 - v) ** 0.9 + 0.001, bend: dry ? -2.1 : lerp(-1.6, -0.35, age) * lerp(0.8, 1.2, rng()), keel: 0.6, nv: 8,
+      const bend = dry ? -2.1 : lerp(-1.6, -0.35, age) * lerp(0.8, 1.2, rng());
+      if (observation) return observation.leaf(mesh, frame, {age, length, bend, dry});
+      blade(mesh, frame, {length, width: v => 0.028 * (1 - v) ** 0.9 + 0.001, bend, keel: 0.6, nv: 8,
         colour: (s, v) => dry ? mix(c.dry, c.leaf, 0.2 + 0.3 * v) : mix(c.leaf, c.wool, s === 0.5 ? 0.12 : 0)});
     },
-    bract(mesh, frame, [t], rng) {
+    bract(mesh, frame, [t, n], rng) {
       const head = Math.max(0, t), size = lerp(0.06, 0.09, Math.min(1, head * 1.6)) * lerp(0.85, 1.1, rng());
       const tilt = orient(frame, [['&', lerp(24, 40, head) + lerp(-6, 6, rng())]]), wool = lerp(0.25, 0.5, rng());
-      blade(mesh, tilt, {length: size, width: v => size * 0.38 * Math.sin(Math.PI * Math.min(1, v * 1.25)) ** 0.7 + 0.001, bend: -0.9, keel: 0.4, nu: 2, nv: 4,
+      // In the older rosette model, colour and sliver placement consume
+      // the same stream that determines where the next flower will open.
+      const old = observation ? new Mesh() : mesh;
+      observation?.bract(mesh, frame, {n, t, tilt, size, density: wool});
+      blade(old, tilt, {length: size, width: v => size * 0.38 * Math.sin(Math.PI * Math.min(1, v * 1.25)) ** 0.7 + 0.001, bend: -0.9, keel: 0.4, nu: 2, nv: 4,
         colour: (s, v) => (v > 0.8 || (s === 1 && rng() < wool)) ? c.wool : c.bract});
       // Wool hanging from the bract edges.
-      for (let k = 0; k < 2; k++) sliver(mesh, orient(tilt, [['f', size * lerp(0.4, 0.9, rng())], ['/', lerp(-80, 80, rng())], ['&', lerp(50, 120, rng())]]), size * lerp(0.3, 0.6, rng()), 0.007, c.wool);
+      for (let k = 0; k < 2; k++) sliver(old, orient(tilt, [['f', size * lerp(0.4, 0.9, rng())], ['/', lerp(-80, 80, rng())], ['&', lerp(50, 120, rng())]]), size * lerp(0.3, 0.6, rng()), 0.007, c.wool);
       // Flowers between the head bracts, oldest lowest (acropetal, §3.3).
       if (t > 0.12 && t < 0.97 && rng() < o.flowering) {
         const f = orient(frame, [['&', lerp(55, 75, rng())], ['/', lerp(-30, 30, rng())], ['f', size * 0.25]]);
-        puyaFlower(mesh, f, (t - 0.12) / 0.85, c);
+        const lip = puyaFlower(mesh, f, (t - 0.12) / 0.85, c, observation, n);
+        if (lip) flowers?.push({ bract: n, mouth: lip.pos, outward: lip.H });
       }
     },
     fieldBract: fieldCrown?.bract,
@@ -296,7 +303,12 @@ function puya(options, fieldHead = false, woolGroups, flowers) {
   return interpret(word, {surfaces, rng, width: 0.07, colour: mix(c.bract, c.wool, 0.4), sides: 7});
 }
 
-function puyaFlower(mesh, frame, stage, c) {
+function puyaFlower(mesh, frame, stage, c, observation, n) {
+  if (observation) {
+    const lip = stage < .2 || stage > .85 ? undefined : orient(frame, [['f', .02]]);
+    observation.flower(mesh, frame, {n, stage, lip});
+    return lip;
+  }
   if (stage < 0.2) {
     blade(mesh, frame, {length: 0.014, width: v => 0.004 * (1 - v), bend: -0.8, colour: () => mix(c.flower, c.bract, 0.65)});
   } else if (stage > 0.85) {
@@ -312,7 +324,7 @@ function puyaFlower(mesh, frame, stage, c) {
 
 // The Estrellascocha candidate varies the silhouette and wool together. A
 // smooth field around the spiral groups neighbouring bracts into patches.
-function puyaWoollyHead(seed, flowering, woolGroups, flowers) {
+function puyaWoollyHead(seed, flowering, woolGroups, flowers, observation) {
   const phase = random(seed ^ 0x70ae)() * 2 * Math.PI;
   const c = {
     wool: hex('#e8e7dc'), shadow: hex('#97968a'), bract: hex('#514637'),
@@ -341,6 +353,10 @@ function puyaWoollyHead(seed, flowering, woolGroups, flowers) {
       const tilt = orient(frame, [['&', lerp(33, 60, density) + lerp(-9, 9, rng())]]);
       // Vary the keel and lean enough to break up repeated flat shoulders.
       const angled = orient(tilt, [['/', (density - 0.52) * 92]]);
+      if (observation) {
+        observation.bract(mesh, frame, {n, t, size, tilt: angled, density});
+        return bloomAt(mesh, frame, n, t, size, density);
+      }
       blade(mesh, angled, {
         length: size, width: v => size * 0.5 * Math.sin(Math.PI * Math.min(1, v * 1.15)) ** 0.62 + 0.001,
         bend: -0.72, keel: lerp(0.32, 0.72, density), nu: 5, nv: 6,
@@ -389,18 +405,29 @@ function puyaWoollyHead(seed, flowering, woolGroups, flowers) {
         fringe?.push({ first, end: mesh.idx.length, area: length * width });
       }
       woolGroups?.push({ felt, fringe });
+      bloomAt(mesh, frame, n, t, size, density);
+    }
+  };
+  function bloomAt(mesh, frame, n, t, size, density) {
       const bloom = random(seed ^ Math.imul(n + 1, 0x8da6b343));
       const exposure = 1 - density;
       const ring = Math.exp(-((t - 0.48) ** 2) / 0.055) + 0.4 * Math.exp(-((t - 0.88) ** 2) / 0.02);
       if (t > 0.12 && t < 0.98 && bloom() < flowering * ring * (0.18 + exposure * 0.82)) {
         const f = orient(frame, [['&', lerp(52, 78, bloom())], ['/', lerp(-40, 40, bloom())], ['f', size * 0.59]]);
-        const lip = puyaFlower(mesh, f, (t - 0.12) / 0.85, c);
+        const lip = puyaFlower(mesh, f, (t - 0.12) / 0.85, c, observation, n);
         // The lip is shared by all three petals. Record it before thinning
         // the wool, so a visit belongs to the bract across both mesh tiers.
         if (lip) flowers?.push({ bract: n, mouth: lip.pos, outward: lip.H });
       }
-    }
-  };
+  }
+}
+
+// Keep the original two kinds of rosette and the Estrellascocha visits
+// under a single set of productions, including when building a new surface.
+export function growPuyaSurfaces(options, fieldHead, observation) {
+  const flowers = [];
+  const mesh = puya(options, fieldHead, undefined, flowers, observation);
+  return {mesh, flowers};
 }
 
 // Opt-in, versioned field experiment. The studio and game keep growPlant('puya').
@@ -438,7 +465,7 @@ export function growEstrellascochaPuyaDetailV1(options) {
 // base; hard, spine-tipped leaves to 1.2 cm held out horizontally; compact heads
 // to 5 cm of spiny orange bracts with 20–45 yellow-orange florets and long
 // orange styles (Plantas nativas de los ecosistemas del Azuay, 2021).
-function chuquiraga(options) {
+function chuquiraga(options, detail) {
   const o = plantSettings('chuquiraga', options);
   const c = {leaf: hex('#405d2b'), head: hex('#d47133'), floret: hex('#e89721'), style: hex('#c9593a'), bud: hex('#8b603d'), stem: hex('#5c5a55')};
   const rng = random(o.seed);
@@ -486,6 +513,7 @@ function chuquiraga(options) {
       }
     }
   };
+  detail?.(surfaces, o, c);
   const word = derive([m('B')], productions, o.steps, rng);
   return interpret(word, {surfaces, rng, width: 0.006, colour: mix(c.stem, c.leaf, 0.5), e: 0.02, tropism: [0, 1, 0], sides: 4});
 }
@@ -494,7 +522,7 @@ function chuquiraga(options) {
 // leaves of 5–7 leaflets and terminal racemes of papilionaceous blue-purple
 // flowers to 10 mm, magenta, violet and white (Minga et al. 2016). Racemes are
 // open and acropetal (§3.3, eq. 3.3 with indexed flower stages Kᵢ → Kᵢ₊₁).
-function lupinus(options) {
+function lupinus(options, detail) {
   const o = plantSettings('lupinus', options);
   const c = {leaf: hex('#6c7f56'), stem: hex('#746350'), flower: hex('#745a96'), pale: hex('#c8c0dd')};
   c.bud = mix(c.flower, c.leaf, 0.35);
@@ -537,6 +565,7 @@ function lupinus(options) {
       return {p: [x, v * 0.009 * size, -0.002 * (1 - (s * 2 - 1) ** 2) - 0.002 * v], c: s === 0.5 && v <= 0.5 ? c.pale : c.flower};
     });
   };
+  detail?.(surfaces, o, c);
   const word = derive([m('B')], productions, o.steps, rng).map(mod => mod.s === 'K' ? m('~', 'flower', mod.p[0]) : mod);
   return interpret(word, {surfaces, rng, width: 0.008, colour: c.stem, e: 0.05, tropism: [0, 1, 0], sides: 4});
 }
@@ -545,7 +574,7 @@ function lupinus(options) {
 // crowded leaves to 1.5 cm; cymes of 1–3 flowers on pedicels to 15 mm; flowers to
 // 20 mm, the corolla globose-urceolate with overlapping, barely open petals,
 // bright yellow-orange with the exposed edge reddish to salmon-pink (Minga et al. 2016).
-function gentianella(options) {
+function gentianella(options, detail) {
   const o = plantSettings('gentianella', options);
   const c = {leaf: hex('#2d3f1b'), yellow: hex('#dcb318'), orange: hex('#df8c2a'), red: hex('#d54f4b')};
   c.calyx = mix(c.leaf, c.yellow, 0.35);
@@ -588,6 +617,7 @@ function gentianella(options) {
       }
     }
   };
+  detail?.(surfaces, o, c);
   const word = derive([m('B')], productions, o.steps, rng);
   return interpret(word, {surfaces, rng, width: 0.0025, colour: mix(c.leaf, c.calyx, 0.4), e: 0.12, tropism: [0, 1, 0], sides: 5});
 }
@@ -598,7 +628,7 @@ function gentianella(options) {
 // scape to 10 cm, the corolla two-lipped (upper lip 2-lobed, lower 3-lobed),
 // blue-violet or violet and white (Minga et al. 2016). The plants photographed
 // grow as small colonies of star-shaped, mauve rosettes on damp banks.
-function pinguicula(options) {
+function pinguicula(options, detail) {
   const o = plantSettings('pinguicula', options);
   const c = {leaf: hex('#8e5a5f'), centre: hex('#808850'), flower: hex('#997cdb'), throat: hex('#d0cde4'), scape: hex('#755c4a')};
   const rng = random(o.seed);
@@ -638,6 +668,7 @@ function pinguicula(options) {
     },
     bud(mesh, frame) { blade(mesh, frame, {length: 0.007, width: v => 0.0022 * Math.sin(Math.PI * v) + 0.0002, keel: 0.8, colour: () => mix(c.flower, c.scape, 0.4)}); }
   };
+  detail?.(surfaces, o, c);
   const word = derive([m('B')], productions, 2, rng);
   return interpret(word, {surfaces, rng, width: 0.0013, colour: c.scape, tropism: [0, 1, 0], sides: 4});
 }
@@ -647,7 +678,7 @@ function pinguicula(options) {
 // leaves carry clusters of 2–3 blue flowers (Plantas nativas de los ecosistemas del
 // Azuay, 2021). The photographs show six pale lavender tepals, yellow stamens,
 // deep blue buds and green-brown sheathing bracts at each cluster.
-function orthrosanthus(options) {
+function orthrosanthus(options, detail) {
   const o = plantSettings('orthrosanthus', options);
   const c = {flower: hex('#8b96de'), bud: hex('#3c4173'), leaf: hex('#4c5937'), spathe: hex('#615e3a'), stamen: hex('#b8a54c')};
   const rng = random(o.seed);
@@ -683,6 +714,7 @@ function orthrosanthus(options) {
     },
     bud(mesh, frame, [j]) { blade(mesh, orient(frame, [['&', 8]]), {length: 0.016, width: v => 0.0026 * Math.sin(Math.PI * v) ** 0.8 + 0.0002, keel: 0.9, colour: () => c.bud}); }
   };
+  detail?.(surfaces, o, c);
   const word = derive([m('B')], productions, o.clusters + 2, rng);
   return interpret(word, {surfaces, rng, width: 0.003, colour: mix(c.leaf, c.spathe, 0.5), e: 0.06, tropism: [0, 1, 0], sides: 4});
 }
@@ -691,7 +723,7 @@ function orthrosanthus(options) {
 // 2016, p. 145). Shaped from the photographs: arching woody stems; at each node a
 // three-pronged spine and a fascicle of small, rigid, spine-toothed leaves; short
 // pendant clusters of red buds opening to orange bells, and blue globose berries.
-function berberis(options) {
+function berberis(options, detail) {
   const o = plantSettings('berberis', options);
   const c = {leaf: hex('#47623b'), berry: hex('#415877'), flower: hex('#d89322'), stem: hex('#664d35')};
   c.bud = mix(c.flower, hex('#b03a2e'), 0.6);
@@ -742,6 +774,7 @@ function berberis(options) {
       }
     }
   };
+  detail?.(surfaces, o, c);
   const word = derive([m('B')], productions, o.nodes + 2, rng);
   return interpret(word, {surfaces, rng, width: 0.008, colour: c.stem, e: 0.04, tropism: [0, 1, 0], sides: 4});
 }
@@ -750,7 +783,7 @@ function berberis(options) {
 // photographs: reed-like canes with two ranks of narrow leaves, each ending in a
 // dense head of small pink flowers on long ovaries; three sepals and two petals
 // spread like a star around a fringed, three-lobed lip.
-function epidendrum(options) {
+function epidendrum(options, detail) {
   const o = plantSettings('epidendrum', options);
   const c = {flower: hex('#c66192'), leaf: hex('#435428'), lip: hex('#d2d4e0'), stem: hex('#776946')};
   const rng = random(o.seed);
@@ -779,6 +812,7 @@ function epidendrum(options) {
     },
     bud(mesh, frame) { blade(mesh, frame, {length: 0.007, width: v => 0.002 * Math.sin(Math.PI * v) + 0.0002, keel: 0.8, colour: () => mix(c.flower, c.stem, 0.3)}); }
   };
+  detail?.(surfaces, o, c);
   const word = derive([m('B')], productions, 2, rng);
   return interpret(word, {surfaces, rng, width: 0.005, colour: c.stem, e: 0.05, tropism: [0, 1, 0], sides: 4});
 }
@@ -787,7 +821,7 @@ function epidendrum(options) {
 // photographs: low arching shoots on reddish stems with leathery elliptic leaves
 // in a 2/5 spiral; nodding axillary racemes of urn-shaped pink or white flowers,
 // which give way to pale pink fleshy fruits.
-function gaultheria(options) {
+function gaultheria(options, detail) {
   const o = plantSettings('gaultheria', options);
   const c = {leaf: hex('#4e6331'), flower: hex('#e37e97'), fruit: hex('#db9fa9'), stem: hex('#7a4738')};
   const rng = random(o.seed);
@@ -824,6 +858,7 @@ function gaultheria(options) {
       });
     }
   };
+  detail?.(surfaces, o, c);
   const word = derive([m('B')], productions, o.nodes + 8, rng);
   return interpret(word, {surfaces, rng, width: 0.003, colour: c.stem, e: 0.03, tropism: [0, 1, 0], sides: 4});
 }
@@ -832,7 +867,7 @@ function gaultheria(options) {
 // over the whole plant (Minga et al. 2016, p. 80). Shaped from the photographs:
 // opposite leaf pairs crossing at each node, and nodding bell flowers of crimson
 // petals in dark purple sepals hanging from the upper nodes.
-function brachyotum(options) {
+function brachyotum(options, detail) {
   const o = plantSettings('brachyotum', options);
   const c = {flower: hex('#883a3f'), sepal: hex('#402e44'), leaf: hex('#576335'), stem: hex('#694e38')};
   c.hair = mix(c.leaf, hex('#d8d6cc'), 0.35);
@@ -868,6 +903,7 @@ function brachyotum(options) {
       }
     }
   };
+  detail?.(surfaces, o, c);
   const word = derive([m('B')], productions, o.nodes + 3, rng);
   return interpret(word, {surfaces, rng, width: 0.004, colour: c.stem, e: 0.04, tropism: [0, 1, 0], sides: 4});
 }
@@ -877,7 +913,7 @@ function brachyotum(options) {
 // ones divided into narrow lobes; racemes to 5 cm, each flower held by a bright red,
 // petal-like bract; flowers irregular, more or less tubular and curved (Minga et
 // al. 2016). The spike is a cylindrical-phyllotaxis raceme (§4.2, §3.3).
-function pedicularis(options) {
+function pedicularis(options, detail) {
   const o = plantSettings('pedicularis', options);
   const c = {flower: hex('#7f3e51'), bract: hex('#b25884'), leaf: hex('#526034'), stem: hex('#5f344f')};
   const rng = random(o.seed);
@@ -906,6 +942,7 @@ function pedicularis(options) {
       blade(mesh, orient(frame, [['^', 25]]), {length: 0.014 * size, width: v => 0.0022 * (1 - v * 0.4), bend: o.curve, keel: 0.9, nu: 2, nv: 3, colour: (s, v) => v > 0.6 ? c.bract : c.flower});
     }
   };
+  detail?.(surfaces, o, c);
   const word = derive([m('B')], productions, 2, rng);
   return interpret(word, {surfaces, rng, width: 0.0025, colour: c.stem, e: 0.06, tropism: [0, 1, 0], sides: 4});
 }
@@ -914,7 +951,7 @@ function pedicularis(options) {
 // ovate-oblong, bright green leaves (Minga et al. 2016, p. 28). From the photographs:
 // spiny-toothed leaves, and short stalks with domed blue-grey flower heads ringed
 // by a star of stiff silvery bracts. Rosette by planar phyllotaxis (§4.1).
-function eryngium(options) {
+function eryngium(options, detail) {
   const o = plantSettings('eryngium', options);
   const c = {bract: hex('#c7ccc4'), head: hex('#444359'), leaf: hex('#626b34')};
   const rng = random(o.seed);
@@ -941,6 +978,7 @@ function eryngium(options) {
       });
     }
   };
+  detail?.(surfaces, o, c);
   const word = derive([m('B')], productions, 1, rng);
   return interpret(word, {surfaces, rng, width: 0.002, colour: mix(c.leaf, c.bract, 0.3), e: 0.05, tropism: [0, 1, 0], sides: 4});
 }
@@ -950,7 +988,7 @@ function eryngium(options) {
 // and whitish beneath; paniculate corymbs 5–7.5 cm across of intense yellow heads,
 // each of about 18 florets, 8 of them rays (Minga et al. 2016). Modelled as a young
 // 1.2 m shrub: opposite (decussate) branching that ends in flat corymbs (§1.6).
-function gynoxys(options) {
+function gynoxys(options, detail) {
   const o = plantSettings('gynoxys', options);
   const c = {flower: hex('#c8a31c'), leaf: hex('#4b5729'), under: hex('#929182'), stem: hex('#645640')};
   const rng = random(o.seed);
@@ -988,6 +1026,7 @@ function gynoxys(options) {
       }
     }
   };
+  detail?.(surfaces, o, c);
   const word = derive([m('B')], productions, o.order + 2, rng);
   return interpret(word, {surfaces, rng, width: 0.02, colour: c.stem, e: 0.05, tropism: [0, 1, 0], sides: 5});
 }
@@ -1218,7 +1257,7 @@ export const growTucshiCompactTerminalV1 = (options = {}) => gynoxysTucshiStudy(
 // five long triangular lobes; corolla to 20 mm with five lobes (Minga et al. 2016,
 // p. 115). The photographs show open lavender flowers with pale throats. Each plant
 // is a decussate rosette under one flower; the cushion spreads them at 137.5°.
-function cerastioides(options) {
+function cerastioides(options, detail) {
   const o = plantSettings('cerastioides', options);
   const c = {flower: hex('#ac8ad3'), throat: hex('#d3cdcf'), leaf: hex('#4d5c28')};
   const rng = random(o.seed);
@@ -1248,6 +1287,7 @@ function cerastioides(options) {
         colour: (s, v) => v <= 0.34 ? mix(c.flower, c.throat, 0.6) : c.flower});
     }
   };
+  detail?.(surfaces, o, c);
   const word = derive([m('B')], productions, 2, rng);
   return interpret(word, {surfaces, rng, width: 0.0015, colour: c.leaf, tropism: [0, 1, 0], sides: 4});
 }
@@ -1273,7 +1313,7 @@ export function polylepisWord(o, rng) {
   return derive([m('B')], productions, o.depth + 2, rng);
 }
 
-function polylepis(options) {
+function polylepis(options, detail) {
   const o = plantSettings('polylepis', options);
   const c = {bark: hex('#755044'), leaf: hex('#5e6345'), under: hex('#95988a')};
   const rng = random(o.seed);
@@ -1287,6 +1327,7 @@ function polylepis(options) {
       }
     }
   };
+  detail?.(surfaces, o, c);
   const word = polylepisWord(o, rng);
   return interpret(word, {surfaces, rng, width: 0.12, colour: c.bark, e: o.lean * 0.15, tropism: [0.8, 0.6, 0], sides: 6});
 }
@@ -1296,7 +1337,7 @@ function polylepis(options) {
 // terminal racemes 4–12 cm long with pink to cream petals (Plantas nativas de los
 // ecosistemas del Azuay, 2021, p. 100). Modelled as a 1.8 m shrub; each flower is a
 // curled pink tube with a long pale style, open below and in bud above (§3.3).
-function oreocallis(options) {
+function oreocallis(options, detail) {
   const o = plantSettings('oreocallis', options);
   const c = {flower: hex('#ca8a95'), cream: hex('#e5dab4'), leaf: hex('#4f5c36'), stem: hex('#6e583e')};
   const rng = random(o.seed);
@@ -1327,6 +1368,7 @@ function oreocallis(options) {
       sliver(mesh, orient(frame, [['^', 10]]), 0.03, 0.0008, c.cream);
     }
   };
+  detail?.(surfaces, o, c);
   const word = derive([m('B')], productions, o.depth + 3, rng);
   return interpret(word, {surfaces, rng, width: 0.04, colour: c.stem, e: 0.05, tropism: [0, 1, 0], sides: 5});
 }
@@ -1334,7 +1376,7 @@ function oreocallis(options) {
 // Valeriana microphylla. Shaped from the photographs (the Cajas guide entry, p. 56,
 // was not read): a compact, rounded shrub of dense branches clothed in tiny opposite
 // leaves, each shoot ending in a rounded cluster of small pale pink flowers.
-function valeriana(options) {
+function valeriana(options, detail) {
   const o = plantSettings('valeriana', options);
   const c = {flower: hex('#b1909d'), leaf: hex('#474e2a'), stem: hex('#66523b')};
   const rng = random(o.seed);
@@ -1363,6 +1405,7 @@ function valeriana(options) {
       }
     }
   };
+  detail?.(surfaces, o, c);
   const word = derive([m('B')], productions, o.depth + 2, rng);
   return interpret(word, {surfaces, rng, width: 0.004, colour: c.stem, e: 0.08, tropism: [0, 1, 0], sides: 4});
 }
@@ -1371,7 +1414,7 @@ function valeriana(options) {
 // flowers (Minga et al. 2016, p. 70). From the photographs: upright stems with
 // opposite leaf pairs, and slim closed corollas, orange-yellow tipped with red,
 // in the upper leaf axils and at the top. Decussate nodes; axillary cymes.
-function hyssopifolia(options) {
+function hyssopifolia(options, detail) {
   const o = plantSettings('hyssopifolia', options);
   const c = {red: hex('#c95046'), yellow: hex('#d9a824'), orange: hex('#d17836'), leaf: hex('#525a3b')};
   const rng = random(o.seed);
@@ -1406,6 +1449,7 @@ function hyssopifolia(options) {
       });
     }
   };
+  detail?.(surfaces, o, c);
   const word = derive([m('B')], productions, 2, rng);
   return interpret(word, {surfaces, rng, width: 0.0018, colour: mix(c.leaf, c.red, 0.2), e: 0.06, tropism: [0, 1, 0], sides: 4});
 }

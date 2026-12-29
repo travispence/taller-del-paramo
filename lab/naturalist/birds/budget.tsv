@@ -1,0 +1,355 @@
+ETAPA	ID	Rig	Plumage	Pose	Triangles 1978a4e	Triangles current	Draws 1978a4e	Draws current
+1	grebe	legacy	0	profile	1116	3210	7	5
+2	teal	legacy	0	profile	1116	3190	7	5
+3	yellow-billed-pintail	water	0	profile	3052	3190	4	5
+4	andean-duck	water	0	profile	3052	3190	4	5
+4	andean-duck	water	1	profile	3196	3190	4	5
+5	night-heron	water	0	profile	3500	3806	6	7
+6	condor	custom	0	profile	10866	13688	73	67
+7	black-vulture	raptors & aerial	0	profile	3252	4538	7	7
+8	turkey-vulture	raptors & aerial	0	profile	3252	4538	7	7
+9	swallow-tailed-kite	raptors & aerial	0	profile	3252	4538	7	7
+10	sharp-shinned-hawk	raptors & aerial	0	profile	3252	4538	7	7
+11	black-chested-buzzard-eagle	raptors & aerial	0	profile	3252	4538	7	7
+12	variable-hawk	raptors & aerial	0	profile	3252	4538	7	7
+12	variable-hawk	raptors & aerial	1	profile	3252	4538	7	7
+13	caracara	legacy	0	profile	1216	3626	9	7
+14	american-kestrel	raptors & aerial	0	profile	3252	4538	7	7
+14	american-kestrel	raptors & aerial	1	profile	3252	4538	7	7
+15	aplomado-falcon	raptors & aerial	0	profile	3252	4538	7	7
+16	peregrine-falcon	raptors & aerial	0	profile	3252	4538	7	7
+17	andean-guan	custom	0	profile	41160	41160	24	24
+18	andean-coot	water	0	profile	3064	2932	4	5
+18	andean-coot	water	1	profile	3064	2932	4	5
+18	andean-coot	water	2	profile	3064	2932	4	5
+19	spotted-sandpiper	water	0	profile	3420	3650	6	7
+20	bairds-sandpiper	water	0	profile	3548	3650	6	7
+21	andean-snipe	water	0	profile	3524	3650	6	7
+22	lapwing	legacy	0	profile	1284	3722	9	7
+23	gull	legacy	0	profile	1116	3010	7	5
+24	band-tailed-pigeon	forest	0	profile	2484	3546	7	7
+25	white-tipped-dove	forest	0	profile	2644	3546	7	7
+26	golden-plumed-parakeet	forest	0	profile	3028	3930	7	7
+27	barred-parakeet	forest	0	profile	2868	3930	7	7
+28	red-faced-parrot	forest	0	profile	2868	3930	7	7
+29	speckle-faced-parrot	forest	0	profile	2868	3930	7	7
+30	scaly-naped-amazon	forest	0	profile	3028	3930	7	7
+31	white-throated-screech-owl	raptors & aerial	0	profile	3992	5488	7	7
+32	paramo-horned-owl	raptors & aerial	0	profile	10144	11640	7	7
+33	andean-pygmy-owl	raptors & aerial	0	profile	4312	5808	7	7
+34	rufous-banded-owl	raptors & aerial	0	profile	3992	5488	7	7
+35	rufous-bellied-nighthawk	raptors & aerial	0	profile	2888	4458	7	7
+36	band-winged-nightjar	raptors & aerial	0	profile	2888	4458	7	7
+37	white-collared-swift	raptors & aerial	0	profile	2888	4458	7	7
+38	lesser-violetear	hummingbirds	0	profile	2384	3914	7	7
+39	sparkling-violetear	hummingbirds	0	profile	2384	3914	7	7
+40	speckled-hummingbird	hummingbirds	0	profile	3944	3914	7	7
+41	ecuadorian-hillstar	hummingbirds	0	profile	2456	4074	7	7
+41	ecuadorian-hillstar	hummingbirds	1	profile	2456	4074	7	7
+42	northern-giant-hummingbird	hummingbirds	0	profile	4016	4098	7	7
+43	shining-sunbeam	hummingbirds	0	profile	2384	3890	7	7
+44	mountain-velvetbreast	hummingbirds	0	profile	2456	4098	7	7
+44	mountain-velvetbreast	hummingbirds	1	profile	2456	4098	7	7
+45	great-sapphirewing	hummingbirds	0	profile	2456	4074	7	7
+45	great-sapphirewing	hummingbirds	1	profile	2456	4074	7	7
+46	collared-inca	hummingbirds	0	profile	2456	4098	7	7
+47	rainbow-starfrontlet	hummingbirds	0	profile	2456	4098	7	7
+48	sword-billed-hummingbird	hummingbirds	0	profile	2456	4098	7	7
+48	sword-billed-hummingbird	hummingbirds	1	profile	2456	4098	7	7
+49	chestnut-breasted-coronet	hummingbirds	0	profile	2456	4074	7	7
+50	purple-throated-sunangel	hummingbirds	0	profile	2456	4074	7	7
+50	purple-throated-sunangel	hummingbirds	1	profile	2456	4074	7	7
+51	glowing-puffleg	hummingbirds	0	profile	2636	4506	7	7
+51	glowing-puffleg	hummingbirds	1	profile	2636	4506	7	7
+52	sapphire-vented-puffleg	hummingbirds	0	profile	2636	4506	7	7
+53	black-tailed-trainbearer	hummingbirds	0	profile	2848	4674	7	7
+53	black-tailed-trainbearer	hummingbirds	1	profile	2848	4674	7	7
+54	green-tailed-trainbearer	hummingbirds	0	profile	2848	4650	7	7
+54	green-tailed-trainbearer	hummingbirds	1	profile	2848	4650	7	7
+55	purple-backed-thornbill	hummingbirds	0	profile	2456	4026	7	7
+55	purple-backed-thornbill	hummingbirds	1	profile	2456	4026	7	7
+56	viridian-metaltail	hummingbirds	0	profile	2456	4074	7	7
+57	metaltail	legacy	0	profile	1440	3798	9	7
+57	metaltail	legacy	1	profile	1440	3798	9	7
+58	tyrian-metaltail	hummingbirds	0	profile	2456	4074	7	7
+58	tyrian-metaltail	hummingbirds	1	profile	2456	4074	7	7
+59	rainbow-bearded-thornbill	hummingbirds	0	profile	2456	4050	7	7
+59	rainbow-bearded-thornbill	hummingbirds	1	profile	2456	4050	7	7
+60	blue-mantled-thornbill	hummingbirds	0	profile	2456	4050	7	7
+60	blue-mantled-thornbill	hummingbirds	1	profile	2456	4050	7	7
+61	white-bellied-woodstar	hummingbirds	0	profile	2456	4074	7	7
+61	white-bellied-woodstar	hummingbirds	1	profile	2456	4074	7	7
+62	masked-trogon	forest	0	profile	2644	3546	7	7
+62	masked-trogon	forest	1	profile	2644	3546	7	7
+63	mountain-toucan	forest	0	profile	3118	4130	7	7
+64	crimson-woodpecker	forest	0	profile	2484	3722	7	7
+64	crimson-woodpecker	forest	1	profile	2484	3722	7	7
+65	bar-bellied-woodpecker	forest	0	profile	2484	3722	7	7
+65	bar-bellied-woodpecker	forest	1	profile	2484	3722	7	7
+66	powerful-woodpecker	forest	0	profile	2604	3930	7	7
+66	powerful-woodpecker	forest	1	profile	2604	3930	7	7
+67	cinclodes	legacy	0	profile	1204	3546	9	7
+68	stout-billed-cinclodes	páramo	0	profile	3692	3830	6	7
+69	andean-tit-spinetail	páramo	0	profile	3758	3890	6	7
+70	azaras-spinetail	páramo	0	profile	3440	3890	6	7
+71	white-browed-spinetail	páramo	0	profile	3488	3890	6	7
+72	line-cheeked-spinetail	páramo	0	profile	3488	3890	6	7
+73	mouse-colored-thistletail	páramo	0	profile	3488	3890	6	7
+74	many-striped-canastero	páramo	0	profile	3758	3890	6	7
+75	streaked-tuftedcheek	páramo	0	profile	3848	3830	6	7
+76	pearled-treerunner	páramo	0	profile	3848	3830	6	7
+77	flammulated-treehunter	páramo	0	profile	3758	3830	6	7
+78	undulated-antpitta	páramo	0	profile	3800	3642	6	7
+79	chestnut-crowned-antpitta	páramo	0	profile	3710	3642	6	7
+80	equatorial-antpitta	páramo	0	profile	3440	3642	6	7
+81	tawny-antpitta	páramo	0	profile	3488	3690	6	7
+82	blackish-tapaculo	páramo	0	profile	3440	3642	6	7
+83	black-capped-tyrannulet	páramo	0	profile	3488	3830	6	7
+84	tawny-rumped-tyrannulet	páramo	0	profile	3488	3830	6	7
+85	white-crested-elaenia	páramo	0	profile	3504	3980	6	7
+86	white-throated-tyrannulet	páramo	0	profile	3488	3830	6	7
+87	white-banded-tyrannulet	páramo	0	profile	3488	3830	6	7
+88	tufted-tit-tyrant	páramo	0	profile	3854	3998	6	7
+89	agile-tit-tyrant	páramo	0	profile	3758	3980	6	7
+90	streak-necked-flycatcher	páramo	0	profile	3710	3830	6	7
+91	cinnamon-flycatcher	páramo	0	profile	3440	3642	6	7
+92	black-phoebe	water	0	profile	3332	3410	6	7
+93	brown-backed-chat-tyrant	páramo	0	profile	3488	3830	6	7
+94	rufous-breasted-chat-tyrant	páramo	0	profile	3488	3830	6	7
+95	chestnut-bellied-chat-tyrant	páramo	0	profile	3488	3830	6	7
+96	crowned-chat-tyrant	páramo	0	profile	3488	3830	6	7
+97	yellow-bellied-chat-tyrant	páramo	0	profile	3488	3830	6	7
+98	red-rumped-bush-tyrant	páramo	0	profile	3440	3642	6	7
+99	streak-throated-bush-tyrant	páramo	0	profile	3650	3690	6	7
+100	smoky-bush-tyrant	páramo	0	profile	3548	3642	6	7
+101	black-billed-shrike-tyrant	páramo	0	profile	3596	3690	6	7
+102	paramo-ground-tyrant	páramo	0	profile	3488	3690	6	7
+103	red-crested-cotinga	páramo	0	profile	3504	3792	6	7
+104	turquoise-jay	custom	0	profile	35840	35912	13	13
+105	nightingale-thrush	forest	0	profile	2484	3546	7	7
+106	great-thrush	forest	0	profile	2644	3546	7	7
+107	glossy-black-thrush	forest	0	profile	2644	3546	7	7
+107	glossy-black-thrush	forest	1	profile	2644	3546	7	7
+108	white-capped-dipper	water	0	profile	3276	3354	6	7
+109	brown-bellied-swallow	raptors & aerial	0	profile	2888	4458	7	7
+110	grass-wren	páramo	0	profile	3488	4070	6	7
+111	mountain-wren	páramo	0	profile	3488	4070	6	7
+112	gray-breasted-wood-wren	páramo	0	profile	3488	3830	6	7
+113	paramo-pipit	páramo	0	profile	3848	3690	6	7
+114	slate-throated-whitestart	forest	0	profile	2484	3546	7	7
+115	spectacled-whitestart	forest	0	profile	2644	3546	7	7
+116	black-crested-warbler	forest	0	profile	2644	3706	7	7
+117	russet-crowned-warbler	forest	0	profile	2644	3706	7	7
+118	cinereous-conebill	forest	0	profile	2644	3706	7	7
+119	blue-backed-conebill	forest	0	profile	2644	3546	7	7
+120	giant-conebill	forest	0	profile	2484	3546	7	7
+121	streaked-dacnis	forest	0	profile	2484	3546	7	7
+121	streaked-dacnis	forest	1	profile	2484	3546	7	7
+122	masked-flowerpiercer	forest	0	profile	2868	3930	7	7
+123	black-flowerpiercer	forest	0	profile	2868	3930	7	7
+124	white-sided-flowerpiercer	forest	0	profile	2868	3930	7	7
+124	white-sided-flowerpiercer	forest	1	profile	2868	3930	7	7
+125	rufous-chested-tanager	forest	0	profile	2484	3546	7	7
+126	blue-black-tanager	forest	0	profile	2484	3546	7	7
+127	scarlet-bellied-tanager	forest	0	profile	2644	3706	7	7
+128	lacrimose-tanager	forest	0	profile	2804	3866	7	7
+129	blue-winged-tanager	forest	0	profile	2484	3546	7	7
+130	black-chested-tanager	forest	0	profile	2484	3546	7	7
+131	buff-banded-tanager	forest	0	profile	2644	3706	7	7
+132	superciliaried-hemispingus	forest	0	profile	2644	3706	7	7
+133	black-headed-hemispingus	forest	0	profile	2484	3546	7	7
+134	plushcap	forest	0	profile	2484	3546	7	7
+135	golden-grosbeak	forest	0	profile	2484	3546	7	7
+135	golden-grosbeak	forest	1	profile	2644	3706	7	7
+136	plain-colored-seedeater	páramo	0	profile	3440	3934	6	7
+136	plain-colored-seedeater	páramo	1	profile	3710	3934	6	7
+137	paramo-seedeater	páramo	0	profile	3440	3934	6	7
+137	paramo-seedeater	páramo	1	profile	3440	3934	6	7
+138	band-tailed-seedeater	páramo	0	profile	3440	3982	6	7
+138	band-tailed-seedeater	páramo	1	profile	3710	3982	6	7
+139	finch	legacy	0	profile	1204	3546	9	7
+139	finch	legacy	1	profile	1204	3546	9	7
+140	yellow-breasted-brushfinch	páramo	0	profile	3440	3642	6	7
+141	white-winged-brushfinch	páramo	0	profile	3440	3642	6	7
+142	gray-browed-brushfinch	páramo	0	profile	3488	3690	6	7
+143	rufous-collared-sparrow	páramo	0	profile	3488	3690	6	7
+144	yellow-billed-cacique	forest	0	profile	2484	3546	7	7
+145	hooded-siskin	forest	0	profile	2484	3546	7	7
+145	hooded-siskin	forest	1	profile	2484	3546	7	7
+1	grebe	legacy	0	flight	1116	2938	7	7
+2	teal	legacy	0	flight	1116	2918	7	7
+3	yellow-billed-pintail	water	0	flight	2508	2742	7	7
+4	andean-duck	water	0	flight	2508	2742	7	7
+4	andean-duck	water	1	flight	2652	2742	7	7
+5	night-heron	water	0	flight	2604	3358	7	9
+6	condor	custom	0	flight	10866	13688	73	67
+7	black-vulture	raptors & aerial	0	flight	2876	3882	7	7
+8	turkey-vulture	raptors & aerial	0	flight	2876	3882	7	7
+9	swallow-tailed-kite	raptors & aerial	0	flight	2204	3626	7	7
+10	sharp-shinned-hawk	raptors & aerial	0	flight	2204	3626	7	7
+11	black-chested-buzzard-eagle	raptors & aerial	0	flight	2876	3882	7	7
+12	variable-hawk	raptors & aerial	0	flight	2748	3754	7	7
+12	variable-hawk	raptors & aerial	1	flight	2748	3754	7	7
+13	caracara	legacy	0	flight	1048	2714	7	7
+14	american-kestrel	raptors & aerial	0	flight	2204	3626	7	7
+14	american-kestrel	raptors & aerial	1	flight	2204	3626	7	7
+15	aplomado-falcon	raptors & aerial	0	flight	2204	3626	7	7
+16	peregrine-falcon	raptors & aerial	0	flight	2204	3626	7	7
+17	andean-guan	custom	0	flight	41160	41160	24	24
+18	andean-coot	water	0	flight	2520	3772	7	9
+18	andean-coot	water	1	flight	2520	3772	7	9
+18	andean-coot	water	2	flight	2520	3772	7	9
+19	spotted-sandpiper	water	0	flight	2524	2514	7	7
+20	bairds-sandpiper	water	0	flight	2524	2514	7	7
+21	andean-snipe	water	0	flight	2628	2514	7	7
+22	lapwing	legacy	0	flight	1116	2762	7	7
+23	gull	legacy	0	flight	1116	2738	7	7
+24	band-tailed-pigeon	forest	0	flight	1548	2634	7	7
+25	white-tipped-dove	forest	0	flight	1708	2634	7	7
+26	golden-plumed-parakeet	forest	0	flight	2092	3018	7	7
+27	barred-parakeet	forest	0	flight	1932	3018	7	7
+28	red-faced-parrot	forest	0	flight	1932	3018	7	7
+29	speckle-faced-parrot	forest	0	flight	1932	3018	7	7
+30	scaly-naped-amazon	forest	0	flight	2092	3018	7	7
+31	white-throated-screech-owl	raptors & aerial	0	flight	2896	5536	7	9
+32	paramo-horned-owl	raptors & aerial	0	flight	9048	11688	7	9
+33	andean-pygmy-owl	raptors & aerial	0	flight	3216	5856	7	9
+34	rufous-banded-owl	raptors & aerial	0	flight	2896	5536	7	9
+35	rufous-bellied-nighthawk	raptors & aerial	0	flight	1952	3546	7	7
+36	band-winged-nightjar	raptors & aerial	0	flight	1952	3546	7	7
+37	white-collared-swift	raptors & aerial	0	flight	1952	3546	7	7
+38	lesser-violetear	hummingbirds	0	flight	1808	4194	13	7
+39	sparkling-violetear	hummingbirds	0	flight	1808	4194	13	7
+40	speckled-hummingbird	hummingbirds	0	flight	3368	4194	13	7
+41	ecuadorian-hillstar	hummingbirds	0	flight	1880	4354	13	7
+41	ecuadorian-hillstar	hummingbirds	1	flight	1880	4354	13	7
+42	northern-giant-hummingbird	hummingbirds	0	flight	3440	4378	13	7
+43	shining-sunbeam	hummingbirds	0	flight	1808	4170	13	7
+44	mountain-velvetbreast	hummingbirds	0	flight	1880	4378	13	7
+44	mountain-velvetbreast	hummingbirds	1	flight	1880	4378	13	7
+45	great-sapphirewing	hummingbirds	0	flight	1880	4354	13	7
+45	great-sapphirewing	hummingbirds	1	flight	1880	4354	13	7
+46	collared-inca	hummingbirds	0	flight	1880	4378	13	7
+47	rainbow-starfrontlet	hummingbirds	0	flight	1880	4378	13	7
+48	sword-billed-hummingbird	hummingbirds	0	flight	1880	4378	13	7
+48	sword-billed-hummingbird	hummingbirds	1	flight	1880	4378	13	7
+49	chestnut-breasted-coronet	hummingbirds	0	flight	1880	4354	13	7
+50	purple-throated-sunangel	hummingbirds	0	flight	1880	4354	13	7
+50	purple-throated-sunangel	hummingbirds	1	flight	1880	4354	13	7
+51	glowing-puffleg	hummingbirds	0	flight	2060	5426	13	9
+51	glowing-puffleg	hummingbirds	1	flight	2060	5426	13	9
+52	sapphire-vented-puffleg	hummingbirds	0	flight	2060	5426	13	9
+53	black-tailed-trainbearer	hummingbirds	0	flight	2272	4954	13	7
+53	black-tailed-trainbearer	hummingbirds	1	flight	2272	4954	13	7
+54	green-tailed-trainbearer	hummingbirds	0	flight	2272	4930	13	7
+54	green-tailed-trainbearer	hummingbirds	1	flight	2272	4930	13	7
+55	purple-backed-thornbill	hummingbirds	0	flight	1880	4306	13	7
+55	purple-backed-thornbill	hummingbirds	1	flight	1880	4306	13	7
+56	viridian-metaltail	hummingbirds	0	flight	1880	4354	13	7
+57	metaltail	legacy	0	flight	1632	4078	13	7
+57	metaltail	legacy	1	flight	1632	4078	13	7
+58	tyrian-metaltail	hummingbirds	0	flight	1880	4354	13	7
+58	tyrian-metaltail	hummingbirds	1	flight	1880	4354	13	7
+59	rainbow-bearded-thornbill	hummingbirds	0	flight	1880	4330	13	7
+59	rainbow-bearded-thornbill	hummingbirds	1	flight	1880	4330	13	7
+60	blue-mantled-thornbill	hummingbirds	0	flight	1880	4330	13	7
+60	blue-mantled-thornbill	hummingbirds	1	flight	1880	4330	13	7
+61	white-bellied-woodstar	hummingbirds	0	flight	1880	4354	13	7
+61	white-bellied-woodstar	hummingbirds	1	flight	1880	4354	13	7
+62	masked-trogon	forest	0	flight	1708	2634	7	7
+62	masked-trogon	forest	1	flight	1708	2634	7	7
+63	mountain-toucan	forest	0	flight	2182	3218	7	7
+64	crimson-woodpecker	forest	0	flight	1548	2810	7	7
+64	crimson-woodpecker	forest	1	flight	1548	2810	7	7
+65	bar-bellied-woodpecker	forest	0	flight	1548	2810	7	7
+65	bar-bellied-woodpecker	forest	1	flight	1548	2810	7	7
+66	powerful-woodpecker	forest	0	flight	1668	3018	7	7
+66	powerful-woodpecker	forest	1	flight	1668	3018	7	7
+67	cinclodes	legacy	0	flight	1036	2634	7	7
+68	stout-billed-cinclodes	páramo	0	flight	2228	2886	7	7
+69	andean-tit-spinetail	páramo	0	flight	2294	2946	7	7
+70	azaras-spinetail	páramo	0	flight	1976	2946	7	7
+71	white-browed-spinetail	páramo	0	flight	2024	2946	7	7
+72	line-cheeked-spinetail	páramo	0	flight	2024	2946	7	7
+73	mouse-colored-thistletail	páramo	0	flight	2024	2946	7	7
+74	many-striped-canastero	páramo	0	flight	2294	2946	7	7
+75	streaked-tuftedcheek	páramo	0	flight	2384	2886	7	7
+76	pearled-treerunner	páramo	0	flight	2384	2886	7	7
+77	flammulated-treehunter	páramo	0	flight	2294	2886	7	7
+78	undulated-antpitta	páramo	0	flight	2336	2730	7	7
+79	chestnut-crowned-antpitta	páramo	0	flight	2246	2730	7	7
+80	equatorial-antpitta	páramo	0	flight	1976	2730	7	7
+81	tawny-antpitta	páramo	0	flight	2024	2778	7	7
+82	blackish-tapaculo	páramo	0	flight	1976	2730	7	7
+83	black-capped-tyrannulet	páramo	0	flight	2024	3222	7	7
+84	tawny-rumped-tyrannulet	páramo	0	flight	2024	3222	7	7
+85	white-crested-elaenia	páramo	0	flight	2040	3372	7	7
+86	white-throated-tyrannulet	páramo	0	flight	2024	3222	7	7
+87	white-banded-tyrannulet	páramo	0	flight	2024	3222	7	7
+88	tufted-tit-tyrant	páramo	0	flight	2390	3390	7	7
+89	agile-tit-tyrant	páramo	0	flight	2294	3036	7	7
+90	streak-necked-flycatcher	páramo	0	flight	2246	2886	7	7
+91	cinnamon-flycatcher	páramo	0	flight	1976	2730	7	7
+92	black-phoebe	water	0	flight	2436	2322	7	7
+93	brown-backed-chat-tyrant	páramo	0	flight	2024	2886	7	7
+94	rufous-breasted-chat-tyrant	páramo	0	flight	2024	2886	7	7
+95	chestnut-bellied-chat-tyrant	páramo	0	flight	2024	2886	7	7
+96	crowned-chat-tyrant	páramo	0	flight	2024	2886	7	7
+97	yellow-bellied-chat-tyrant	páramo	0	flight	2024	2886	7	7
+98	red-rumped-bush-tyrant	páramo	0	flight	1976	2730	7	7
+99	streak-throated-bush-tyrant	páramo	0	flight	2186	2778	7	7
+100	smoky-bush-tyrant	páramo	0	flight	2084	2730	7	7
+101	black-billed-shrike-tyrant	páramo	0	flight	2132	2778	7	7
+102	paramo-ground-tyrant	páramo	0	flight	2024	2778	7	7
+103	red-crested-cotinga	páramo	0	flight	2040	2880	7	7
+104	turquoise-jay	custom	0	flight	26248	27520	14	14
+105	nightingale-thrush	forest	0	flight	1548	2634	7	7
+106	great-thrush	forest	0	flight	1708	2634	7	7
+107	glossy-black-thrush	forest	0	flight	1708	2634	7	7
+107	glossy-black-thrush	forest	1	flight	1708	2634	7	7
+108	white-capped-dipper	water	0	flight	2380	2266	7	7
+109	brown-bellied-swallow	raptors & aerial	0	flight	1952	3546	7	7
+110	grass-wren	páramo	0	flight	2024	3126	7	7
+111	mountain-wren	páramo	0	flight	2024	3126	7	7
+112	gray-breasted-wood-wren	páramo	0	flight	2024	2886	7	7
+113	paramo-pipit	páramo	0	flight	2384	2778	7	7
+114	slate-throated-whitestart	forest	0	flight	1548	2634	7	7
+115	spectacled-whitestart	forest	0	flight	1708	2634	7	7
+116	black-crested-warbler	forest	0	flight	1708	2794	7	7
+117	russet-crowned-warbler	forest	0	flight	1708	2794	7	7
+118	cinereous-conebill	forest	0	flight	1708	2794	7	7
+119	blue-backed-conebill	forest	0	flight	1708	2634	7	7
+120	giant-conebill	forest	0	flight	1548	2634	7	7
+121	streaked-dacnis	forest	0	flight	1548	2634	7	7
+121	streaked-dacnis	forest	1	flight	1548	2634	7	7
+122	masked-flowerpiercer	forest	0	flight	1932	3018	7	7
+123	black-flowerpiercer	forest	0	flight	1932	3018	7	7
+124	white-sided-flowerpiercer	forest	0	flight	1932	3018	7	7
+124	white-sided-flowerpiercer	forest	1	flight	1932	3018	7	7
+125	rufous-chested-tanager	forest	0	flight	1548	2634	7	7
+126	blue-black-tanager	forest	0	flight	1548	2634	7	7
+127	scarlet-bellied-tanager	forest	0	flight	1708	2794	7	7
+128	lacrimose-tanager	forest	0	flight	1868	2954	7	7
+129	blue-winged-tanager	forest	0	flight	1548	2634	7	7
+130	black-chested-tanager	forest	0	flight	1548	2634	7	7
+131	buff-banded-tanager	forest	0	flight	1708	2794	7	7
+132	superciliaried-hemispingus	forest	0	flight	1708	2794	7	7
+133	black-headed-hemispingus	forest	0	flight	1548	2634	7	7
+134	plushcap	forest	0	flight	1548	2634	7	7
+135	golden-grosbeak	forest	0	flight	1548	2634	7	7
+135	golden-grosbeak	forest	1	flight	1708	2794	7	7
+136	plain-colored-seedeater	páramo	0	flight	1976	2990	7	7
+136	plain-colored-seedeater	páramo	1	flight	2246	2990	7	7
+137	paramo-seedeater	páramo	0	flight	1976	2990	7	7
+137	paramo-seedeater	páramo	1	flight	1976	2990	7	7
+138	band-tailed-seedeater	páramo	0	flight	1976	3038	7	7
+138	band-tailed-seedeater	páramo	1	flight	2246	3038	7	7
+139	finch	legacy	0	flight	1036	2634	7	7
+139	finch	legacy	1	flight	1036	2634	7	7
+140	yellow-breasted-brushfinch	páramo	0	flight	1976	2730	7	7
+141	white-winged-brushfinch	páramo	0	flight	1976	2730	7	7
+142	gray-browed-brushfinch	páramo	0	flight	2024	2778	7	7
+143	rufous-collared-sparrow	páramo	0	flight	2024	2778	7	7
+144	yellow-billed-cacique	forest	0	flight	1548	2634	7	7
+145	hooded-siskin	forest	0	flight	1548	2634	7	7
+145	hooded-siskin	forest	1	flight	1548	2634	7	7

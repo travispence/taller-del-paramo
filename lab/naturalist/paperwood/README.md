@@ -1,0 +1,36 @@
+# Paper bark after Stage 34
+
+Local observation study, anchored to the three actual glTF trees in Cajas. The branching habits come from the bake, with age 0.705 and seed 124296 for zigzag, and age 0.83 and seed 405879763 for leaning and reclining. The number **28** in these plates is the extra close-growth seed. It does not regenerate the original experimental seed 28. Measurements and leaf decisions here are visual approximations.
+
+[Field 01](../../../experiments/polylepis/references/field-01.webp) shows fine layers lifting off a long arched trunk. In profile, ochre shelves interrupt a silver and deep brown surface. [Field 04](../../../experiments/polylepis/references/field-04.webp) shows varying branch angle, crust and real gaps behind it. [Field 06](../../../experiments/polylepis/references/field-06.webp) shows how a damp horizontal shoulder gathers a thick uneven cushion. A few strands hang under the branches. These are local photographs by Travis Pence, without a species determination. See [the regional taxonomic notes](../../../experiments/polylepis/references/ecuador-species.md) and [Boza Espinoza and Kessler](https://pmc.ncbi.nlm.nih.gov/articles/PMC9849045/), particularly figures 2, 3, 6 and 55.
+
+## Matched inspections
+
+The [plate script](render.mjs) loads the real forest renderer from the workshop server. The top row uses oblique sunlight. The bottom row shows the cooler, diffuse side. Keep the same cell across iterations. These are specimen studies. The field gallery records actual habitat. Bark and crown sheets use perspective crops of the reclining tree. Trials challenge the other two forms from both sides with seeds 155, 526, 897 and 1268.
+
+| Pass | Question and outcome |
+| --- | --- |
+| 00 | [Three habits](00-habit.webp) and [wood alone](00-structure.webp) show a strong low leader, but [the trunk](00-bark.webp) has flat corners and a stretched map. Some [tips](00-crown.webp) hang free. Behind the trunk, clusters turn into straight dark strokes viewed from the side. |
+| 01 | Two frequencies of the original grain recover smaller fractures. A light-dependent relief term follows the existing texture. Most of the stretched areas remain. Added anisotropic filtering and attenuated grazing sprays. |
+| 02 | Read back each five-sided ring and round its exposed face. The leader improved, yet the long reclining branch stayed flat. Its first ring is deliberately tiny and widens out of the parent. Testing the first radius had excluded nearly all the side growth. |
+| 03 | Use the widest ring, then anchor individual lifting strips along curved tracks. Useful profile improvement, but the front view reads isolated orange chips. |
+| 04 | Follow a run of neighbouring chips through the same sector. An undercut, lit edge and bright inner plate restore the long trend in Field 01. Too much saturated orange at close range. |
+| 05 | Muted inner plates and raised moss cushions. Keep the muted wood. Reject the moss. The smooth isolated caps appear to rest on top like small stones. |
+| 06 | Build moss into the wet surface on the same longitudinal scaffold. The surface is continuous. Reject the fringe, which resembles blunt stakes against the sky. |
+| 07 | Fine leaflets and a few dangling filaments make the moss read at the sky edge. [On a long arch](07-trunk.webp), a whole colony still forms one smooth cap. |
+| 08 | Break up the moss with eight sprays and wispy forked strands. Green now follows the damp side of the arch. A rectangular island and some bright curls are still too conspicuous in the lower right. |
+| 09 | Trace independent sprays to wood using cluster centres and a directed network. At a crown gap an edge-on sheet can still leave a hard dark chord. |
+| 10 | [Grow real pinnate leaves](10-shoot.webp) where fine twigs extend beyond the sheets. A terminal leaflet follows the last pair. On the inside, the game’s old broadleaf atlas dominates them. |
+| 11 | Match the 12 × 9 sheet to the new paired leaves and fade the sheets at grazing angles. [Check all three habits](11-habit.webp) in sun and cloud. The large horizontal branch above the upper right fork has a square end. |
+| 12 | Sample live ring centres for the older fork layer and keep each diameter below the wood supporting it. [Inspect with the spray cards down](12-structure.webp). A second square end remains. Ray casts at horizontal fractions 0.189 and 0.211 of the upper right cell intersect a new shoot. Its base sat on the 0.0002-height terminal ring of axis 30. |
+| 13 | [Limit each twig by its parent’s radius](13-crown.webp). Follow the same branch back toward live wood when its tip is unable to support the required junction. Carry one cross-section through the elbow. The two test rays now land on moss behind the old square end. [Auto-selected shoot tips](13-shoot.webp) moved when the network changed. These intentionally test what remains exposed, so use the fixed crown views to judge continuity. |
+| 14 | Vary the heights of the outermost moss shoots and temper the yellow curls. The [other two growth forms](14-trial.webp) retain their silhouettes. A moss patch in the reverse view still looks square. Changing the tips alone cannot soften the underlying geometry. |
+| 15 | Interpolate along tangent directions between measured rings, then put every scale and colony back on that new surface. The hard boundary between the shoulder and its moss softens. Muted colour change, still too warm in direct sun. |
+| 16 | Silver the fibres and add a fine crust where the wood is exposed. Reject the long pale dashes perpendicular to the grain. These patches inherited the stretch of the original UV coordinates. |
+| 17 | Project the crust in three dimensions from the tree’s own coordinate frame. It stays in place as the tree moves and breaks into small grey-green patches on the long limb. The tip and undercut still need more fine texture and taper. |
+| 18 | Seat every small attachment on the rendered triangle. At the top right of pass 17, a little island of moss has a strip of sky under it. A curved surface sampled analytically can bulge beyond a flat face. Carry the exact support and its interpolated normal through the same triangle diagonal. [Test upright forms too](18-trial.webp). |
+| 19 | [Break the square tufts into finer stems](19-bark.webp). Sporophytes interrupt a few green horizons on [the same fallen limb](19-trunk.webp). This is generic moss morphology, not a field determination. Some stems fade at oblique angles. |
+
+### Interpreting the moss
+
+[The British and Irish Bryological Society](https://www.bibsbryology.org/learning/about-bryophytes/) explains the dependence of the spore-bearing stage on the leafy plant. [The Australian National Botanic Gardens](https://www.anbg.gov.au/bryophyte/what-is-moss.html) illustrates the variation. Here the long damp patches come from the original wetness attribute and the photograph. The number of colonies, the inclined capsules and their frequency are illustrative. A [local voucher of P. reticulata](https://herbario.uazuay.edu.ec/muestras/polylepis-reticulata-5455) records green upper and hairy lower surfaces on three or five leaflets. Do not infer an identification from a reclining habit alone.

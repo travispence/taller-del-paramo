@@ -1,0 +1,86 @@
+[
+  {
+    "id": "llama",
+    "seed": 2,
+    "update": 0.178,
+    "stats": [
+      {
+        "zoom": 6,
+        "first": 67.8,
+        "median": 4,
+        "triangles": 21300,
+        "calls": 11
+      },
+      {
+        "zoom": 12,
+        "first": 6.5,
+        "median": 5.6,
+        "triangles": 34344,
+        "calls": 11
+      },
+      {
+        "zoom": 24,
+        "first": 4.5,
+        "median": 4.6,
+        "triangles": 34344,
+        "calls": 11
+      }
+    ]
+  },
+  {
+    "id": "deer",
+    "seed": 7,
+    "update": 0.103,
+    "stats": [
+      {
+        "zoom": 6,
+        "first": 68.7,
+        "median": 6.4,
+        "triangles": 361180,
+        "calls": 7
+      },
+      {
+        "zoom": 12,
+        "first": 9.5,
+        "median": 8.3,
+        "triangles": 361180,
+        "calls": 7
+      },
+      {
+        "zoom": 24,
+        "first": 7.6,
+        "median": 7.6,
+        "triangles": 361180,
+        "calls": 7
+      }
+    ]
+  },
+  {
+    "id": "horse",
+    "seed": 39,
+    "update": 0.142,
+    "stats": [
+      {
+        "zoom": 6,
+        "first": 60.4,
+        "median": 5.4,
+        "triangles": 244970,
+        "calls": 8
+      },
+      {
+        "zoom": 12,
+        "first": 7.9,
+        "median": 7.2,
+        "triangles": 244970,
+        "calls": 8
+      },
+      {
+        "zoom": 24,
+        "first": 8,
+        "median": 7.7,
+        "triangles": 244970,
+        "calls": 8
+      }
+    ]
+  }
+]

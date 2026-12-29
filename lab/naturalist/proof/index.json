@@ -1,0 +1,1440 @@
+{
+ "fruit": {
+  "name": "Gray-breasted Mountain-Toucan",
+  "id": "mountain-toucan",
+  "place": "Llaviucu",
+  "best": "24x",
+  "note": "Look at the toe grip, bill sheath, blue breast and feathers along the folded wing.",
+  "journey": "/experiments/flight/?watch=llaviucu-valley&site=fruit",
+  "zooms": {
+   "walk": [
+    [
+     "fruit-before-walk.webp",
+     2418051,
+     256
+    ],
+    [
+     "fruit-current-walk.webp",
+     2429613,
+     268
+    ]
+   ],
+   "6x": [
+    [
+     "fruit-before-6x.webp",
+     1623515,
+     154
+    ],
+    [
+     "fruit-current-6x.webp",
+     1662435,
+     160
+    ]
+   ],
+   "12x": [
+    [
+     "fruit-before-12x.webp",
+     1514652,
+     137
+    ],
+    [
+     "fruit-current-12x.webp",
+     1563272,
+     141
+    ]
+   ],
+   "24x": [
+    [
+     "fruit-before-24x.webp",
+     1286216,
+     121
+    ],
+    [
+     "fruit-current-24x.webp",
+     1320314,
+     124
+    ]
+   ]
+  },
+  "seed": 82943,
+  "baseline": "control",
+  "study": "pass1",
+  "poses": {
+   "walk": {
+    "xyz": [
+     10085.8,
+     187.0313247040517,
+     4650.2
+    ],
+    "yaw": -1.165904540509807,
+    "pitch": 0.11295773228798767,
+    "hour": 7.199999999999999,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "1×"
+   },
+   "6x": {
+    "xyz": [
+     10085.8,
+     187.0313247040517,
+     4650.2
+    ],
+    "yaw": -1.165904540509807,
+    "pitch": 0.11295773228798764,
+    "hour": 7.199999999999999,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "6×"
+   },
+   "12x": {
+    "xyz": [
+     10085.8,
+     187.0313247040517,
+     4650.2
+    ],
+    "yaw": -1.165904540509807,
+    "pitch": 0.11295773228798764,
+    "hour": 7.199999999999999,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "12×"
+   },
+   "24x": {
+    "xyz": [
+     10085.8,
+     187.0313247040517,
+     4650.2
+    ],
+    "yaw": -1.165904540509807,
+    "pitch": 0.11295773228798764,
+    "hour": 7.199999999999999,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "24×"
+   }
+  }
+ },
+ "epiphyte": {
+  "name": "Orchid on arrayán",
+  "id": "plant:orchid",
+  "place": "Llaviucu",
+  "best": "24x",
+  "note": "The host fork is fixed. Look for the lip, column and dark broken blotches on the yellow petals.",
+  "journey": "/experiments/flight/?watch=llaviucu-valley&site=epiphyte",
+  "zooms": {
+   "walk": [
+    [
+     "epiphyte-before-walk.webp",
+     2231100,
+     166
+    ],
+    [
+     "epiphyte-current-walk.webp",
+     2253188,
+     172
+    ]
+   ],
+   "6x": [
+    [
+     "epiphyte-before-6x.webp",
+     1021443,
+     77
+    ],
+    [
+     "epiphyte-current-6x.webp",
+     1339528,
+     79
+    ]
+   ],
+   "12x": [
+    [
+     "epiphyte-before-12x.webp",
+     884389,
+     70
+    ],
+    [
+     "epiphyte-current-12x.webp",
+     1066094,
+     72
+    ]
+   ],
+   "24x": [
+    [
+     "epiphyte-before-24x.webp",
+     845808,
+     68
+    ],
+    [
+     "epiphyte-current-24x.webp",
+     984141,
+     70
+    ]
+   ]
+  },
+  "seed": 82943,
+  "baseline": "control",
+  "study": "pass1",
+  "poses": {
+   "walk": {
+    "xyz": [
+     9592.9,
+     208.67207120549313,
+     4625.9
+    ],
+    "yaw": 1.0664632003362797,
+    "pitch": -0.45417577509000856,
+    "hour": 11.200000000000003,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "1×"
+   },
+   "6x": {
+    "xyz": [
+     9592.9,
+     208.67207120549313,
+     4625.9
+    ],
+    "yaw": 1.06646320033628,
+    "pitch": -0.4541757750900086,
+    "hour": 11.200000000000003,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "6×"
+   },
+   "12x": {
+    "xyz": [
+     9592.9,
+     208.67207120549313,
+     4625.9
+    ],
+    "yaw": 1.06646320033628,
+    "pitch": -0.4541757750900086,
+    "hour": 11.200000000000003,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "12×"
+   },
+   "24x": {
+    "xyz": [
+     9592.9,
+     208.67207120549313,
+     4625.9
+    ],
+    "yaw": 1.06646320033628,
+    "pitch": -0.4541757750900086,
+    "hour": 11.200000000000003,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "24×"
+   }
+  }
+ },
+ "stream": {
+  "name": "Zurucucho robber frog",
+  "id": "zurucucho-frog",
+  "place": "Llaviucu",
+  "best": "24x",
+  "note": "Follow the bars around the eye to the lifted pads on the front feet.",
+  "journey": "/experiments/flight/?watch=llaviucu-valley&site=stream",
+  "zooms": {
+   "walk": [
+    [
+     "stream-before-walk.webp",
+     1069253,
+     78
+    ],
+    [
+     "stream-current-walk.webp",
+     1082907,
+     82
+    ]
+   ],
+   "6x": [
+    [
+     "stream-before-6x.webp",
+     479061,
+     34
+    ],
+    [
+     "stream-current-6x.webp",
+     523621,
+     35
+    ]
+   ],
+   "12x": [
+    [
+     "stream-before-12x.webp",
+     468973,
+     34
+    ],
+    [
+     "stream-current-12x.webp",
+     510108,
+     35
+    ]
+   ],
+   "24x": [
+    [
+     "stream-before-24x.webp",
+     443408,
+     33
+    ],
+    [
+     "stream-current-24x.webp",
+     483673,
+     34
+    ]
+   ]
+  },
+  "seed": 82943,
+  "baseline": "control",
+  "study": "pass1",
+  "poses": {
+   "walk": {
+    "xyz": [
+     10624,
+     159.6,
+     4801
+    ],
+    "yaw": 0,
+    "pitch": -0.6000203385773465,
+    "hour": 17.700000000000003,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "1×"
+   },
+   "6x": {
+    "xyz": [
+     10624,
+     159.6,
+     4801
+    ],
+    "yaw": 0,
+    "pitch": -0.6000203385773464,
+    "hour": 17.700000000000003,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "6×"
+   },
+   "12x": {
+    "xyz": [
+     10624,
+     159.6,
+     4801
+    ],
+    "yaw": 0,
+    "pitch": -0.6000203385773464,
+    "hour": 17.700000000000003,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "12×"
+   },
+   "24x": {
+    "xyz": [
+     10624,
+     159.6,
+     4801
+    ],
+    "yaw": 0,
+    "pitch": -0.6000203385773464,
+    "hour": 17.700000000000003,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "24×"
+   }
+  }
+ },
+ "nectar": {
+  "name": "Sword-billed Hummingbird",
+  "id": "sword-billed-hummingbird",
+  "place": "Llaviucu",
+  "best": "24x",
+  "note": "Look for the long bill, then follow the vine to the hanging pink flowers. The bird moves during this visit.",
+  "journey": "/experiments/flight/?watch=llaviucu-valley&site=nectar",
+  "zooms": {
+   "walk": [
+    [
+     "nectar-before-walk.webp",
+     2585713,
+     332
+    ],
+    [
+     "nectar-current-walk.webp",
+     2581160,
+     292
+    ]
+   ],
+   "6x": [
+    [
+     "nectar-before-6x.webp",
+     1452238,
+     105
+    ],
+    [
+     "nectar-current-6x.webp",
+     1797052,
+     132
+    ]
+   ],
+   "12x": [
+    [
+     "nectar-before-12x.webp",
+     1314025,
+     103
+    ],
+    [
+     "nectar-current-12x.webp",
+     1581526,
+     121
+    ]
+   ],
+   "24x": [
+    [
+     "nectar-before-24x.webp",
+     1231915,
+     99
+    ],
+    [
+     "nectar-current-24x.webp",
+     1459167,
+     113
+    ]
+   ]
+  },
+  "seed": 82943,
+  "baseline": "control",
+  "study": "pass1",
+  "poses": {
+   "walk": {
+    "xyz": [
+     11751,
+     151.86783586616195,
+     4568.2
+    ],
+    "yaw": -0.3821987606252826,
+    "pitch": 0.18115900131182272,
+    "hour": 9.5,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "1×"
+   },
+   "6x": {
+    "xyz": [
+     11751,
+     151.86783586616195,
+     4568.2
+    ],
+    "yaw": -0.3821987606252825,
+    "pitch": 0.18115900131182272,
+    "hour": 9.5,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "6×"
+   },
+   "12x": {
+    "xyz": [
+     11751,
+     151.86783586616195,
+     4568.2
+    ],
+    "yaw": -0.3821987606252825,
+    "pitch": 0.18115900131182272,
+    "hour": 9.5,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "12×"
+   },
+   "24x": {
+    "xyz": [
+     11751,
+     151.86783586616195,
+     4568.2
+    ],
+    "yaw": -0.3821987606252825,
+    "pitch": 0.18115900131182272,
+    "hour": 9.5,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "24×"
+   }
+  }
+ },
+ "epiphyte.bromeliad": {
+  "name": "Bromeliad",
+  "id": "plant:bromeliad",
+  "place": "Llaviucu",
+  "best": "12x",
+  "note": "Both visits aim at the same flower. The original visit received the current camera target for this comparison.",
+  "journey": "/experiments/flight/?watch=llaviucu-valley&site=epiphyte&view=plant:bromeliad",
+  "zooms": {
+   "walk": [
+    [
+     "epiphyte.bromeliad-before-walk.webp",
+     2292220,
+     177
+    ],
+    [
+     "epiphyte.bromeliad-current-walk.webp",
+     2312795,
+     182
+    ]
+   ],
+   "6x": [
+    [
+     "epiphyte.bromeliad-before-6x.webp",
+     1140554,
+     86
+    ],
+    [
+     "epiphyte.bromeliad-current-6x.webp",
+     1495678,
+     88
+    ]
+   ],
+   "12x": [
+    [
+     "epiphyte.bromeliad-before-12x.webp",
+     942958,
+     79
+    ],
+    [
+     "epiphyte.bromeliad-current-12x.webp",
+     1242772,
+     80
+    ]
+   ],
+   "24x": [
+    [
+     "epiphyte.bromeliad-before-24x.webp",
+     896719,
+     78
+    ],
+    [
+     "epiphyte.bromeliad-current-24x.webp",
+     1157451,
+     79
+    ]
+   ]
+  },
+  "seed": 82943,
+  "baseline": "control",
+  "study": "pass1",
+  "poses": {
+   "walk": {
+    "xyz": [
+     9592.9,
+     208.67207120549313,
+     4625.9
+    ],
+    "yaw": 1.094676229525568,
+    "pitch": -0.23677347700181567,
+    "hour": 11.200000000000003,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "1×"
+   },
+   "6x": {
+    "xyz": [
+     9592.9,
+     208.67207120549313,
+     4625.9
+    ],
+    "yaw": 1.094676229525568,
+    "pitch": -0.23677347700181567,
+    "hour": 11.200000000000003,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "6×"
+   },
+   "12x": {
+    "xyz": [
+     9592.9,
+     208.67207120549313,
+     4625.9
+    ],
+    "yaw": 1.094676229525568,
+    "pitch": -0.23677347700181567,
+    "hour": 11.200000000000003,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "12×"
+   },
+   "24x": {
+    "xyz": [
+     9592.9,
+     208.67207120549313,
+     4625.9
+    ],
+    "yaw": 1.094676229525568,
+    "pitch": -0.23677347700181567,
+    "hour": 11.200000000000003,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "24×"
+   }
+  }
+ },
+ "coati": {
+  "name": "Mountain coati",
+  "id": "mountain-coati",
+  "place": "Llaviucu",
+  "best": "12x",
+  "note": "The ringed tail, arched shoulders and long muzzle belong to a moving animal. Timing is matched, poses can differ.",
+  "journey": "/experiments/flight/?watch=llaviucu-valley&site=coati",
+  "zooms": {
+   "walk": [
+    [
+     "coati-before-walk.webp",
+     1441463,
+     222
+    ],
+    [
+     "coati-current-walk.webp",
+     1446814,
+     227
+    ]
+   ],
+   "6x": [
+    [
+     "coati-before-6x.webp",
+     682202,
+     60
+    ],
+    [
+     "coati-current-6x.webp",
+     1216715,
+     62
+    ]
+   ],
+   "12x": [
+    [
+     "coati-before-12x.webp",
+     628626,
+     52
+    ],
+    [
+     "coati-current-12x.webp",
+     1048608,
+     52
+    ]
+   ],
+   "24x": [
+    [
+     "coati-before-24x.webp",
+     603385,
+     48
+    ],
+    [
+     "coati-current-24x.webp",
+     959736,
+     48
+    ]
+   ]
+  },
+  "seed": 82943,
+  "baseline": "control",
+  "study": "pass1",
+  "poses": {
+   "walk": {
+    "xyz": [
+     10710.3,
+     160.81191018654678,
+     4864.1
+    ],
+    "yaw": 0.06919627861865152,
+    "pitch": -0.1823517959872808,
+    "hour": 11,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "1×"
+   },
+   "6x": {
+    "xyz": [
+     10710.3,
+     160.81191018654678,
+     4864.1
+    ],
+    "yaw": 0.06919627861865153,
+    "pitch": -0.1823517959872808,
+    "hour": 11,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "6×"
+   },
+   "12x": {
+    "xyz": [
+     10710.3,
+     160.81191018654678,
+     4864.1
+    ],
+    "yaw": 0.06919627861865153,
+    "pitch": -0.1823517959872808,
+    "hour": 11,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "12×"
+   },
+   "24x": {
+    "xyz": [
+     10710.3,
+     160.81191018654678,
+     4864.1
+    ],
+    "yaw": 0.06919627861865153,
+    "pitch": -0.1823517959872808,
+    "hour": 11,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "24×"
+   }
+  }
+ },
+ "shrub.miconia-salicifolia": {
+  "name": "Miconia salicifolia",
+  "id": "plant:miconia-salicifolia",
+  "place": "Guided watch",
+  "best": "12x",
+  "note": "Trace the rust-coloured branchlets up to the rolled leaves and the blue and purple fruit beneath the perch. The camera repeats the opening angle from the original visit. The bird can move.",
+  "journey": "/experiments/flight/?notebook=plant:miconia-salicifolia",
+  "zooms": {
+   "walk": [
+    [
+     "shrub.miconia-salicifolia-before-finder.webp",
+     1333535,
+     120
+    ],
+    [
+     "shrub.miconia-salicifolia-current-finder.webp",
+     3437652,
+     123
+    ]
+   ],
+   "6x": [
+    [
+     "shrub.miconia-salicifolia-before-6x.webp",
+     1127018,
+     100
+    ],
+    [
+     "shrub.miconia-salicifolia-current-6x.webp",
+     2189310,
+     104
+    ]
+   ],
+   "12x": [
+    [
+     "shrub.miconia-salicifolia-before-12x.webp",
+     1023766,
+     88
+    ],
+    [
+     "shrub.miconia-salicifolia-current-12x.webp",
+     1714188,
+     92
+    ]
+   ],
+   "24x": [
+    [
+     "shrub.miconia-salicifolia-before-24x.webp",
+     952377,
+     72
+    ],
+    [
+     "shrub.miconia-salicifolia-current-24x.webp",
+     1368640,
+     76
+    ]
+   ]
+  },
+  "seed": 82943,
+  "baseline": "control",
+  "study": "p08",
+  "poses": {
+   "walk": {
+    "xyz": [
+     8867.990765668945,
+     464.3987306766722,
+     -2232.955190704994
+    ],
+    "yaw": 1.1463658030851014,
+    "pitch": -0.20699219421984402,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "1.7×"
+   },
+   "6x": {
+    "xyz": [
+     8867.990765668945,
+     464.3987306766722,
+     -2232.955190704994
+    ],
+    "yaw": 1.1593724299064991,
+    "pitch": 0.023131782114621385,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "6×"
+   },
+   "12x": {
+    "xyz": [
+     8867.990765668945,
+     464.3987306766722,
+     -2232.955190704994
+    ],
+    "yaw": 1.1593724299064991,
+    "pitch": 0.023131782114621385,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "12×"
+   },
+   "24x": {
+    "xyz": [
+     8867.990765668945,
+     464.3987306766722,
+     -2232.955190704994
+    ],
+    "yaw": 1.1593724299064991,
+    "pitch": 0.023131782114621385,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "24×"
+   }
+  },
+  "target": {
+   "point": [
+    8871.866272958972,
+    464.49655748010724,
+    -2234.6461719316876
+   ],
+   "eye": [
+    8867.990765668945,
+    464.3987306766722,
+    -2232.955190704994
+   ],
+   "heading": 1.1593724299064994,
+   "pitch": 0.023131782114621392,
+   "root": [
+    8871.411821448604,
+    462.7244686159452,
+    -2234.555741303213
+   ],
+   "name": "Miconia salicifolia"
+  },
+  "recorded": 3
+ },
+ "shrub.hesperomeles-obtusifolia": {
+  "name": "Casha jalo",
+  "id": "plant:hesperomeles-obtusifolia",
+  "place": "Guided watch",
+  "best": "12x",
+  "note": "Follow a shoot beyond the red pomes to the spine at the tip. The camera repeats the opening angle from the original visit. The bird can move.",
+  "journey": "/experiments/flight/?notebook=plant:hesperomeles-obtusifolia",
+  "zooms": {
+   "walk": [
+    [
+     "shrub.hesperomeles-obtusifolia-before-finder.webp",
+     889275,
+     115
+    ],
+    [
+     "shrub.hesperomeles-obtusifolia-current-finder.webp",
+     1329373,
+     118
+    ]
+   ],
+   "6x": [
+    [
+     "shrub.hesperomeles-obtusifolia-before-6x.webp",
+     508456,
+     70
+    ],
+    [
+     "shrub.hesperomeles-obtusifolia-current-6x.webp",
+     651517,
+     73
+    ]
+   ],
+   "12x": [
+    [
+     "shrub.hesperomeles-obtusifolia-before-12x.webp",
+     500815,
+     69
+    ],
+    [
+     "shrub.hesperomeles-obtusifolia-current-12x.webp",
+     638856,
+     72
+    ]
+   ],
+   "24x": [
+    [
+     "shrub.hesperomeles-obtusifolia-before-24x.webp",
+     482458,
+     62
+    ],
+    [
+     "shrub.hesperomeles-obtusifolia-current-24x.webp",
+     620575,
+     65
+    ]
+   ]
+  },
+  "seed": 82943,
+  "baseline": "control",
+  "study": "p08",
+  "poses": {
+   "walk": {
+    "xyz": [
+     2709.166144265838,
+     918.1447145071069,
+     -2322.568396463538
+    ],
+    "yaw": 2.9059484151629147,
+    "pitch": -0.20699219421981285,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "1.7×"
+   },
+   "6x": {
+    "xyz": [
+     2709.166144265838,
+     918.1447145071069,
+     -2322.568396463538
+    ],
+    "yaw": 2.9434329455485244,
+    "pitch": 0.00005708871028867191,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "6×"
+   },
+   "12x": {
+    "xyz": [
+     2709.166144265838,
+     918.1447145071069,
+     -2322.568396463538
+    ],
+    "yaw": 2.9434329455485244,
+    "pitch": 0.00005708871028867191,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "12×"
+   },
+   "24x": {
+    "xyz": [
+     2709.166144265838,
+     918.1447145071069,
+     -2322.568396463538
+    ],
+    "yaw": 2.9434329455485244,
+    "pitch": 0.00005708871028867191,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "24×"
+   }
+  },
+  "target": {
+   "point": [
+    2709.7983902138794,
+    918.1448978512,
+    -2319.4196802842316
+   ],
+   "eye": [
+    2709.166144265838,
+    918.1447145071069,
+    -2322.568396463538
+   ],
+   "heading": 2.943432945548524,
+   "pitch": 0.00005708871028868551,
+   "root": [
+    2709.7952886669996,
+    917.0016494833649,
+    -2319.825820181856
+   ],
+   "name": "Casha jalo · Hesperomeles obtusifolia"
+  },
+  "recorded": 3
+ },
+ "shrub.viburnum-triphyllum": {
+  "name": "Rañas",
+  "id": "plant:viburnum-triphyllum",
+  "place": "Guided watch",
+  "best": "12x",
+  "note": "A spinetail sits between the cream flower heads. Look at the small stalks branching away from the last leaf whorl. The camera repeats the opening angle from the original visit. The bird can move.",
+  "journey": "/experiments/flight/?notebook=plant:viburnum-triphyllum",
+  "zooms": {
+   "walk": [
+    [
+     "shrub.viburnum-triphyllum-before-finder.webp",
+     1765689,
+     158
+    ],
+    [
+     "shrub.viburnum-triphyllum-current-finder.webp",
+     3401917,
+     178
+    ]
+   ],
+   "6x": [
+    [
+     "shrub.viburnum-triphyllum-before-6x.webp",
+     1472975,
+     139
+    ],
+    [
+     "shrub.viburnum-triphyllum-current-6x.webp",
+     2189059,
+     154
+    ]
+   ],
+   "12x": [
+    [
+     "shrub.viburnum-triphyllum-before-12x.webp",
+     1377715,
+     125
+    ],
+    [
+     "shrub.viburnum-triphyllum-current-12x.webp",
+     1893804,
+     136
+    ]
+   ],
+   "24x": [
+    [
+     "shrub.viburnum-triphyllum-before-24x.webp",
+     1338482,
+     120
+    ],
+    [
+     "shrub.viburnum-triphyllum-current-24x.webp",
+     1747782,
+     130
+    ]
+   ]
+  },
+  "seed": 82943,
+  "baseline": "control",
+  "study": "p08",
+  "poses": {
+   "walk": {
+    "xyz": [
+     9764.189766662235,
+     198.60542720834232,
+     4513.402709799291
+    ],
+    "yaw": 1.3136078232746762,
+    "pitch": -0.20699219421983447,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "1.7×"
+   },
+   "6x": {
+    "xyz": [
+     9764.189766662235,
+     198.60542720834232,
+     4513.402709799291
+    ],
+    "yaw": 1.3410887241991833,
+    "pitch": 0.033509978128738904,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "6×"
+   },
+   "12x": {
+    "xyz": [
+     9764.189766662235,
+     198.60542720834232,
+     4513.402709799291
+    ],
+    "yaw": 1.3410887241991833,
+    "pitch": 0.033509978128738904,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "12×"
+   },
+   "24x": {
+    "xyz": [
+     9764.189766662235,
+     198.60542720834232,
+     4513.402709799291
+    ],
+    "yaw": 1.3410887241991833,
+    "pitch": 0.033509978128738904,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "24×"
+   }
+  },
+  "target": {
+   "point": [
+    9769.285101985146,
+    198.78084337720003,
+    4512.2112422886785
+   ],
+   "eye": [
+    9764.189766662235,
+    198.60542720834232,
+    4513.402709799291
+   ],
+   "heading": 1.3410887241991838,
+   "pitch": 0.03350997812873891,
+   "root": [
+    9768.820037449748,
+    196.46130115603367,
+    4512.224817080067
+   ],
+   "name": "Rañas · Viburnum triphyllum"
+  },
+  "recorded": 3
+ },
+ "shrub.fuchsia-vulcanica": {
+  "name": "Fuchsia vulcanica",
+  "id": "plant:fuchsia-vulcanica",
+  "place": "Guided watch",
+  "best": "24x",
+  "note": "Look at the taper above the red tube and the cream anthers beyond the inner petals. The camera repeats the opening angle from the original visit. The bird can move.",
+  "journey": "/experiments/flight/?notebook=plant:fuchsia-vulcanica",
+  "zooms": {
+   "walk": [
+    [
+     "shrub.fuchsia-vulcanica-before-finder.webp",
+     1463881,
+     110
+    ],
+    [
+     "shrub.fuchsia-vulcanica-current-finder.webp",
+     2938758,
+     118
+    ]
+   ],
+   "6x": [
+    [
+     "shrub.fuchsia-vulcanica-before-6x.webp",
+     1116935,
+     80
+    ],
+    [
+     "shrub.fuchsia-vulcanica-current-6x.webp",
+     1736660,
+     83
+    ]
+   ],
+   "12x": [
+    [
+     "shrub.fuchsia-vulcanica-before-12x.webp",
+     1000872,
+     77
+    ],
+    [
+     "shrub.fuchsia-vulcanica-current-12x.webp",
+     1277250,
+     80
+    ]
+   ],
+   "24x": [
+    [
+     "shrub.fuchsia-vulcanica-before-24x.webp",
+     942277,
+     69
+    ],
+    [
+     "shrub.fuchsia-vulcanica-current-24x.webp",
+     1075348,
+     72
+    ]
+   ]
+  },
+  "seed": 82943,
+  "baseline": "control",
+  "study": "n11",
+  "poses": {
+   "walk": {
+    "xyz": [
+     10396.207761334632,
+     168.06953461243864,
+     4730.676078970486
+    ],
+    "yaw": -2.495298938300383,
+    "pitch": -0.20699219421985052,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "1.7×"
+   },
+   "6x": {
+    "xyz": [
+     10396.207761334632,
+     168.06953461243864,
+     4730.676078970486
+    ],
+    "yaw": -2.415443365890644,
+    "pitch": -0.09267751875186522,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "6×"
+   },
+   "12x": {
+    "xyz": [
+     10396.207761334632,
+     168.06953461243864,
+     4730.676078970486
+    ],
+    "yaw": -2.415443365890644,
+    "pitch": -0.09267751875186522,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "12×"
+   },
+   "24x": {
+    "xyz": [
+     10396.207761334632,
+     168.06953461243864,
+     4730.676078970486
+    ],
+    "yaw": -2.415443365890644,
+    "pitch": -0.09267751875186522,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "24×"
+   }
+  },
+  "target": {
+   "point": [
+    10394.787604759887,
+    167.87074597463433,
+    4732.27534241645
+   ],
+   "eye": [
+    10396.207761334632,
+    168.06953461243864,
+    4730.676078970486
+   ],
+   "heading": -2.4154433658906433,
+   "pitch": -0.09267751875186522,
+   "root": [
+    10394.659217289767,
+    166.93370241027216,
+    4732.723345837617
+   ],
+   "name": "Pena pena · hanging tubes"
+  },
+  "recorded": 3
+ },
+ "shrub.ribes-lehmannii": {
+  "name": "Ribes lehmannii",
+  "id": "plant:ribes-lehmannii",
+  "place": "Guided watch",
+  "best": "12x",
+  "note": "Look down the arc of the raceme. The youngest bud at the end is still closed. The camera repeats the opening angle from the original visit. The bird can move.",
+  "journey": "/experiments/flight/?notebook=plant:ribes-lehmannii",
+  "zooms": {
+   "walk": [
+    [
+     "shrub.ribes-lehmannii-before-finder.webp",
+     1223055,
+     136
+    ],
+    [
+     "shrub.ribes-lehmannii-current-finder.webp",
+     2995345,
+     136
+    ]
+   ],
+   "6x": [
+    [
+     "shrub.ribes-lehmannii-before-6x.webp",
+     478983,
+     49
+    ],
+    [
+     "shrub.ribes-lehmannii-current-6x.webp",
+     672296,
+     49
+    ]
+   ],
+   "12x": [
+    [
+     "shrub.ribes-lehmannii-before-12x.webp",
+     446189,
+     47
+    ],
+    [
+     "shrub.ribes-lehmannii-current-12x.webp",
+     584744,
+     49
+    ]
+   ],
+   "24x": [
+    [
+     "shrub.ribes-lehmannii-before-24x.webp",
+     440279,
+     47
+    ],
+    [
+     "shrub.ribes-lehmannii-current-24x.webp",
+     555328,
+     49
+    ]
+   ]
+  },
+  "seed": 82943,
+  "baseline": "control",
+  "study": "n11",
+  "poses": {
+   "walk": {
+    "xyz": [
+     8873.535527994996,
+     788.3086255961086,
+     454.3852067610921
+    ],
+    "yaw": -2.343617909867428,
+    "pitch": -0.20699219421967383,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "1.7×"
+   },
+   "6x": {
+    "xyz": [
+     8873.535527994996,
+     788.3086255961086,
+     454.3852067610921
+    ],
+    "yaw": -2.2492502366710356,
+    "pitch": -0.2676746503631704,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "6×"
+   },
+   "12x": {
+    "xyz": [
+     8873.535527994996,
+     788.3086255961086,
+     454.3852067610921
+    ],
+    "yaw": -2.2492502366710356,
+    "pitch": -0.2676746503631704,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "12×"
+   },
+   "24x": {
+    "xyz": [
+     8873.535527994996,
+     788.3086255961086,
+     454.3852067610921
+    ],
+    "yaw": -2.2492502366710356,
+    "pitch": -0.2676746503631704,
+    "buffer": [
+     1280,
+     800
+    ],
+    "zoom": "24×"
+   }
+  },
+  "target": {
+   "point": [
+    8872.902540434821,
+    788.0856442058669,
+    454.8954627404898
+   ],
+   "eye": [
+    8873.535527994996,
+    788.3086255961086,
+    454.3852067610921
+   ],
+   "heading": -2.2492502366710356,
+   "pitch": -0.2676746503631704,
+   "root": [
+    8872.773390354449,
+    787.8240343357495,
+    455.13190222496974
+   ],
+   "name": "Ribes · trailing clusters"
+  },
+  "recorded": 3
+ }
+}

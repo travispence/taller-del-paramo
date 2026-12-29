@@ -1,0 +1,3184 @@
+{
+ "birds": {
+  "flagship": [
+   [
+    "Before",
+    "birds/proofs/before-flagship.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-flagship.webp"
+   ]
+  ],
+  "actions": [
+   [
+    "Before",
+    "birds/proofs/before-actions.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-actions.webp"
+   ]
+  ],
+  "air-1": [
+   [
+    "Before",
+    "birds/proofs/before-air-1.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-air-1.webp"
+   ]
+  ],
+  "air-2": [
+   [
+    "Before",
+    "birds/proofs/before-air-2.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-air-2.webp"
+   ]
+  ],
+  "air-3": [
+   [
+    "Before",
+    "birds/proofs/before-air-3.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-air-3.webp"
+   ]
+  ],
+  "air-4": [
+   [
+    "Before",
+    "birds/proofs/before-air-4.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-air-4.webp"
+   ]
+  ],
+  "air-5": [
+   [
+    "Before",
+    "birds/proofs/before-air-5.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-air-5.webp"
+   ]
+  ],
+  "air-6": [
+   [
+    "Before",
+    "birds/proofs/before-air-6.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-air-6.webp"
+   ]
+  ],
+  "air-7": [
+   [
+    "Before",
+    "birds/proofs/before-air-7.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-air-7.webp"
+   ]
+  ],
+  "air-8": [
+   [
+    "Before",
+    "birds/proofs/before-air-8.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-air-8.webp"
+   ]
+  ],
+  "air-9": [
+   [
+    "Before",
+    "birds/proofs/before-air-9.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-air-9.webp"
+   ]
+  ],
+  "backlit": [
+   [
+    "Before",
+    "birds/proofs/before-backlit.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-backlit.webp"
+   ]
+  ],
+  "closure": [
+   [
+    "Before",
+    "birds/proofs/before-closure.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-closure.webp"
+   ]
+  ],
+  "condor": [
+   [
+    "Before",
+    "birds/proofs/before-condor.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-condor.webp"
+   ]
+  ],
+  "condorAir": [
+   [
+    "Before",
+    "birds/proofs/before-condorAir.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-condorAir.webp"
+   ]
+  ],
+  "custom": [
+   [
+    "Before",
+    "birds/proofs/before-custom.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-custom.webp"
+   ]
+  ],
+  "customAir": [
+   [
+    "Before",
+    "birds/proofs/before-customAir.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-customAir.webp"
+   ]
+  ],
+  "face": [
+   [
+    "Before",
+    "birds/proofs/before-face.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-face.webp"
+   ]
+  ],
+  "fold": [
+   [
+    "Before",
+    "birds/proofs/before-fold.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-fold.webp"
+   ]
+  ],
+  "gait": [
+   [
+    "Before",
+    "birds/proofs/before-gait.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-gait.webp"
+   ]
+  ],
+  "grip": [
+   [
+    "Before",
+    "birds/proofs/before-grip.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-grip.webp"
+   ]
+  ],
+  "hover": [
+   [
+    "Before",
+    "birds/proofs/before-hover.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-hover.webp"
+   ]
+  ],
+  "island": [
+   [
+    "Before",
+    "birds/proofs/before-island.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-island.webp"
+   ]
+  ],
+  "mask": [
+   [
+    "Before",
+    "birds/proofs/before-mask.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-mask.webp"
+   ]
+  ],
+  "ornaments": [
+   [
+    "Before",
+    "birds/proofs/before-ornaments.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-ornaments.webp"
+   ]
+  ],
+  "perch": [
+   [
+    "Before",
+    "birds/proofs/before-perch.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-perch.webp"
+   ]
+  ],
+  "roster-1": [
+   [
+    "Before",
+    "birds/proofs/before-roster-1.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-roster-1.webp"
+   ]
+  ],
+  "roster-2": [
+   [
+    "Before",
+    "birds/proofs/before-roster-2.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-roster-2.webp"
+   ]
+  ],
+  "roster-3": [
+   [
+    "Before",
+    "birds/proofs/before-roster-3.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-roster-3.webp"
+   ]
+  ],
+  "roster-4": [
+   [
+    "Before",
+    "birds/proofs/before-roster-4.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-roster-4.webp"
+   ]
+  ],
+  "roster-5": [
+   [
+    "Before",
+    "birds/proofs/before-roster-5.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-roster-5.webp"
+   ]
+  ],
+  "roster-6": [
+   [
+    "Before",
+    "birds/proofs/before-roster-6.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-roster-6.webp"
+   ]
+  ],
+  "roster-7": [
+   [
+    "Before",
+    "birds/proofs/before-roster-7.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-roster-7.webp"
+   ]
+  ],
+  "roster-8": [
+   [
+    "Before",
+    "birds/proofs/before-roster-8.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-roster-8.webp"
+   ]
+  ],
+  "roster-9": [
+   [
+    "Before",
+    "birds/proofs/before-roster-9.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-roster-9.webp"
+   ]
+  ],
+  "scale": [
+   [
+    "Before",
+    "birds/proofs/before-scale.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-scale.webp"
+   ]
+  ],
+  "spread": [
+   [
+    "Before",
+    "birds/proofs/before-spread.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-spread.webp"
+   ]
+  ],
+  "variation": [
+   [
+    "Before",
+    "birds/proofs/before-variation.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-variation.webp"
+   ]
+  ],
+  "visit-fruit-normal": [
+   [
+    "Before",
+    "birds/proofs/before-visit-fruit-normal.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-visit-fruit-normal.webp"
+   ]
+  ],
+  "visit-fruit-reduce": [
+   [
+    "Before",
+    "birds/proofs/before-visit-fruit-reduce.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-visit-fruit-reduce.webp"
+   ]
+  ],
+  "visit-nectar-normal": [
+   [
+    "Before",
+    "birds/proofs/before-visit-nectar-normal.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-visit-nectar-normal.webp"
+   ]
+  ],
+  "visit-nectar-reduce": [
+   [
+    "Before",
+    "birds/proofs/before-visit-nectar-reduce.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-visit-nectar-reduce.webp"
+   ]
+  ],
+  "water": [
+   [
+    "Before",
+    "birds/proofs/before-water.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-water.webp"
+   ]
+  ],
+  "wing": [
+   [
+    "Before",
+    "birds/proofs/before-wing.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-wing.webp"
+   ]
+  ],
+  "turquoise-jay": [
+   [
+    "Pass 27",
+    "birds/proofs/27-turquoise-jay.webp"
+   ],
+   [
+    "Pass 32",
+    "birds/proofs/32-turquoise-jay.webp"
+   ]
+  ],
+  "andean-guan": [
+   [
+    "Pass 31",
+    "birds/proofs/31-andean-guan.webp"
+   ],
+   [
+    "Pass 32",
+    "birds/proofs/32-andean-guan.webp"
+   ]
+  ],
+  "brakes": [
+   [
+    "Pass 38",
+    "birds/proofs/38-brakes.webp"
+   ],
+   [
+    "Pass 41",
+    "birds/proofs/41-brakes.webp"
+   ]
+  ],
+  "cues": [
+   [
+    "Pass 38",
+    "birds/proofs/38-cues.webp"
+   ],
+   [
+    "Pass 42",
+    "birds/proofs/42-cues.webp"
+   ]
+  ],
+  "engraving": [
+   [
+    "Pass 38",
+    "birds/proofs/38-engraving.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-engraving.webp"
+   ]
+  ],
+  "fieldmarks": [
+   [
+    "Pass 38",
+    "birds/proofs/38-fieldmarks.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-fieldmarks.webp"
+   ]
+  ],
+  "flightmarks": [
+   [
+    "Pass 38",
+    "birds/proofs/38-flightmarks.webp"
+   ],
+   [
+    "Pass 41",
+    "birds/proofs/41-flightmarks.webp"
+   ]
+  ],
+  "hunter": [
+   [
+    "Pass 38",
+    "birds/proofs/38-hunter.webp"
+   ],
+   [
+    "Current",
+    "birds/proofs/final-hunter.webp"
+   ]
+  ],
+  "waterflight": [
+   [
+    "Pass 38",
+    "birds/proofs/38-waterflight.webp"
+   ],
+   [
+    "Pass 41",
+    "birds/proofs/41-waterflight.webp"
+   ]
+  ],
+  "tracking": [
+   [
+    "Pass 43",
+    "birds/proofs/43-tracking.webp"
+   ],
+   [
+    "Pass 44",
+    "birds/proofs/44-tracking.webp"
+   ]
+  ]
+ },
+ "paperwood": {
+  "crown": [
+   [
+    "Before",
+    "paperwood/00-crown.webp"
+   ],
+   [
+    "Pass 13",
+    "paperwood/13-crown.webp"
+   ]
+  ],
+  "bark": [
+   [
+    "Before",
+    "paperwood/00-bark.webp"
+   ],
+   [
+    "Pass 19",
+    "paperwood/19-bark.webp"
+   ]
+  ],
+  "habit": [
+   [
+    "Before",
+    "paperwood/00-habit.webp"
+   ],
+   [
+    "Pass 11",
+    "paperwood/11-habit.webp"
+   ]
+  ],
+  "structure": [
+   [
+    "Before",
+    "paperwood/00-structure.webp"
+   ],
+   [
+    "Pass 12",
+    "paperwood/12-structure.webp"
+   ]
+  ],
+  "trunk": [
+   [
+    "Pass 07",
+    "paperwood/07-trunk.webp"
+   ],
+   [
+    "Pass 19",
+    "paperwood/19-trunk.webp"
+   ]
+  ],
+  "shoot": [
+   [
+    "Pass 10",
+    "paperwood/10-shoot.webp"
+   ],
+   [
+    "Pass 13",
+    "paperwood/13-shoot.webp"
+   ]
+  ],
+  "trial": [
+   [
+    "Pass 14",
+    "paperwood/14-trial.webp"
+   ],
+   [
+    "Pass 18",
+    "paperwood/18-trial.webp"
+   ]
+  ]
+ },
+ "trees": {
+  "habit": [
+   [
+    "Before",
+    "trees/plates/00-habit.webp"
+   ],
+   [
+    "Pass 30",
+    "trees/plates/30-habit.webp"
+   ]
+  ],
+  "arms": [
+   [
+    "Before",
+    "trees/plates/00-arms.webp"
+   ],
+   [
+    "Pass 30",
+    "trees/plates/30-arms.webp"
+   ]
+  ],
+  "contact": [
+   [
+    "Before",
+    "trees/plates/00-contact.webp"
+   ],
+   [
+    "Pass 36",
+    "trees/plates/36-contact.webp"
+   ]
+  ],
+  "levels": [
+   [
+    "Before",
+    "trees/plates/00-levels.webp"
+   ],
+   [
+    "Pass 30",
+    "trees/plates/30-levels.webp"
+   ]
+  ],
+  "logs": [
+   [
+    "Before",
+    "trees/plates/00-logs.webp"
+   ],
+   [
+    "Pass 24",
+    "trees/plates/24-logs.webp"
+   ]
+  ],
+  "old": [
+   [
+    "Before",
+    "trees/plates/00-old.webp"
+   ],
+   [
+    "Pass 34",
+    "trees/plates/34-old.webp"
+   ]
+  ],
+  "optics": [
+   [
+    "Before",
+    "trees/plates/00-optics.webp"
+   ],
+   [
+    "Pass 30",
+    "trees/plates/30-optics.webp"
+   ]
+  ],
+  "reserve": [
+   [
+    "Before",
+    "trees/plates/00-reserve.webp"
+   ],
+   [
+    "Pass 30",
+    "trees/plates/30-reserve.webp"
+   ]
+  ],
+  "shoot": [
+   [
+    "Before",
+    "trees/plates/00-shoot.webp"
+   ],
+   [
+    "Pass 30",
+    "trees/plates/30-shoot.webp"
+   ]
+  ],
+  "wood": [
+   [
+    "Before",
+    "trees/plates/00-wood.webp"
+   ],
+   [
+    "Pass 30",
+    "trees/plates/30-wood.webp"
+   ]
+  ],
+  "crown": [
+   [
+    "Pass 05",
+    "trees/plates/05-crown.webp"
+   ],
+   [
+    "Pass 06",
+    "trees/plates/06-crown.webp"
+   ]
+  ],
+  "watch": [
+   [
+    "Pass 07",
+    "trees/plates/07-watch.webp"
+   ],
+   [
+    "Pass 36",
+    "trees/plates/36-watch.webp"
+   ]
+  ],
+  "timber": [
+   [
+    "Pass 08",
+    "trees/plates/08-timber.webp"
+   ],
+   [
+    "Pass 09",
+    "trees/plates/09-timber.webp"
+   ]
+  ],
+  "tips": [
+   [
+    "Pass 12",
+    "trees/plates/12-tips.webp"
+   ],
+   [
+    "Pass 28",
+    "trees/plates/28-tips.webp"
+   ]
+  ],
+  "feeding": [
+   [
+    "Pass 13",
+    "trees/plates/13-feeding.webp"
+   ],
+   [
+    "Pass 20",
+    "trees/plates/20-feeding.webp"
+   ]
+  ],
+  "backlight": [
+   [
+    "Pass 18",
+    "trees/plates/18-backlight.webp"
+   ],
+   [
+    "Pass 20",
+    "trees/plates/20-backlight.webp"
+   ]
+  ],
+  "fruit-24": [
+   [
+    "Pass 18",
+    "trees/plates/18-fruit-24.jpg"
+   ],
+   [
+    "Pass 20",
+    "trees/plates/20-fruit-24.jpg"
+   ]
+  ],
+  "grove": [
+   [
+    "Pass 23",
+    "trees/plates/23-grove.webp"
+   ],
+   [
+    "Pass 24",
+    "trees/plates/24-grove.webp"
+   ]
+  ],
+  "cone": [
+   [
+    "Pass 27",
+    "trees/plates/27-cone.webp"
+   ],
+   [
+    "Pass 29",
+    "trees/plates/29-cone.webp"
+   ]
+  ],
+  "floret": [
+   [
+    "Pass 27",
+    "trees/plates/27-floret.webp"
+   ],
+   [
+    "Pass 30",
+    "trees/plates/30-floret.webp"
+   ]
+  ],
+  "trogon": [
+   [
+    "Pass 28",
+    "trees/plates/28-trogon.webp"
+   ],
+   [
+    "Pass 29",
+    "trees/plates/29-trogon.webp"
+   ]
+  ],
+  "tank": [
+   [
+    "Pass 31",
+    "trees/plates/31-tank.webp"
+   ],
+   [
+    "Pass 35",
+    "trees/plates/35-tank.webp"
+   ]
+  ]
+ },
+ "mammals": {
+  "face": [
+   [
+    "Before",
+    "mammals/00-face.webp"
+   ],
+   [
+    "Pass 30",
+    "mammals/30-face.webp"
+   ]
+  ],
+  "optics cost": [
+   [
+    "Before",
+    "mammals/optics-before.webp"
+   ],
+   [
+    "Current",
+    "mammals/optics-current.webp"
+   ]
+  ],
+  "body": [
+   [
+    "Before",
+    "mammals/00-body.webp"
+   ],
+   [
+    "Pass 24",
+    "mammals/24-body.webp"
+   ]
+  ],
+  "feed": [
+   [
+    "Before",
+    "mammals/00-feed.webp"
+   ],
+   [
+    "Pass 23",
+    "mammals/23-feed.webp"
+   ]
+  ],
+  "motion": [
+   [
+    "Before",
+    "mammals/00-motion.webp"
+   ],
+   [
+    "Pass 23",
+    "mammals/23-motion.webp"
+   ]
+  ],
+  "optics": [
+   [
+    "Before",
+    "mammals/00-optics.webp"
+   ],
+   [
+    "Pass 20",
+    "mammals/20-optics.webp"
+   ]
+  ],
+  "seed": [
+   [
+    "Before",
+    "mammals/00-seed.webp"
+   ],
+   [
+    "Pass 24",
+    "mammals/24-seed.webp"
+   ]
+  ],
+  "retreat": [
+   [
+    "Pass 03",
+    "mammals/03-retreat.webp"
+   ],
+   [
+    "Pass 16",
+    "mammals/16-retreat.webp"
+   ]
+  ],
+  "coati-24x": [
+   [
+    "Pass 06",
+    "mammals/06-coati-24x.webp"
+   ],
+   [
+    "Pass 22",
+    "mammals/22-coati-24x.webp"
+   ]
+  ],
+  "lod": [
+   [
+    "Pass 09",
+    "mammals/09-lod.webp"
+   ],
+   [
+    "Pass 10",
+    "mammals/10-lod.webp"
+   ]
+  ],
+  "site": [
+   [
+    "Pass 11",
+    "mammals/11-site.webp"
+   ],
+   [
+    "Pass 12",
+    "mammals/12-site.webp"
+   ]
+  ],
+  "forage": [
+   [
+    "Pass 13",
+    "mammals/13-forage.webp"
+   ],
+   [
+    "Pass 27",
+    "mammals/27-forage.webp"
+   ]
+  ],
+  "pasture-24x": [
+   [
+    "Pass 16",
+    "mammals/16-pasture-24x.webp"
+   ],
+   [
+    "Pass 27",
+    "mammals/27-pasture-24x.webp"
+   ]
+  ],
+  "portrait": [
+   [
+    "Pass 16",
+    "mammals/16-portrait.webp"
+   ],
+   [
+    "Pass 21",
+    "mammals/21-portrait.webp"
+   ]
+  ],
+  "log-24x": [
+   [
+    "Pass 25",
+    "mammals/25-log-24x.webp"
+   ],
+   [
+    "Pass 27",
+    "mammals/27-log-24x.webp"
+   ]
+  ],
+  "paca-24x": [
+   [
+    "Pass 25",
+    "mammals/25-paca-24x.webp"
+   ],
+   [
+    "Pass 27",
+    "mammals/27-paca-24x.webp"
+   ]
+  ],
+  "log-12x": [
+   [
+    "Pass 27",
+    "mammals/27-log-12x.webp"
+   ],
+   [
+    "Pass 28",
+    "mammals/28-log-12x.webp"
+   ]
+  ],
+  "earlier mammals · body": [
+   [
+    "Before",
+    "mammals/old-00-body.webp"
+   ],
+   [
+    "Pass 01",
+    "mammals/old-01-body.webp"
+   ]
+  ],
+  "earlier mammals · photo": [
+   [
+    "Before",
+    "mammals/old-00-photo.webp"
+   ],
+   [
+    "Pass 10",
+    "mammals/old-10-photo.webp"
+   ]
+  ],
+  "earlier mammals · iris": [
+   [
+    "Pass 04",
+    "mammals/old-04-iris.webp"
+   ],
+   [
+    "Pass 08",
+    "mammals/old-08-iris.webp"
+   ]
+  ],
+  "earlier mammals · muzzle": [
+   [
+    "Pass 06",
+    "mammals/old-06-muzzle.webp"
+   ],
+   [
+    "Pass 10",
+    "mammals/old-10-muzzle.webp"
+   ]
+  ]
+ },
+ "plants": {
+  "passiflora": [
+   [
+    "Before",
+    "plants/00-flower.webp"
+   ],
+   [
+    "Pass 36",
+    "plants/36-throat.webp"
+   ]
+  ],
+  "fern": [
+   [
+    "Before",
+    "plants/00-fronds.webp"
+   ],
+   [
+    "Pass 24",
+    "plants/24-tilt.webp"
+   ],
+   [
+    "Pass 26",
+    "plants/26-scales.webp"
+   ],
+   [
+    "Pass 27",
+    "plants/27-tuft.webp"
+   ]
+  ],
+  "walk": [
+   [
+    "Before",
+    "plants/00-walk.webp"
+   ],
+   [
+    "Pass 51",
+    "plants/51-walk.webp"
+   ],
+   [
+    "Pass 115",
+    "plants/115-walk.webp"
+   ]
+  ],
+  "orchid": [
+   [
+    "Before",
+    "plants/00-bouquet.webp"
+   ],
+   [
+    "Pass 09",
+    "plants/09-arch.webp"
+   ]
+  ],
+  "bromeliad": [
+   [
+    "Before",
+    "plants/00-cups.webp"
+   ],
+   [
+    "Pass 14",
+    "plants/14-tank.webp"
+   ]
+  ],
+  "carpet": [
+   [
+    "Before",
+    "plants/00-cover.webp"
+   ],
+   [
+    "Pass 19",
+    "plants/19-shoots.webp"
+   ]
+  ],
+  "chuquiraga": [
+   [
+    "Before",
+    "plants/00-stamen.webp"
+   ],
+   [
+    "Pass 35",
+    "plants/35-sweep.webp"
+   ]
+  ],
+  "shallows": [
+   [
+    "Before",
+    "plants/00-wet.webp"
+   ],
+   [
+    "Pass 33",
+    "plants/33-fans.webp"
+   ]
+  ],
+  "close detail": [
+   [
+    "Before",
+    "plants/00-37-detail-lens.webp"
+   ],
+   [
+    "Pass 37",
+    "plants/37-detail-lens.webp"
+   ]
+  ],
+  "whole plant": [
+   [
+    "Before",
+    "plants/00-37-detail-survey.webp"
+   ],
+   [
+    "Pass 37",
+    "plants/37-detail-survey.webp"
+   ]
+  ],
+  "field-orchid": [
+   [
+    "Before",
+    "plants/00-field-orchid-24.jpg"
+   ],
+   [
+    "Pass 39",
+    "plants/39-visit-orchid-24.jpg"
+   ]
+  ],
+  "field-bromeliad": [
+   [
+    "Before",
+    "plants/00-field-bromeliad-24.jpg"
+   ],
+   [
+    "Pass 38",
+    "plants/38-bell-bromeliad-24.jpg"
+   ]
+  ],
+  "field-passiflora": [
+   [
+    "Before",
+    "plants/00-field-passiflora-24.jpg"
+   ],
+   [
+    "Pass 39",
+    "plants/39-visit-passiflora-24.jpg"
+   ]
+  ],
+  "forest": [
+   [
+    "Before",
+    "plants/00-forest.webp"
+   ],
+   [
+    "Pass 66",
+    "plants/66-forest.webp"
+   ]
+  ],
+  "piper": [
+   [
+    "Before",
+    "plants/00-piper.webp"
+   ],
+   [
+    "Pass 15",
+    "plants/15-piper.webp"
+   ]
+  ],
+  "route-brachyotum-bells-4": [
+   [
+    "Before",
+    "plants/00-route-brachyotum-bells-4.jpg"
+   ],
+   [
+    "Pass 55",
+    "plants/55-route-brachyotum-bells-4.jpg"
+   ]
+  ],
+  "route-gentianella-globito-4": [
+   [
+    "Before",
+    "plants/00-route-gentianella-globito-4.jpg"
+   ],
+   [
+    "Pass 55",
+    "plants/55-route-gentianella-globito-4.jpg"
+   ]
+  ],
+  "route": [
+   [
+    "Before",
+    "plants/00-route.webp"
+   ],
+   [
+    "Pass 55",
+    "plants/55-route.webp"
+   ]
+  ],
+  "walk-chuquiraga-shrub-4": [
+   [
+    "Before",
+    "plants/00-walk-chuquiraga-shrub-4.jpg"
+   ],
+   [
+    "Pass 51",
+    "plants/51-walk-chuquiraga-shrub-4.jpg"
+   ]
+  ],
+  "walk-eryngium-humile-4": [
+   [
+    "Before",
+    "plants/00-walk-eryngium-humile-4.jpg"
+   ],
+   [
+    "Pass 51",
+    "plants/51-walk-eryngium-humile-4.jpg"
+   ]
+  ],
+  "walk-gaultheria-shoots-4": [
+   [
+    "Before",
+    "plants/00-walk-gaultheria-shoots-4.jpg"
+   ],
+   [
+    "Pass 51",
+    "plants/51-walk-gaultheria-shoots-4.jpg"
+   ]
+  ],
+  "bells": [
+   [
+    "Pass 22",
+    "plants/22-bells.webp"
+   ],
+   [
+    "Pass 108",
+    "plants/108-bells.webp"
+   ]
+  ],
+  "keel": [
+   [
+    "Pass 29",
+    "plants/29-keel.webp"
+   ],
+   [
+    "Pass 102",
+    "plants/102-keel.webp"
+   ]
+  ],
+  "optical": [
+   [
+    "Pass 40",
+    "plants/40-optical.webp"
+   ],
+   [
+    "Pass 41",
+    "plants/41-optical.webp"
+   ]
+  ],
+  "focus": [
+   [
+    "Pass 57",
+    "plants/57-focus.webp"
+   ],
+   [
+    "Pass 58",
+    "plants/58-focus.webp"
+   ]
+  ],
+  "forest-forest-fern-24": [
+   [
+    "Pass 62",
+    "plants/62-forest-forest-fern-24.jpg"
+   ],
+   [
+    "Pass 73",
+    "plants/73-forest-forest-fern-24.jpg"
+   ]
+  ],
+  "forest-vallea-12": [
+   [
+    "Pass 68",
+    "plants/68-forest-vallea-12.jpg"
+   ],
+   [
+    "Pass 69",
+    "plants/69-forest-vallea-12.jpg"
+   ]
+  ],
+  "nectar-reduce-29": [
+   [
+    "Pass 70",
+    "plants/70-nectar-reduce-29.webp"
+   ],
+   [
+    "Pass 77",
+    "plants/77-nectar-reduce-29.webp"
+   ]
+  ],
+  "forest-forest-fern-12": [
+   [
+    "Pass 71",
+    "plants/71-forest-forest-fern-12.jpg"
+   ],
+   [
+    "Pass 73",
+    "plants/73-forest-forest-fern-12.jpg"
+   ]
+  ]
+ },
+ "small": {
+  "frog": [
+   [
+    "Before",
+    "small/00-frog.webp"
+   ],
+   [
+    "Pass 15",
+    "small/15-frog.webp"
+   ]
+  ],
+  "amph": [
+   [
+    "Before",
+    "small/00-amph.webp"
+   ],
+   [
+    "Pass 15",
+    "small/15-amph.webp"
+   ]
+  ],
+  "bat": [
+   [
+    "Before",
+    "small/00-bat.webp"
+   ],
+   [
+    "Pass 15",
+    "small/15-bat.webp"
+   ]
+  ],
+  "bee": [
+   [
+    "Before",
+    "small/00-bee.webp"
+   ],
+   [
+    "Pass 26",
+    "small/26-bee.webp"
+   ]
+  ],
+  "bf-feeding": [
+   [
+    "Before",
+    "small/before-bf-feeding.webp"
+   ],
+   [
+    "Pass 08",
+    "small/08-bf-feeding.webp"
+   ]
+  ],
+  "bf-max": [
+   [
+    "Before",
+    "small/before-bf-max.webp"
+   ],
+   [
+    "Pass 09",
+    "small/09-bf-max.webp"
+   ]
+  ],
+  "butterfly": [
+   [
+    "Before",
+    "small/00-butterfly.webp"
+   ],
+   [
+    "Pass 26",
+    "small/26-butterfly.webp"
+   ]
+  ],
+  "caller-view": [
+   [
+    "Before",
+    "small/before-caller-view.webp"
+   ],
+   [
+    "Pass 08",
+    "small/08-caller-view.webp"
+   ]
+  ],
+  "df-view": [
+   [
+    "Before",
+    "small/before-df-view.webp"
+   ],
+   [
+    "Current",
+    "small/final-df-view.webp"
+   ]
+  ],
+  "dragon": [
+   [
+    "Before",
+    "small/00-dragon.webp"
+   ],
+   [
+    "Pass 08",
+    "small/08-dragon.webp"
+   ]
+  ],
+  "fishing": [
+   [
+    "Before",
+    "small/00-fishing.webp"
+   ],
+   [
+    "Pass 04",
+    "small/04-fishing.webp"
+   ]
+  ],
+  "lake": [
+   [
+    "Before",
+    "small/00-lake.webp"
+   ],
+   [
+    "Pass 05",
+    "small/05-lake.webp"
+   ]
+  ],
+  "reed-24x": [
+   [
+    "Before",
+    "small/before-reed-24x.webp"
+   ],
+   [
+    "Pass 08",
+    "small/08-reed-24x.webp"
+   ]
+  ],
+  "spider": [
+   [
+    "Before",
+    "small/00-spider.webp"
+   ],
+   [
+    "Pass 04",
+    "small/04-spider.webp"
+   ]
+  ],
+  "stream-24x": [
+   [
+    "Before",
+    "small/before-stream-24x.webp"
+   ],
+   [
+    "Pass 15",
+    "small/15-stream-24x.webp"
+   ]
+  ],
+  "caller": [
+   [
+    "Pass 04",
+    "small/04-caller.webp"
+   ],
+   [
+    "Pass 06",
+    "small/06-caller.webp"
+   ]
+  ],
+  "skimmer": [
+   [
+    "Pass 04",
+    "small/04-skimmer.webp"
+   ],
+   [
+    "Pass 08",
+    "small/08-skimmer.webp"
+   ]
+  ],
+  "meadow-24x": [
+   [
+    "Pass 05",
+    "small/05-meadow-24x.webp"
+   ],
+   [
+    "Pass 07",
+    "small/07-meadow-24x.webp"
+   ]
+  ],
+  "web-24x": [
+   [
+    "Pass 05",
+    "small/05-web-24x.webp"
+   ],
+   [
+    "Pass 11",
+    "small/11-web-24x.webp"
+   ]
+  ],
+  "bat-6x": [
+   [
+    "Pass 07",
+    "small/07-bat-6x.webp"
+   ],
+   [
+    "Pass 08",
+    "small/08-bat-6x.webp"
+   ]
+  ],
+  "soft-reed-24x": [
+   [
+    "Pass 08",
+    "small/08-soft-reed-24x.webp"
+   ],
+   [
+    "Pass 10",
+    "small/10-soft-reed-24x.webp"
+   ]
+  ],
+  "amp-steady": [
+   [
+    "Pass 11",
+    "small/11-amp-steady.webp"
+   ],
+   [
+    "Pass 12",
+    "small/12-amp-steady.webp"
+   ]
+  ],
+  "bat-motion": [
+   [
+    "Pass 11",
+    "small/11-bat-motion.webp"
+   ],
+   [
+    "Pass 13",
+    "small/13-bat-motion.webp"
+   ]
+  ],
+  "bf-motion": [
+   [
+    "Pass 11",
+    "small/11-bf-motion.webp"
+   ],
+   [
+    "Pass 12",
+    "small/12-bf-motion.webp"
+   ]
+  ],
+  "meadow-motion": [
+   [
+    "Pass 11",
+    "small/11-meadow-motion.webp"
+   ],
+   [
+    "Pass 13",
+    "small/13-meadow-motion.webp"
+   ]
+  ],
+  "salvia-24": [
+   [
+    "Pass 11",
+    "small/11-salvia-24.jpg"
+   ],
+   [
+    "Pass 13",
+    "small/13-salvia-24.jpg"
+   ]
+  ],
+  "vallea-24": [
+   [
+    "Pass 11",
+    "small/11-vallea-24.jpg"
+   ],
+   [
+    "Pass 13",
+    "small/13-vallea-24.jpg"
+   ]
+  ],
+  "bf-steady": [
+   [
+    "Pass 12",
+    "small/12-bf-steady.webp"
+   ],
+   [
+    "Pass 25",
+    "small/25-bf-steady.webp"
+   ]
+  ],
+  "bf-visit": [
+   [
+    "Pass 16",
+    "small/16-bf-visit.webp"
+   ],
+   [
+    "Pass 25",
+    "small/25-bf-visit.webp"
+   ]
+  ],
+  "meadow-visit": [
+   [
+    "Pass 16",
+    "small/16-meadow-visit.webp"
+   ],
+   [
+    "Pass 17",
+    "small/17-meadow-visit.webp"
+   ]
+  ],
+  "bf-portrait-12x": [
+   [
+    "Pass 22",
+    "small/22-bf-portrait-12x.webp"
+   ],
+   [
+    "Pass 26",
+    "small/26-bf-portrait-12x.webp"
+   ]
+  ],
+  "bf-portrait-24x": [
+   [
+    "Pass 25",
+    "small/25-bf-portrait-24x.webp"
+   ],
+   [
+    "Pass 26",
+    "small/26-bf-portrait-24x.webp"
+   ]
+  ]
+ },
+ "sward": {
+  "rabbit": [
+   [
+    "Before",
+    "sward/00-rabbit.webp"
+   ],
+   [
+    "Pass 06",
+    "sward/06-rabbit.webp"
+   ]
+  ],
+  "bear": [
+   [
+    "Before",
+    "sward/00-bear.webp"
+   ],
+   [
+    "Pass 06",
+    "sward/06-bear.webp"
+   ]
+  ],
+  "deer": [
+   [
+    "Before",
+    "sward/00-deer.webp"
+   ],
+   [
+    "Pass 06",
+    "sward/06-deer.webp"
+   ]
+  ],
+  "horse": [
+   [
+    "Before",
+    "sward/00-horse.webp"
+   ],
+   [
+    "Pass 06",
+    "sward/06-horse.webp"
+   ]
+  ],
+  "llama": [
+   [
+    "Before",
+    "sward/00-llama.webp"
+   ],
+   [
+    "Pass 06",
+    "sward/06-llama.webp"
+   ]
+  ],
+  "butterwort": [
+   [
+    "Pass 06",
+    "sward/06-butterwort.jpg"
+   ],
+   [
+    "Pass 09",
+    "sward/09-butterwort.jpg"
+   ]
+  ],
+  "eryngium": [
+   [
+    "Pass 06",
+    "sward/06-eryngium.jpg"
+   ],
+   [
+    "Pass 09",
+    "sward/09-eryngium.jpg"
+   ]
+  ],
+  "crozier": [
+   [
+    "Pass 10",
+    "sward/10-crozier.jpg"
+   ],
+   [
+    "Pass 12",
+    "sward/12-crozier.jpg"
+   ]
+  ],
+  "sage": [
+   [
+    "Pass 10",
+    "sward/10-sage.jpg"
+   ],
+   [
+    "Pass 12",
+    "sward/12-sage.jpg"
+   ]
+  ],
+  "sage-24": [
+   [
+    "Pass 12",
+    "sward/12-sage-24.jpg"
+   ],
+   [
+    "Pass 13",
+    "sward/13-sage-24.jpg"
+   ]
+  ]
+ },
+ "puya": {
+  "spike": [
+   [
+    "Before",
+    "puya/00-spike.webp"
+   ],
+   [
+    "Pass 12",
+    "puya/12-spike.webp"
+   ]
+  ],
+  "flower": [
+   [
+    "Before",
+    "puya/00-flower.webp"
+   ],
+   [
+    "Pass 12",
+    "puya/12-flower.webp"
+   ]
+  ],
+  "habit": [
+   [
+    "Before",
+    "puya/00-habit.webp"
+   ],
+   [
+    "Pass 12",
+    "puya/12-habit.webp"
+   ]
+  ],
+  "head": [
+   [
+    "Before",
+    "puya/00-head.webp"
+   ],
+   [
+    "Pass 12",
+    "puya/12-head.webp"
+   ]
+  ],
+  "leaf": [
+   [
+    "Before",
+    "puya/00-leaf.webp"
+   ],
+   [
+    "Pass 05",
+    "puya/05-leaf.webp"
+   ]
+  ],
+  "watch": [
+   [
+    "Before",
+    "puya/00-watch.webp"
+   ],
+   [
+    "Pass 12",
+    "puya/12-watch.webp"
+   ]
+  ]
+ },
+ "trees/optical": {
+  "bark": [
+   [
+    "Pass O11",
+    "trees/optical/O11-bark.webp"
+   ],
+   [
+    "Pass O17",
+    "trees/optical/O17-bark.webp"
+   ]
+  ],
+  "base": [
+   [
+    "Pass O00",
+    "trees/optical/O00-base.webp"
+   ],
+   [
+    "Pass cpu11",
+    "trees/optical/cpu11-base.webp"
+   ]
+  ],
+  "habit": [
+   [
+    "Pass O00",
+    "trees/optical/O00-habit.webp"
+   ],
+   [
+    "Pass cpu10",
+    "trees/optical/cpu10-habit.webp"
+   ]
+  ],
+  "tip": [
+   [
+    "Pass O00",
+    "trees/optical/O00-tip.webp"
+   ],
+   [
+    "Pass cpu10",
+    "trees/optical/cpu10-tip.webp"
+   ]
+  ],
+  "outer": [
+   [
+    "Pass cpu02",
+    "trees/optical/cpu02-outer.webp"
+   ],
+   [
+    "Pass cpu11",
+    "trees/optical/cpu11-outer.webp"
+   ]
+  ],
+  "tissue": [
+   [
+    "Pass O07",
+    "trees/optical/O07-tissue.webp"
+   ],
+   [
+    "Pass O08",
+    "trees/optical/O08-tissue.webp"
+   ]
+  ],
+  "walk-polylepis-3d-4": [
+   [
+    "Pass O11",
+    "trees/optical/O11-walk-polylepis-3d-4.jpg"
+   ],
+   [
+    "Pass O17",
+    "trees/optical/O17-walk-polylepis-3d-4.jpg"
+   ]
+  ]
+ },
+ "mammals/feeding": {
+  "coati-bite": [
+   [
+    "Pass 29",
+    "mammals/feeding/29-coati-bite.webp"
+   ],
+   [
+    "Pass 39",
+    "mammals/feeding/39-coati-bite.webp"
+   ]
+  ],
+  "log-bite": [
+   [
+    "Pass 29",
+    "mammals/feeding/29-log-bite.webp"
+   ],
+   [
+    "Pass 37",
+    "mammals/feeding/37-log-bite.webp"
+   ]
+  ],
+  "paca-bite": [
+   [
+    "Pass 29",
+    "mammals/feeding/29-paca-bite.webp"
+   ],
+   [
+    "Pass 37",
+    "mammals/feeding/37-paca-bite.webp"
+   ]
+  ],
+  "pasture-bite": [
+   [
+    "Pass 37",
+    "mammals/feeding/37-pasture-bite.webp"
+   ],
+   [
+    "Pass 38",
+    "mammals/feeding/38-pasture-bite.webp"
+   ]
+  ]
+ },
+ "mammals/llama": {
+  "graze": [
+   [
+    "Before",
+    "mammals/llama/00-graze.webp"
+   ],
+   [
+    "Pass 11",
+    "mammals/llama/11-graze.webp"
+   ]
+  ],
+  "lips": [
+   [
+    "Before",
+    "mammals/llama/00-lips.webp"
+   ],
+   [
+    "Pass 11",
+    "mammals/llama/11-lips.webp"
+   ]
+  ],
+  "luspa-0": [
+   [
+    "Before",
+    "mammals/llama/00-luspa-0.webp"
+   ],
+   [
+    "Pass 07",
+    "mammals/llama/07-luspa-0.webp"
+   ]
+  ],
+  "muzzle": [
+   [
+    "Before",
+    "mammals/llama/00-muzzle.webp"
+   ],
+   [
+    "Pass 09",
+    "mammals/llama/09-muzzle.webp"
+   ]
+  ],
+  "walk": [
+   [
+    "Before",
+    "mammals/llama/00-walk.webp"
+   ],
+   [
+    "Pass 12",
+    "mammals/llama/12-walk.webp"
+   ]
+  ],
+  "mane": [
+   [
+    "Pass 07",
+    "mammals/llama/07-mane.webp"
+   ],
+   [
+    "Pass 10",
+    "mammals/llama/10-mane.webp"
+   ]
+  ]
+ },
+ "shallows": {
+  "milfoil-24x": [
+   [
+    "Before",
+    "shallows/before-milfoil-24x.webp"
+   ],
+   [
+    "Pass 10",
+    "shallows/10-milfoil-24x.webp"
+   ]
+  ],
+  "buttercup-6x": [
+   [
+    "Before",
+    "shallows/before-buttercup-6x.webp"
+   ],
+   [
+    "Pass 10",
+    "shallows/10-buttercup-6x.webp"
+   ]
+  ],
+  "buttercup-12x": [
+   [
+    "Before",
+    "shallows/before-buttercup-12x.webp"
+   ],
+   [
+    "Pass 10",
+    "shallows/10-buttercup-12x.webp"
+   ]
+  ],
+  "buttercup-24x": [
+   [
+    "Before",
+    "shallows/before-buttercup-24x.webp"
+   ],
+   [
+    "Pass 10",
+    "shallows/10-buttercup-24x.webp"
+   ]
+  ],
+  "buttercup-photo": [
+   [
+    "Before",
+    "shallows/before-buttercup-photo.webp"
+   ],
+   [
+    "Pass 10",
+    "shallows/10-buttercup-photo.webp"
+   ]
+  ],
+  "milfoil-6x": [
+   [
+    "Before",
+    "shallows/before-milfoil-6x.webp"
+   ],
+   [
+    "Pass 10",
+    "shallows/10-milfoil-6x.webp"
+   ]
+  ],
+  "milfoil-12x": [
+   [
+    "Before",
+    "shallows/before-milfoil-12x.webp"
+   ],
+   [
+    "Pass 10",
+    "shallows/10-milfoil-12x.webp"
+   ]
+  ],
+  "milfoil-photo": [
+   [
+    "Before",
+    "shallows/before-milfoil-photo.webp"
+   ],
+   [
+    "Pass 10",
+    "shallows/10-milfoil-photo.webp"
+   ]
+  ],
+  "walk": [
+   [
+    "Before",
+    "shallows/before-walk.webp"
+   ],
+   [
+    "Pass 10",
+    "shallows/10-walk.webp"
+   ]
+  ],
+  "myriophyllum-quitense": [
+   [
+    "Pass 01",
+    "shallows/01-myriophyllum-quitense.webp"
+   ],
+   [
+    "Pass 09",
+    "shallows/09-myriophyllum-quitense.webp"
+   ]
+  ],
+  "ranunculus-limoselloides": [
+   [
+    "Pass 01",
+    "shallows/01-ranunculus-limoselloides.webp"
+   ],
+   [
+    "Pass 09",
+    "shallows/09-ranunculus-limoselloides.webp"
+   ]
+  ]
+ },
+ "motion": {
+  "Field films": [
+   [
+    "Sword-billed Hummingbird",
+    "thickets/47-sword.webp"
+   ],
+   [
+    "Black-tailed Trainbearer",
+    "thickets/47-train.webp"
+   ],
+   [
+    "Doe and buck",
+    "motion/19-buck-visit.webp"
+   ],
+   [
+    "A fawn at grass level",
+    "motion/19-fawn-visit.webp"
+   ],
+   [
+    "Following the doe",
+    "motion/24-fawn-visit.webp"
+   ],
+   [
+    "Llama at Luspa",
+    "motion/14-luspa-1.webp"
+   ],
+   [
+    "Andean rabbit",
+    "motion/32-rabbit-visit.webp"
+   ],
+   [
+    "Spectacled bear",
+    "motion/32-bear-visit.webp"
+   ],
+   [
+    "Claws in the grass",
+    "motion/41-bear-visit.webp"
+   ]
+  ]
+ },
+ "birds/bark": {
+  "At the trunk": [
+   [
+    "Notebook and side view",
+    "birds/bark/field.webp"
+   ],
+   [
+    "Opening view",
+    "birds/bark/opening.webp"
+   ],
+   [
+    "Higher magnification",
+    "birds/bark/zoom.webp"
+   ],
+   [
+    "A gap in the leaves",
+    "birds/bark/shade.webp"
+   ]
+  ],
+  "The strike": [
+   [
+    "Changing the bill",
+    "birds/bark/chisel.webp"
+   ],
+   [
+    "Feet and tail",
+    "birds/bark/climb.webp"
+   ],
+   [
+    "Three ways up",
+    "birds/bark/steps.webp"
+   ],
+   [
+    "Counterweight",
+    "birds/bark/balance.webp"
+   ],
+   [
+    "A quiet perch",
+    "birds/bark/quiet.webp"
+   ]
+  ],
+  "Bark and plumage": [
+   [
+    "The three birds",
+    "birds/bark/plumage.webp"
+   ],
+   [
+    "Crests",
+    "birds/bark/crest.webp"
+   ],
+   [
+    "Around the eye",
+    "birds/bark/eyes.webp"
+   ],
+   [
+    "Wing markings",
+    "birds/bark/diamonds.webp"
+   ],
+   [
+    "Claws",
+    "birds/bark/claws.webp"
+   ],
+   [
+    "Tail feathers",
+    "birds/bark/prop.webp"
+   ]
+  ]
+ },
+ "birds/water": {
+  "In the field": [
+   [
+    "Silvery Grebe",
+    "birds/water/grebe.webp"
+   ],
+   [
+    "Night-heron at Llaviucu",
+    "birds/water/reed.webp"
+   ],
+   [
+    "Diving sequences",
+    "birds/water/dive.webp"
+   ],
+   [
+    "Down to feed",
+    "birds/water/dabble.webp"
+   ],
+   [
+    "Probing the shore",
+    "birds/water/probe.webp"
+   ],
+   [
+    "Preening",
+    "birds/water/preen.webp"
+   ]
+  ],
+  "At the waterline": [
+   [
+    "Three diving birds",
+    "birds/water/section-dive.webp"
+   ],
+   [
+    "Paddling feet",
+    "birds/water/feet.webp"
+   ],
+   [
+    "Surfaces and rises",
+    "birds/water/section-rise.webp"
+   ],
+   [
+    "Tail up",
+    "birds/water/section-dabble.webp"
+   ],
+   [
+    "Reach and strike",
+    "birds/water/section-strike.webp"
+   ],
+   [
+    "Coot shields",
+    "birds/water/section-shields.webp"
+   ]
+  ],
+  "Compare the birds": [
+   [
+    "Turn and roll",
+    "birds/water/roll.webp"
+   ],
+   [
+    "Bills",
+    "birds/water/bills.webp"
+   ],
+   [
+    "Neck contours",
+    "birds/water/necks.webp"
+   ],
+   [
+    "Spotted breasts",
+    "birds/water/spots.webp"
+   ],
+   [
+    "A stiff tail",
+    "birds/water/stiff-tail.webp"
+   ],
+   [
+    "Swimming",
+    "birds/water/swim.webp"
+   ]
+  ]
+ },
+ "birds/scrub": {
+  "Spinetails and allies": [
+   [
+    "Azara’s Spinetail at 24×",
+    "birds/scrub/viburnum.webp"
+   ],
+   [
+    "Chat-tyrant at 12×",
+    "birds/scrub/hesperomeles.webp"
+   ],
+   [
+    "Throat markings",
+    "birds/scrub/throat.webp"
+   ],
+   [
+    "Outer feathers",
+    "birds/scrub/tips.webp"
+   ],
+   [
+    "Earlier lineup",
+    "birds/scrub/scrub-earlier.webp"
+   ],
+   [
+    "Refined lineup",
+    "birds/scrub/scrub-kept.webp"
+   ]
+  ],
+  "Related forms": [
+   [
+    "Allies in profile",
+    "birds/scrub/allies-kept.webp"
+   ],
+   [
+    "Earlier allies",
+    "birds/scrub/allies-earlier.webp"
+   ],
+   [
+    "Three views",
+    "birds/scrub/perchers-kept.webp"
+   ],
+   [
+    "Earlier views",
+    "birds/scrub/perchers-earlier.webp"
+   ],
+   [
+    "Silhouettes",
+    "birds/scrub/skyline.webp"
+   ]
+  ]
+ },
+ "birds/lookalikes": {
+  "Identify the bird": [
+   [
+    "Sixteen birds at 12×",
+    "birds/lookalikes/mist-sun.webp"
+   ],
+   [
+    "Reverse side",
+    "birds/lookalikes/mist-shade.webp"
+   ],
+   [
+    "Open wings",
+    "birds/lookalikes/mist-flight.webp"
+   ]
+  ],
+  "Before and after": [
+   [
+    "First lineup",
+    "birds/lookalikes/dawn-sun.webp"
+   ],
+   [
+    "Same order, revised",
+    "birds/lookalikes/mist-matched-sun.webp"
+   ],
+   [
+    "Underwings",
+    "birds/lookalikes/dawn-flight.webp"
+   ],
+   [
+    "Underwings, revised",
+    "birds/lookalikes/mist-matched-flight.webp"
+   ],
+   [
+    "Overhead",
+    "birds/lookalikes/dawn-overhead.webp"
+   ],
+   [
+    "Overhead, revised",
+    "birds/lookalikes/mist-matched-overhead.webp"
+   ],
+   [
+    "Details",
+    "birds/lookalikes/passes.webp"
+   ]
+  ],
+  "Among the leaves": [
+   [
+    "Grass Wren",
+    "birds/lookalikes/grass-wren-64.webp"
+   ],
+   [
+    "Plain-colored Seedeater",
+    "birds/lookalikes/plain-colored-seedeater-64.webp"
+   ],
+   [
+    "Agile Tit-Tyrant",
+    "birds/lookalikes/agile-tit-tyrant-64.webp"
+   ]
+  ]
+ },
+ "trees/panicle": {
+  "Following the fruit": [
+   [
+    "Bill contact",
+    "trees/panicle/bite.webp"
+   ],
+   [
+    "Original perch",
+    "trees/panicle/first.webp"
+   ],
+   [
+    "Revised perch",
+    "trees/panicle/perch.webp"
+   ],
+   [
+    "Wider field at 12×",
+    "trees/panicle/near.webp"
+   ],
+   [
+    "Tight crop at 36×",
+    "trees/panicle/narrow.webp"
+   ]
+  ],
+  "Paired leaves": [
+   [
+    "Fruit stem",
+    "trees/panicle/riser.webp"
+   ],
+   [
+    "Growth trials",
+    "trees/panicle/shoots.webp"
+   ],
+   [
+    "Developing berries",
+    "trees/panicle/fruit.webp"
+   ],
+   [
+    "Reverse side",
+    "trees/panicle/opposite.webp"
+   ],
+   [
+    "Attachment points",
+    "trees/panicle/contacts.webp"
+   ]
+  ]
+ },
+ "plants/composites": {
+  "The meadow": [
+   [
+    "Flowers at 24×",
+    "plants/composites/visit.webp"
+   ],
+   [
+    "Original heads",
+    "plants/composites/first.webp"
+   ],
+   [
+    "At the landing",
+    "plants/composites/bee.webp"
+   ],
+   [
+    "Supporting shoots",
+    "plants/composites/meadow.webp"
+   ]
+  ],
+  "Inside the flower": [
+   [
+    "A golden head",
+    "plants/composites/gold.webp"
+   ],
+   [
+    "At the rim",
+    "plants/composites/rims.webp"
+   ],
+   [
+    "The back of the head",
+    "plants/composites/rear.webp"
+   ],
+   [
+    "Trial forms",
+    "plants/composites/stages.webp"
+   ]
+  ]
+ },
+ "small/visits": {
+  "A bat at dusk": [
+   [
+    "The approach",
+    "small/visits/bat.webp"
+   ],
+   [
+    "Turning in air",
+    "small/visits/face.webp"
+   ],
+   [
+    "Over the shoulder",
+    "small/visits/coat.webp"
+   ],
+   [
+    "12×",
+    "small/visits/anoura-12x.webp"
+   ],
+   [
+    "24×",
+    "small/visits/anoura-24x.webp"
+   ]
+  ],
+  "A bee takes off": [
+   [
+    "Leaving the bloom",
+    "small/visits/bee.webp"
+   ],
+   [
+    "Feet in flight",
+    "small/visits/leg.webp"
+   ],
+   [
+    "The full turn",
+    "small/visits/circuit.webp"
+   ]
+  ],
+  "Leaf and flower": [
+   [
+    "Watching from a leaf",
+    "small/visits/frog.webp"
+   ],
+   [
+    "Between flowers",
+    "small/visits/flight.webp"
+   ],
+   [
+    "At the nectar",
+    "small/visits/sip.webp"
+   ],
+   [
+    "An underwater visitor",
+    "small/visits/feelers.webp"
+   ]
+  ]
+ },
+ "birds/grip": {
+  "Balance on the branch": [
+   [
+    "Stance and reach",
+    "birds/grip/balance.webp"
+   ],
+   [
+    "Taking a berry",
+    "birds/grip/pluck.webp"
+   ],
+   [
+    "Anatomy at 24×",
+    "birds/grip/survey.webp"
+   ],
+   [
+    "Opposite bearings",
+    "birds/grip/angles.webp"
+   ],
+   [
+    "Hock trials",
+    "birds/grip/search.webp"
+   ]
+  ]
+ },
+ "trees/stand": {
+  "Canopy openings": [
+   [
+    "Inside the wood",
+    "trees/stand/walk.webp"
+   ],
+   [
+    "Above the path",
+    "trees/stand/rise.webp"
+   ],
+   [
+    "Arrayán from the path",
+    "trees/stand/arrayan.webp"
+   ],
+   [
+    "Crown spacing",
+    "trees/stand/reach.webp"
+   ],
+   [
+    "Opening a view",
+    "trees/stand/remove.webp"
+   ],
+   [
+    "Leaf sheets",
+    "trees/stand/sheets.webp"
+   ]
+  ],
+  "Garden in the branches": [
+   [
+    "Attached plants at 6×",
+    "trees/stand/mounted.webp"
+   ],
+   [
+    "Bromeliad",
+    "trees/stand/bromeliad.webp"
+   ],
+   [
+    "Edge trial",
+    "trees/stand/edge.webp"
+   ],
+   [
+    "New shoots at 24×",
+    "trees/stand/infill.webp"
+   ]
+  ],
+  "A visitor at the flower": [
+   [
+    "Swordbill",
+    "trees/stand/nectar.webp"
+   ],
+   [
+    "Earlier pass",
+    "trees/stand/nectar-03.webp"
+   ],
+   [
+    "Allowed opening",
+    "trees/stand/nectar-mask.webp"
+   ]
+  ],
+  "Toucan at the fruit": [
+   [
+    "Feeding visit",
+    "trees/stand/fruit.webp"
+   ],
+   [
+    "Earlier pass",
+    "trees/stand/fruit-03.webp"
+   ],
+   [
+    "Allowed opening",
+    "trees/stand/fruit-mask.webp"
+   ]
+  ]
+ },
+ "trees/mature": {
+  "Bark and roots": [
+   [
+    "Nine trunks",
+    "trees/mature/trunks.webp"
+   ],
+   [
+    "Root shoulders",
+    "trees/mature/feet.webp"
+   ],
+   [
+    "Pigment",
+    "trees/mature/channels.webp"
+   ],
+   [
+    "Upward view",
+    "trees/mature/under.webp"
+   ],
+   [
+    "Streaks",
+    "trees/mature/streaks.webp"
+   ],
+   [
+    "Broken branch",
+    "trees/mature/callus.webp"
+   ]
+  ],
+  "San Antonio trees": [
+   [
+    "Grove",
+    "trees/mature/grove.webp"
+   ],
+   [
+    "Arrayán",
+    "trees/mature/myrcianthes.webp"
+   ],
+   [
+    "Jigua",
+    "trees/mature/ocotea.webp"
+   ],
+   [
+    "Sarar",
+    "trees/mature/weinmannia.webp"
+   ],
+   [
+    "Forks",
+    "trees/mature/arms.webp"
+   ],
+   [
+    "Terminal shoot",
+    "trees/mature/shoot.webp"
+   ],
+   [
+    "Leaves",
+    "trees/mature/leaf.webp"
+   ]
+  ],
+  "A moving lens": [
+   [
+    "Orchid base at 12×",
+    "trees/mature/selector.webp"
+   ],
+   [
+    "Mounted subjects",
+    "trees/mature/scan.webp"
+   ],
+   [
+    "Host and epiphyte",
+    "trees/mature/mounted.webp"
+   ],
+   [
+    "At the fork",
+    "trees/mature/watch.webp"
+   ],
+   [
+    "Step back",
+    "trees/mature/gap.webp"
+   ],
+   [
+    "Feeding visit",
+    "trees/mature/visit.webp"
+   ],
+   [
+    "Swordbill",
+    "trees/mature/nectar.webp"
+   ]
+  ]
+ },
+ "plants/forest": {
+  "Passionflower vine": [
+   [
+    "Flower and vine",
+    "plants/forest/detail.webp"
+   ],
+   [
+    "Earlier branch",
+    "plants/forest/start.webp"
+   ],
+   [
+    "Changes at the nectar stop",
+    "plants/forest/stepping.webp"
+   ],
+   [
+    "Side view",
+    "plants/forest/studies.webp"
+   ],
+   [
+    "Approach",
+    "plants/forest/approach.webp"
+   ],
+   [
+    "Two angles at 24×",
+    "plants/forest/flanks.webp"
+   ]
+  ],
+  "Orchid on arrayán": [
+   [
+    "Base and sheaths",
+    "plants/forest/sheath.webp"
+   ],
+   [
+    "Earlier leaves",
+    "plants/forest/first.webp"
+   ],
+   [
+    "Stalk behind the flowers",
+    "plants/forest/stem.webp"
+   ],
+   [
+    "Three lenses and mist",
+    "plants/forest/orchid.webp"
+   ]
+  ]
+ },
+ "streambank": {
+  "At the stream": [
+   [
+    "The leaf at 12×",
+    "streambank/11-leaf.webp"
+   ],
+   [
+    "The shrub at 6×",
+    "streambank/11-shrub.webp"
+   ],
+   [
+    "Toes at 24×",
+    "streambank/11-frog.webp"
+   ],
+   [
+    "The first close leaf",
+    "streambank/01-ribs.webp"
+   ],
+   [
+    "Surface precision",
+    "streambank/precision.webp"
+   ],
+   [
+    "Ground in shade",
+    "streambank/06-relief.webp"
+   ]
+  ],
+  "The supporting shoot": [
+   [
+    "Bowed axis",
+    "streambank/04-axis.webp"
+   ],
+   [
+    "Shortening nodes",
+    "streambank/05-axis.webp"
+   ],
+   [
+    "Crossing leaves",
+    "streambank/07-speckle.webp"
+   ],
+   [
+    "Light gap",
+    "streambank/08-space.webp"
+   ],
+   [
+    "Growing tip",
+    "streambank/10-bud.webp"
+   ]
+  ],
+  "Two shrubs": [
+   [
+    "Intersection",
+    "streambank/07-spots.webp"
+   ],
+   [
+    "Better spacing",
+    "streambank/08-edge.webp"
+   ],
+   [
+    "Different edges",
+    "streambank/09-edge.webp"
+   ],
+   [
+    "Folded tip",
+    "streambank/11-stalk.webp"
+   ],
+   [
+    "Rib at a low angle",
+    "streambank/11-midrib.webp"
+   ]
+  ]
+ },
+ "thickets": {
+  "From approach to departure": [
+   [
+    "Sword-bill at the tube",
+    "thickets/47-sword.webp"
+   ],
+   [
+    "Trainbearer at Ribes",
+    "thickets/47-train.webp"
+   ],
+   [
+    "Early approach",
+    "thickets/30-visit.webp"
+   ],
+   [
+    "A curved approach",
+    "thickets/31-visit.webp"
+   ],
+   [
+    "Withdrawing",
+    "thickets/32-trains.webp"
+   ],
+   [
+    "In shade",
+    "thickets/43-shadow.webp"
+   ],
+   [
+    "Tail in full sun",
+    "thickets/44-fork.webp"
+   ],
+   [
+    "Lost focus",
+    "thickets/44-sun.webp"
+   ],
+   [
+    "Focus recovered",
+    "thickets/45-sun.webp"
+   ]
+  ],
+  "Two trainbearers": [
+   [
+    "Males and females",
+    "thickets/46-bib.webp"
+   ],
+   [
+    "Outer tail feathers",
+    "thickets/33-colour.webp"
+   ],
+   [
+    "Rounded tips",
+    "thickets/34-round.webp"
+   ],
+   [
+    "Opening the fork",
+    "thickets/35-shafts.webp"
+   ],
+   [
+    "Subdued sheen",
+    "thickets/36-soft.webp"
+   ],
+   [
+    "Directional colour",
+    "thickets/37-colour.webp"
+   ],
+   [
+    "Curve of the bill",
+    "thickets/38-bill.webp"
+   ]
+  ],
+  "A hovering wing": [
+   [
+    "Fuchsia at 12×",
+    "thickets/29-hover.webp"
+   ],
+   [
+    "The crown at 24×",
+    "thickets/29-crown.webp"
+   ],
+   [
+    "Ribes at 12×",
+    "thickets/29-ribes.webp"
+   ],
+   [
+    "View from below",
+    "thickets/29-underwing.webp"
+   ],
+   [
+    "Wrist and primaries",
+    "thickets/27-spread.webp"
+   ],
+   [
+    "Eight phases",
+    "thickets/28-stroke.webp"
+   ],
+   [
+    "Depth and exposure",
+    "thickets/24-depth.webp"
+   ],
+   [
+    "Second species",
+    "thickets/24-trainbearer.webp"
+   ]
+  ],
+  "Flower visits": [
+   [
+    "At the throat",
+    "thickets/19-enter.webp"
+   ],
+   [
+    "Earlier reach",
+    "thickets/18-gap.webp"
+   ],
+   [
+    "Matched 12× visit",
+    "thickets/19-field.webp"
+   ],
+   [
+    "Focus loss",
+    "thickets/20-lost.webp"
+   ],
+   [
+    "Held at 24×",
+    "thickets/21-held.webp"
+   ],
+   [
+    "Swordbill record",
+    "thickets/22-swordbill.jpg"
+   ],
+   [
+    "Trainbearer record",
+    "thickets/22-trainbearer.jpg"
+   ]
+  ],
+  "The growing shoot": [
+   [
+    "Both shrubs repeat",
+    "thickets/48-twins.webp"
+   ],
+   [
+    "Varying the cane",
+    "thickets/50-form.webp"
+   ],
+   [
+    "The twig joint",
+    "thickets/52-twigs.webp"
+   ],
+   [
+    "Perch clearance",
+    "thickets/53-free.webp"
+   ],
+   [
+    "Flowers of Ribes",
+    "thickets/56-interior.webp"
+   ]
+  ],
+  "Brachyotum": [
+   [
+    "Paired bells",
+    "thickets/60-bells.webp"
+   ],
+   [
+    "Pores on the anthers",
+    "thickets/61-pores.webp"
+   ],
+   [
+    "Leaf undersides",
+    "thickets/64-bracts.webp"
+   ],
+   [
+    "Edges and young shoots",
+    "thickets/66-growth.webp"
+   ]
+  ],
+  "Shape and attachment": [
+   [
+    "An open passage",
+    "thickets/17-open.webp"
+   ],
+   [
+    "Eight anthers",
+    "thickets/16-anthers.webp"
+   ],
+   [
+    "Stem and ovary",
+    "thickets/15-axil.webp"
+   ],
+   [
+    "Smoothed outline",
+    "thickets/14-curve.webp"
+   ],
+   [
+    "First folded blade",
+    "thickets/13-fold.webp"
+   ],
+   [
+    "Blade populations",
+    "thickets/12-ink.webp"
+   ],
+   [
+    "Pleats",
+    "thickets/12-pleats.webp"
+   ],
+   [
+    "Ribes inflorescence",
+    "thickets/11-bells.webp"
+   ]
+  ],
+  "Face detail": [
+   [
+    "Crown mapping",
+    "thickets/23-crowns.webp"
+   ],
+   [
+    "Postocular feather tips",
+    "thickets/23-eye.webp"
+   ],
+   [
+    "First lids",
+    "thickets/39-lids.webp"
+   ],
+   [
+    "Lighter rim",
+    "thickets/40-lids.webp"
+   ],
+   [
+    "Folding the corners",
+    "thickets/41-lids.webp"
+   ],
+   [
+    "Oblique closure",
+    "thickets/42-angles.webp"
+   ]
+  ],
+  "Hanging flowers": [
+   [
+    "Fuchsia at 24×",
+    "thickets/10-fuchsia.webp"
+   ],
+   [
+    "Ribes at 24×",
+    "thickets/10-ribes.webp"
+   ],
+   [
+    "Second generation",
+    "thickets/10-crown.webp"
+   ],
+   [
+    "Oreocallis spray",
+    "thickets/09-lean.webp"
+   ],
+   [
+    "Brachyotum hairs",
+    "thickets/08-hairs.webp"
+   ],
+   [
+    "Leaf axils",
+    "thickets/04-axil.webp"
+   ],
+   [
+    "Tube and anthers",
+    "thickets/01-tube.webp"
+   ],
+   [
+    "Ribes throat",
+    "thickets/02-rim.webp"
+   ],
+   [
+    "Earlier crook",
+    "thickets/03-crook.webp"
+   ],
+   [
+    "Original forms",
+    "thickets/00-six.webp"
+   ]
+  ],
+  "Wood and fruit": [
+   [
+    "Casha at 24×",
+    "thickets/p08-grain.webp"
+   ],
+   [
+    "Joined wood",
+    "thickets/p07-grain.webp"
+   ],
+   [
+    "Overlapping ends",
+    "thickets/p06-collar.webp"
+   ],
+   [
+    "Covered berries",
+    "thickets/p08-berries.webp"
+   ],
+   [
+    "Thicket shapes",
+    "thickets/p05-silhouettes.webp"
+   ],
+   [
+    "Crown shapes",
+    "thickets/p04-perch.webp"
+   ],
+   [
+    "Lateral growth",
+    "thickets/p03-sprays.webp"
+   ],
+   [
+    "Thorns and pomes",
+    "thickets/p02-thorns.webp"
+   ],
+   [
+    "Viburnum flowers",
+    "thickets/p01-viburnum.webp"
+   ]
+  ]
+ }
+}

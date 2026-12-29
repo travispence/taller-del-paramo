@@ -1,0 +1,87 @@
+{
+  "query": "notebook=plant:fuchsia-vulcanica",
+  "seed": 82943,
+  "mode": "motion",
+  "stage": "watch1",
+  "matchedAim": false,
+  "frames": [
+    {
+      "label": "finder",
+      "xyz": [
+        10397.16519477813,
+        168.06953461243864,
+        4733.28462872814
+      ],
+      "yaw": -1.3498355510039168,
+      "pitch": -0.2069921942198098,
+      "renderer": "webgl",
+      "buffer": [
+        1280,
+        800
+      ],
+      "triangles": 3298391,
+      "draws": 188,
+      "stand": {
+        "instances": 86,
+        "draws": 25,
+        "triangles": 46054,
+        "inspection": []
+      },
+      "zoom": "1.7×",
+      "focus": "Unidentified plant",
+      "portrait": null,
+      "distance": 2.615296659290834,
+      "illincocha": null,
+      "paper": {
+        "living": 0,
+        "triangles": 0,
+        "variants": 0,
+        "growing": false
+      }
+    }
+  ],
+  "target": {
+    "point": [
+      10395.143817556838,
+      167.6289854073549,
+      4732.9797262685315
+    ],
+    "eye": [
+      10397.16519477813,
+      168.06953461243864,
+      4733.28462872814
+    ],
+    "heading": -1.421085971026598,
+    "pitch": -0.2122609083830283,
+    "root": [
+      10394.659217289767,
+      166.93370241027216,
+      4732.723345837617
+    ],
+    "name": "Pena pena · hanging tubes"
+  },
+  "clip": {
+    "start": {
+      "bird": "sword-billed-hummingbird",
+      "index": 0,
+      "zoom": 10.6,
+      "flower": [
+        10395.10325956679,
+        167.86844173828453,
+        4732.512494972813
+      ],
+      "aim": [
+        10395.165164736207,
+        167.81863855799767,
+        4732.483099667044
+      ],
+      "eye": [
+        10397.16519477813,
+        168.06953461243864,
+        4733.28462872814
+      ]
+    },
+    "frames": 605,
+    "duration": 20.166666666666668
+  }
+}

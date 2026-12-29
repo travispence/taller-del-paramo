@@ -63,6 +63,9 @@ export const local = (frame, l, h, u) => add(frame.pos, add(scale(frame.L, l), a
 // end on its far corner, so with flat interpolation each cell is one colour,
 // the colour at that corner.
 export function patch(mesh, frame, nu, nv, fn) {
+  // The inspection baker can keep the grid for attached veins. No extra
+  // vertices or random draws in a field, atlas or workshop build.
+  mesh.onPatch?.(mesh.pos.length / 3, nu + 1, nv + 1);
   const ids = [];
   for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
     const {p, c} = fn(i / nu, j / nv);

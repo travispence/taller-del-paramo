@@ -1,0 +1,254 @@
+[
+  {
+    "id": "culpeo",
+    "seed": 1,
+    "update": 0.113,
+    "stats": [
+      {
+        "zoom": 6,
+        "first": 102,
+        "median": 4.4,
+        "triangles": 19704,
+        "calls": 11
+      },
+      {
+        "zoom": 12,
+        "first": 12.3,
+        "median": 5.4,
+        "triangles": 26536,
+        "calls": 11
+      },
+      {
+        "zoom": 24,
+        "first": 6.9,
+        "median": 6.7,
+        "triangles": 26536,
+        "calls": 11
+      }
+    ]
+  },
+  {
+    "id": "mountain-coati",
+    "seed": 1,
+    "update": 0.096,
+    "stats": [
+      {
+        "zoom": 6,
+        "first": 71.6,
+        "median": 3.5,
+        "triangles": 19948,
+        "calls": 11
+      },
+      {
+        "zoom": 12,
+        "first": 6.5,
+        "median": 5.7,
+        "triangles": 24210,
+        "calls": 11
+      },
+      {
+        "zoom": 24,
+        "first": 9.5,
+        "median": 8.2,
+        "triangles": 24210,
+        "calls": 11
+      }
+    ]
+  },
+  {
+    "id": "mountain-paca",
+    "seed": 1,
+    "update": 0.044,
+    "stats": [
+      {
+        "zoom": 6,
+        "first": 93.8,
+        "median": 5.9,
+        "triangles": 20622,
+        "calls": 9
+      },
+      {
+        "zoom": 12,
+        "first": 9.2,
+        "median": 7.8,
+        "triangles": 20622,
+        "calls": 9
+      },
+      {
+        "zoom": 24,
+        "first": 12.1,
+        "median": 12.3,
+        "triangles": 20622,
+        "calls": 9
+      }
+    ]
+  },
+  {
+    "id": "brocket",
+    "seed": 1,
+    "update": 0.06,
+    "stats": [
+      {
+        "zoom": 6,
+        "first": 672.1,
+        "median": 4.5,
+        "triangles": 22606,
+        "calls": 11
+      },
+      {
+        "zoom": 12,
+        "first": 11.2,
+        "median": 6.2,
+        "triangles": 23868,
+        "calls": 11
+      },
+      {
+        "zoom": 24,
+        "first": 7.4,
+        "median": 7,
+        "triangles": 23868,
+        "calls": 11
+      }
+    ]
+  },
+  {
+    "id": "llama",
+    "seed": 2,
+    "update": 0.148,
+    "stats": [
+      {
+        "zoom": 6,
+        "first": 42.9,
+        "median": 1.7,
+        "triangles": 16286,
+        "calls": 11
+      },
+      {
+        "zoom": 12,
+        "first": 4.7,
+        "median": 4.6,
+        "triangles": 27146,
+        "calls": 11
+      },
+      {
+        "zoom": 24,
+        "first": 4.2,
+        "median": 3.6,
+        "triangles": 27146,
+        "calls": 11
+      }
+    ]
+  },
+  {
+    "id": "bear",
+    "seed": 7,
+    "update": 0.13,
+    "stats": [
+      {
+        "zoom": 6,
+        "first": 69.7,
+        "median": 7,
+        "triangles": 428624,
+        "calls": 5
+      },
+      {
+        "zoom": 12,
+        "first": 8.2,
+        "median": 8.4,
+        "triangles": 428624,
+        "calls": 5
+      },
+      {
+        "zoom": 24,
+        "first": 11.2,
+        "median": 11.5,
+        "triangles": 428624,
+        "calls": 5
+      }
+    ]
+  },
+  {
+    "id": "rabbit",
+    "seed": 56,
+    "update": 0.08,
+    "stats": [
+      {
+        "zoom": 6,
+        "first": 261.2,
+        "median": 5.3,
+        "triangles": 376242,
+        "calls": 5
+      },
+      {
+        "zoom": 12,
+        "first": 7.5,
+        "median": 6.1,
+        "triangles": 376242,
+        "calls": 5
+      },
+      {
+        "zoom": 24,
+        "first": 8.5,
+        "median": 8.6,
+        "triangles": 376242,
+        "calls": 5
+      }
+    ]
+  },
+  {
+    "id": "deer",
+    "seed": 7,
+    "update": 0.123,
+    "stats": [
+      {
+        "zoom": 6,
+        "first": 64.7,
+        "median": 5.6,
+        "triangles": 361180,
+        "calls": 7
+      },
+      {
+        "zoom": 12,
+        "first": 7,
+        "median": 6.4,
+        "triangles": 361180,
+        "calls": 7
+      },
+      {
+        "zoom": 24,
+        "first": 6.7,
+        "median": 6.3,
+        "triangles": 361180,
+        "calls": 7
+      }
+    ]
+  },
+  {
+    "id": "horse",
+    "seed": 39,
+    "update": 0.134,
+    "stats": [
+      {
+        "zoom": 6,
+        "first": 55.2,
+        "median": 4.3,
+        "triangles": 243836,
+        "calls": 7
+      },
+      {
+        "zoom": 12,
+        "first": 6.6,
+        "median": 6.3,
+        "triangles": 243836,
+        "calls": 7
+      },
+      {
+        "zoom": 24,
+        "first": 6.3,
+        "median": 6.2,
+        "triangles": 243836,
+        "calls": 7
+      }
+    ]
+  }
+]

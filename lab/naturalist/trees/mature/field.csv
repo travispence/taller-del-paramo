@@ -1,0 +1,40 @@
+pass,tree_and_view,distance_m,fov_deg,valley_draws,valley_triangles,inspection
+B06-trunks,ocotea0,2.61,20.1,59,142066,ocotea + forest-fern
+B06-trunks,ocotea1,5.64,20.1,56,139739,viburnum-triphyllum + prumnopitys
+B06-trunks,ocotea2,11.13,56,70,95103,
+B06-trunks,weinmannia0,2.6,20.1,66,143361,piper + hedyosmum
+B06-trunks,weinmannia1,5.63,20.1,58,140418,hedyosmum + axinaea
+B06-trunks,weinmannia2,11.27,56,69,95140,
+B06-trunks,myrcianthes0,3.02,20.1,16,91737,myrcianthes + axinaea
+B06-trunks,myrcianthes1,5.93,20.1,50,134889,myrcianthes + viburnum-triphyllum
+B06-trunks,myrcianthes2,11.16,56,60,79894,
+B08-trunks,ocotea0,2.61,20.1,59,142542,ocotea + forest-fern
+B08-trunks,ocotea1,5.64,20.1,56,140265,ocotea + viburnum-triphyllum
+B08-trunks,ocotea2,11.13,56,70,95103,
+B08-trunks,weinmannia0,2.6,20.1,59,143349,weinmannia + piper
+B08-trunks,weinmannia1,5.63,20.1,58,140155,weinmannia + axinaea
+B08-trunks,weinmannia2,11.27,56,69,95140,
+B08-trunks,myrcianthes0,3.02,20.1,16,92939,myrcianthes + axinaea
+B08-trunks,myrcianthes1,5.93,20.1,49,135389,myrcianthes + viburnum-triphyllum
+B08-trunks,myrcianthes2,11.16,56,60,79894,
+B11-gaps,ocotea0,2.61,20.1,60,141758,ocotea + forest-fern
+B11-gaps,ocotea1,5.64,20.1,56,139955,ocotea + viburnum-triphyllum
+B11-gaps,ocotea2,11.13,56,70,95447,
+B11-gaps,weinmannia0,2.6,20.1,60,143353,weinmannia + piper
+B11-gaps,weinmannia1,5.63,20.1,58,140221,weinmannia + axinaea
+B11-gaps,weinmannia2,11.27,56,69,95316,
+B11-gaps,myrcianthes0,3.02,20.1,16,93035,myrcianthes + axinaea
+B11-gaps,myrcianthes1,5.93,20.1,49,135485,myrcianthes + viburnum-triphyllum
+B11-gaps,myrcianthes2,11.16,56,60,80286,
+B11-gaps,bright,7.4,56,17,65820,
+B11-gaps,cross,16.44,10.13,50,137666,ocotea + palicourea
+B11-gaps,dark,8.26,56,59,92459,
+P01-trunks,ocotea0,2.61,20.1,60,141758,ocotea + forest-fern
+P01-trunks,ocotea1,5.64,20.1,56,139955,ocotea + viburnum-triphyllum
+P01-trunks,ocotea2,11.13,56,70,95447,
+P01-trunks,weinmannia0,2.6,20.1,60,143353,weinmannia + piper
+P01-trunks,weinmannia1,5.63,20.1,58,140221,weinmannia + axinaea
+P01-trunks,weinmannia2,11.27,56,69,95316,
+P01-trunks,myrcianthes0,3.02,20.1,15,95481,myrcianthes + orchid
+P01-trunks,myrcianthes1,5.93,20.1,49,134917,myrcianthes + bromeliad
+P01-trunks,myrcianthes2,11.16,56,60,80334,

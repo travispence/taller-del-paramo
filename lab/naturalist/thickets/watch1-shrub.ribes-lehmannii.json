@@ -1,0 +1,87 @@
+{
+  "query": "notebook=plant:ribes-lehmannii",
+  "seed": 82943,
+  "mode": "motion",
+  "stage": "watch1",
+  "matchedAim": false,
+  "frames": [
+    {
+      "label": "finder",
+      "xyz": [
+        8871.737634508228,
+        788.3086255961086,
+        454.8523336729296
+      ],
+      "yaw": 1.835220861003108,
+      "pitch": -0.20699219421975482,
+      "renderer": "webgl",
+      "buffer": [
+        1280,
+        800
+      ],
+      "triangles": 2851358,
+      "draws": 124,
+      "stand": {
+        "instances": 0,
+        "draws": 0,
+        "triangles": 0,
+        "inspection": []
+      },
+      "zoom": "1.7×",
+      "focus": "Unidentified plant",
+      "portrait": null,
+      "distance": 1.0921393920380071,
+      "illincocha": null,
+      "paper": {
+        "living": 0,
+        "triangles": 0,
+        "variants": 0,
+        "growing": false
+      }
+    }
+  ],
+  "target": {
+    "point": [
+      8872.588051531573,
+      788.0898802111069,
+      455.0331813167242
+    ],
+    "eye": [
+      8871.737634508228,
+      788.3086255961086,
+      454.8523336729296
+    ],
+    "heading": 1.7803325064536495,
+    "pitch": -0.24647950203443636,
+    "root": [
+      8872.773390354449,
+      787.8240343357495,
+      455.13190222496974
+    ],
+    "name": "Ribes · trailing clusters"
+  },
+  "clip": {
+    "start": {
+      "bird": "black-tailed-trainbearer",
+      "index": 1,
+      "zoom": 8,
+      "flower": [
+        8872.55267737942,
+        788.0748441381983,
+        455.2821576641584
+      ],
+      "aim": [
+        8872.524241913465,
+        788.0399245244273,
+        455.3015157622731
+      ],
+      "eye": [
+        8871.737634508228,
+        788.3086255961086,
+        454.8523336729296
+      ]
+    },
+    "frames": 780,
+    "duration": 26
+  }
+}
