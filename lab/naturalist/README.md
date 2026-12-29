@@ -48,7 +48,7 @@ Original field photographs by Travis Pence are local references under [Taller's 
 
 ## Next work in order
 
-The December study stopped partway through its last bird, tree and small-wildlife passes. The listed bird and flower faults were corrected afterwards. [Two small bird marks remain](birds/faces/README.md#still-open).
+The December study stopped partway through its last bird, tree and small-wildlife passes. The bird and flower faults it listed were [corrected afterwards](birds/faces/README.md).
 
 The plates here are reduced copies. Each sequence keeps its first and last stage, and a pass without a link had its picture removed to save space. The full set is in `output/originals/` on the Mac where the study was made. Git ignores that folder.
 

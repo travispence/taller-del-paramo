@@ -46,10 +46,15 @@ The horned owl has a tawnier disc and a slate bill. Both stay readable in the du
 
 The zoom helper looks for a head on the bird model. The jay and guan have their own rigs and kept that information elsewhere, so 6× and above showed a flank. They now pass it on, and turn toward the face earlier than other birds because their opening view is already tight. The shutter named both at 24× and saved them to the journal.
 
-## Still open
+## Faces without corners
 
-* The caracara's bare face and the cheek of some woodpeckers keep a squarish outline.
-* The guan's pale cheek feathers look like loose sticks at 12× and above.
+![Caracara, three woodpeckers and guan, earlier on the left and kept on the right](marks.webp)
+
+The caracara's bare skin and the woodpecker cheeks were cut off by a straight line behind the ear. The caracara's skin now rounds off behind the eye and narrows to a folded chin. The Crimson-mantled Woodpecker's cheek closes in a curve. Two pale lines cross the Bar-bellied Woodpecker's dusky cheek and taper to points. The Powerful Woodpecker's white line drops behind the cheek and meets the stripe on its neck.
+
+The guan's pale cheek and crown feathers were three-sided sticks standing off the head. They are now flat, overlapping feathers that follow the skin and lift only at the tip. They use 1,780 triangles in the close model, up from 696, and the whole bird stays inside its 43,000 limit.
+
+The first version of the close-up skin also left bright patches on some birds. It recalculated the plain skin's colour at each corner, and a corner exactly on a boundary could land on the other side. The plain skin now stores its own colour. A test checks that no close-up skin is brighter than the bird's own pigments.
 
 ## Cost and checks
 
