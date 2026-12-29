@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Mountain Terrain Studio · Taller del Páramo</title>
+  <link rel="icon" type="image/svg+xml" href="../../studio/icons.svg">
+  <link rel="stylesheet" href="../../studio/styles.css">
+  <link rel="stylesheet" href="studio.css">
+  <script type="module" src="studio.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="wordmark"><a href="../../" aria-label="Taller del Páramo"><img src="../../studio/icons.svg" alt="" width="30" height="30"></a>
+      <h1>Mountain Terrain Studio</h1>
+    </div>
+    <nav id="sites" aria-label="Mountain area"></nav>
+    <button class="button secondary" id="share" aria-label="Copy link to comparison"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 4a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
+  </header>
+  <main>
+    <section class="viewer" aria-label="Matched mountain views">
+      <div id="stage">
+        <div id="left" class="pane"></div><div id="right" class="pane"></div>
+        <div id="divider" tabindex="0" role="slider" aria-label="Left view share" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg>
+        </div>
+        <button class="tag" id="leftTag"></button><button class="tag" id="rightTag"></button>
+        <div id="status" role="status">Opening the landscape…</div>
+      </div>
+      <div class="tools">
+        <div class="toolbar"><label for="baseline">Left</label><select id="baseline"></select></div>
+        <button class="button secondary" id="compare" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 2v20"/></svg><span>Split</span></button>
+        <select id="sky" aria-label="Lighting for both views"><option value="daylight">Daylight</option><option value="golden">Golden hour</option><option value="mist">Mist</option></select>
+        <div class="zoom">
+          <button id="out" class="icon-button" aria-label="Zoom out">−</button>
+          <button id="fit" title="Fit view" aria-label="Fit view">100%</button>
+          <button id="in" class="icon-button" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+    </section>
+    <aside aria-label="Terrain settings">
+      <div class="section">
+        <div class="heading"><h2>Ruggedness</h2><button id="grid"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>All four</button></div>
+        <div id="levels" role="group" aria-label="Right view"></div>
+        <p id="note"></p>
+      </div>
+      <div class="section">
+        <div class="heading"><h2>Shape the ridge</h2><button id="reset">Reset</button></div>
+        <div id="sliders"></div>
+        <p id="live" role="status">Adjust a slider to build a custom 3D view.</p>
+      </div>
+      <div class="section">
+        <div id="numbers" aria-live="polite">
+          <div><span>Peak uplift</span><strong id="height">—</strong></div>
+          <div><span>Added triangles</span><strong id="triangles">—</strong></div>
+        </div>
+        <button class="button primary" id="save">Save terrain settings</button>
+        <details><summary>About the terrain</summary>
+          <p>Current uses the Cajas desktop landscape at maximum rock density. Other views add invented bedrock over the same 30 m elevation source. Peak uplift is the largest modeled rise above the underlying ground.</p>
+          <p>Daylight presets use matched renders. Custom views and lighting use local WebGL. Drag the divider or use its arrow keys. Zoom and drag the landscape to inspect a face.</p>
+          <a href="README.md">Method and sources</a> · <a href="../terrain/">Terrain Studio</a>
+        </details>
+      </div>
+    </aside>
+  </main>
+  <dialog id="gallery" aria-labelledby="galleryTitle">
+    <div class="heading">
+      <h2 id="galleryTitle">Daylight comparison</h2><select id="galleryArea" aria-label="Comparison area"></select>
+      <form method="dialog"><button class="icon-button" aria-label="Close comparison">×</button></form>
+    </div>
+    <div id="sheet"></div>
+    <p>Choose a view to open it on the right.</p>
+  </dialog>
+</body>
+</html>

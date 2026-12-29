@@ -27,10 +27,10 @@ export function terrainControls(world, textures) {
     for (const axis of ['vGroundWorld.zy', 'p', 'vGroundWorld.xy']) {
       src = insert(src, `texture2D(uStone,${axis}*.14)`, `texture2D(uStone,${axis}*uStudio.z*.14)`);
     }
-    src = insert(src, 'float grassy=', `
+    src = insert(src, 'vec3 ground=mix(diffuseColor.rgb,meadow,', `
       meadow=mix(meadow,vec3(.075,.117,.054)*(.6+.7*hummock),max(0.,uStudio.y));
       meadow=mix(meadow,vec3(.42,.27,.10)*(.6+.7*tuft),max(0.,-uStudio.y));
-      float grassy=`);
+      vec3 ground=mix(diffuseColor.rgb,meadow,`);
     src = insert(src, '#include <normal_fragment_begin>', `
       #include <normal_fragment_begin>
       vec3 polygonNormal=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition)));

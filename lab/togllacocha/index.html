@@ -1,18 +1,109 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Togllacocha · Taller del Páramo</title>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="margins.webp">
+<title>Togllacocha · Landscape comparison · Taller del Páramo</title>
 <link rel="stylesheet" href="../stream-reaches/reaches.css">
-<style>
-header a,main a{color:var(--green)}main{max-width:1380px}.comparison{container-type:inline-size}.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem}
-figure{margin:0;min-width:0}figure img{width:100%;aspect-ratio:16/9;display:block;object-fit:cover}figcaption{margin-top:.3rem;color:var(--muted);font-size:.92rem}h1{margin-bottom:.3em}
-@container(max-width:640px){.pair{grid-template-columns:1fr;gap:.7rem}}
-</style></head><body><header><a href="../">Taller del Páramo</a><span>Route 4 · Cajas</span></header>
-<main><h1>Togllacocha wetland bend</h1>
-<section class="comparison" aria-label="Field photographs and fixed views of the same bend">
-<div class="pair"><figure><a href="channel.webp"><img src="channel.webp" alt="A narrow channel winds through an ochre mat beside the lake."></a><figcaption>Field photograph · Channel through the mat</figcaption></figure>
-<figure><a href="condor.webp"><img id="condor" src="condor.webp" alt="Condor view of the modeled channel and its opening to the lake."></a><figcaption>Taller · From the condor</figcaption></figure></div>
-<div class="pair"><figure><a href="margins.webp"><img src="margins.webp" alt="Low green margins interrupt the darker open water at Togllacocha."></a><figcaption>Field photograph · Green lake margin</figcaption></figure>
-<figure><a href="walk.webp"><img id="walk" src="walk.webp" alt="Eye-level view across the sedge and cushion edge toward open water."></a><figcaption>Taller · On foot</figcaption></figure></div>
-</section><p>Both views use the same bend. The mapped lake and surrounding elevations come from Cajas Expedition. The channel and mat edge are interpreted from Travis Pence’s two photographs.</p><button type="button" id="render">Render both views from the current model</button> <span role="status" id="status-note"></span></main>
+<link rel="stylesheet" href="compare.css">
+</head><body>
+<header><a href="../">Taller del Páramo</a><span>Route 4 · Cajas</span></header>
+<main>
+<div class="heading">
+  <h1>Togllacocha</h1>
+  <div class="choices" id="stations" role="group" aria-label="Photo viewpoint">
+    <button data-id="channel"><img src="channel.webp" alt="">Winding channel</button>
+    <button data-id="margins"><img src="margins.webp" alt="">Green margin</button>
+  </div>
+</div>
+<div id="notice" role="status">Loading landscape comparison…</div>
+<div class="desk" hidden>
+  <section aria-label="Landscape comparison" class="viewer">
+    <div class="stageBox" id="frames">
+      <figure><img alt=""><svg aria-hidden="true" viewBox="0 0 1280 720"></svg><figcaption></figcaption></figure>
+      <figure><img alt=""><svg aria-hidden="true" viewBox="0 0 1280 720"></svg><figcaption></figcaption></figure>
+      <div id="handle" aria-hidden="true"><b>‹ ›</b></div>
+      <input id="mix" aria-label="Reveal left image" type="range" min="0" max="100" value="50">
+    </div>
+    <div class="toolsRow">
+      <div class="choices" id="modes" role="group" aria-label="Layout">
+        <button data-id="split">Swipe</button><button data-id="fade">Blend</button><button data-id="pair">Side by side</button>
+      </div>
+      <label><input type="checkbox" id="lines"> <span id="traceLabel">Trace lake edges</span></label>
+    </div>
+    <div class="setting" id="blend" hidden><label for="alpha">Overlay opacity</label><output for="alpha"></output><input type="range" id="alpha" value="50"></div>
+    <p id="legend" hidden>Solid lines follow the photo. Dashed lines show where the game terrain leaves the lake visible. Gaps mark missing or obscured water.</p>
+  </section>
+  <aside>
+    <label class="small" for="pair">Compare</label>
+    <select id="pair">
+      <option value="revised">Photo / Revised game</option>
+      <option id="ridgeOption" value="ridge">Before / After outcrops</option>
+      <option value="original">Photo / Original game</option>
+      <option value="change">Original / Revised game</option>
+    </select>
+    <figure class="site">
+      <svg viewBox="-355 -370 710 510" role="img" aria-label="Togllacocha and the nearby Route 4 segment, north up. The fan shows the estimated view.">
+        <path id="shore" fill="#92bbc0" stroke="#35646b" stroke-width="3"/>
+        <path id="trail" fill="none" stroke="#765630" stroke-width="6" stroke-dasharray="12 8"/>
+        <path id="fan" fill="#30594025" stroke="#305940" stroke-width="3"/>
+        <path id="ray" stroke="#305940" stroke-width="4"/>
+        <g id="pins"></g>
+        <g font-size="29" fill="currentColor"><text x="287" y="-307">N</text>
+        <path d="M297 -298l-10 32 10-6 10 6Z"/>
+        <path stroke="currentColor" fill="none" stroke-width="4" d="M208 98v10h100v-10"/><text x="218" y="90">100 m</text></g>
+      </svg>
+      <figcaption id="pose"></figcaption>
+    </figure>
+    <section class="readout" aria-live="polite">
+      <h2 id="metric">Lake overlap</h2>
+      <p id="units" class="measure">Share of the photo’s marked water span matched by the game</p>
+      <div id="scores"></div>
+      <p id="ridgeFit" class="measure" hidden></p>
+      <p id="finding"></p>
+    </section>
+    <a id="walkHere" hidden>Walk from this viewpoint ↗</a>
+    <button id="export">Save comparison data</button>
+  </aside>
+</div>
+<details id="aerial">
+<summary>East ridge · 2010 aerial photograph</summary>
+<div class="mapPlate">
+<p><a href="../outcrops/">Compare automatic detections with these traces in local Taller ↗</a></p>
+<div class="toolsRow">
+<label><input type="checkbox" id="rockLines" checked> Show 20 outcrop traces</label>
+<span>North up · 1.5 m grid</span>
+</div>
+<svg viewBox="-240 -450 1440 960" role="img" aria-label="Togllacocha at left and likely rock outcrops on the ridge at right">
+  <image href="ridge.webp" x="-240" y="-450" width="1440" height="960"/>
+  <path id="bands" fill="none" stroke="#ffe097" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="white" style="font: 26px system-ui; paint-order:stroke; stroke:#182c23; stroke-width:5">
+    <text x="-130" y="0">Togllacocha</text>
+    <text x="950" y="447">200 m</text>
+  </g>
+  <path d="M890 454v12h200v-12" stroke="white" fill="none" stroke-width="5"/>
+</svg>
+<p>The lines mark likely exposures interpreted from two aerial grids. Switch them off to inspect the shadows. The game estimates the height and spacing of exposed blocks along each line.</p>
+<p lang="es" class="measure"><a href="https://cuencaendatos.cuenca.gob.ec/dataset/geoportal-catastro1">Fuente: Portal de Datos Abiertos del Gobierno Autónomo Descentralizado Municipal del cantón Cuenca</a>. Ortofoto del 2010 (catastro:Ortofoto_2010), recortada y reproyectada para el juego. <a href="https://creativecommons.org/licenses/by-nc/2.0/">CC BY-NC 2.0</a>. Obtención 2026-10-09. Fecha de datos indicada por el recurso del catálogo 2025-03-20. Actualización de metadatos 2026-01-26. Fecha de actualización específica del ráster no publicada. El Gobierno Autónomo Descentralizado Municipal del cantón Cuenca no es responsable por la interpretación y aplicación de la información.</p>
+</div>
+</details>
+<details><summary>How the views were matched</summary>
+<p>Both views start at the catalogued camera positions. The lake and ridgeline guide the estimated bearing and lens. The map fan shows the horizontal field of view, and the dashed route is the nearby mapped part of Route 4. The green margin has a less certain skyline match.</p>
+<p>The bars compare the vertical span of open water at the same image columns. The photo sets the reference. Each game bar shows the percentage of that span overlapped by the modeled lake. It does not penalize extra water elsewhere. The comparison uses 1280 × 720 images, hand-marked photo edges and 1 m steps across the game terrain. Grass, animals and weather can hide parts of the modeled water. These percentages describe the images, not geographic accuracy.</p>
+<p>In Green margin, choose <strong>Before / After outcrops</strong> to isolate the ridge work. The earlier game already includes the raised approach. Both views use the same camera. We compare the terrain profile out to 1.75 km with 17 hand-marked points on the central ridge. The mean vertical gap in image pixels measures fit to this photo. The camera angles and rock heights are estimates.</p>
+<p>We traced 20 likely rock bands on Cuenca’s 2010 aerial imagery and used the unsmoothed Copernicus GLO-30 surface for the broader ridge. The 40 cm and 1.5 m aerial grids show where ledges may be exposed. They supply no elevations.</p>
+<p>Both game captures use the illustrated daylight player. The revised game changes the height of the two approaches, the low turf and the rocky east face. The two photographs do not establish precise ground heights, tree species or wetland boundaries. The normal walking camera has a wider lens.</p>
+<p><a href="channel.webp">Open channel photograph</a> · <a href="margins.webp">Open green margin photograph</a></p>
+<p>Field photography © Travis Pence. Lake outline from IGM via ETAPA. Route © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). <a href="https://github.com/travispence/cajas-expedition/blob/main/experiments/flight/DATA-SOURCES.md">Terrain and imagery credits</a>.</p>
+</details>
+<details><summary>Original wetland bend study</summary>
+<p>Explore the modeled cushion mat from the condor and on foot. These independent views use the earlier Taller basin.</p>
+<div class="old">
+<figure><a href="condor.webp"><img id="condor" src="condor.webp" alt="The modeled channel from above"></a><figcaption>From the condor</figcaption></figure>
+<figure><a href="walk.webp"><img id="walk" src="walk.webp" alt="Low sedges beside the modeled inlet"></a><figcaption>On foot</figcaption></figure>
+</div>
+<button type="button" id="render">Render both views from the current model</button> <span role="status" id="status-note"></span>
+</details>
+</main>
+<script type="module" src="./compare.mjs"></script>
 <script type="module" src="./render.mjs"></script>
 </body></html>

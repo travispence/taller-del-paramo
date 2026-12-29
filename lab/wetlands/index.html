@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wetland study · Taller del Páramo</title>
+  <link rel="icon" type="image/svg+xml" href="../../studio/icons.svg">
+  <link rel="stylesheet" href="../../studio/styles.css">
+  <link rel="stylesheet" href="../groves/groves.css">
+  <script type="module" src="../groves/groves.mjs"></script>
+</head>
+<body data-survey="wetlands">
+  <header>
+    <a href="../../" aria-label="Taller del Páramo"><img src="../../studio/icons.svg" alt="" width="30" height="30"></a>
+    <h1>Wetland study</h1>
+    <select id="place" aria-label="Study area"></select>
+    <button id="all">All Cajas</button>
+  </header>
+  <main>
+    <section aria-label="Wetland map">
+      <div id="stage">
+        <canvas tabindex="0" aria-label="Aerial map. Drag or use arrow keys to move, plus and minus to zoom."></canvas>
+        <nav aria-label="Map layer">
+          <button data-layer="air">Aerial</button>
+          <button data-layer="base">In game</button>
+          <button data-layer="study" aria-pressed="true">Study</button>
+        </nav>
+        <div id="zoom"><button aria-label="Zoom in" id="closer">+</button><button aria-label="Zoom out" id="farther">−</button></div>
+        <span id="scale"></span>
+        <span id="status" role="status">Loading the survey…</span>
+      </div>
+      <div id="legend"></div>
+    </section>
+    <aside>
+      <div id="aerialNote" hidden><h2></h2><p></p></div>
+      <div id="album">
+      <div class="heading"><h2>Field photographs</h2>
+        <button id="prev" aria-label="Previous photo">‹</button><span id="count"></span><button id="next" aria-label="Next photo">›</button>
+      </div>
+      <button id="frame" aria-label="Enlarge photograph"><img id="photo" alt=""></button>
+      <h3 id="title"></h3>
+      <p id="note"></p>
+      <p id="reading" aria-live="polite"></p>
+      <button id="locate">Centre on camera</button>
+      </div>
+      <div class="totals"><h2>Across Cajas</h2><p id="report"></p></div>
+      <p class="source">Camera positions and photos © Travis Pence. Aerial survey © GAD Municipal de Cuenca, Catastro 2010. ESA WorldCover 2021. © OpenStreetMap contributors. <a href="README.md">Method and credits</a></p>
+    </aside>
+  </main>
+  <dialog><form method="dialog"><button aria-label="Close photograph">×</button></form><img alt=""></dialog>
+</body>
+</html>

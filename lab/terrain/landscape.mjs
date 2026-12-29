@@ -13,12 +13,12 @@ import { travel, cameraHeight, lakeView } from './travel.mjs';
 
 // Same three fixed lighting rigs as Cajas Expedition. Both halves always
 // share lighting, projection, heading and animation time.
-const light = {
+export const light = {
   daylight: [0xb4ccd1, 0x96b8cd, 0xffedcf, 0x6e6444, 2.85, 1.87, [-6000,6000,-4000], 1.07, 1],
   golden: [0xc4b8a4, 0xa6b4bb, 0xffca84, 0x715838, 2.7, 1.6, [-9000,3000,2000], 1.02, .93],
   mist: [0xb7c6c8, 0xb2c4cc, 0xe4edf0, 0x62705b, .85, 2, [-6000,9000,-4000], 1.06, .62],
 };
-function lighting(scene, world) {
+export function lighting(scene, world) {
   const hemi = new T.HemisphereLight(), sun = new T.DirectionalLight();
   scene.add(hemi, sun, new T.AmbientLight(0xffffff, .15));
   let last;

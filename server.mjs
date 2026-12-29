@@ -35,15 +35,20 @@ try {
     glb: 'model/gltf-binary', gltf: 'model/gltf+json', webp: 'image/webp', md: 'text/plain; charset=utf-8' };
   const allow = [
     /^\/experiments\/flight\/data\/atmosphere\/(?:morning|inversion|ridge|storm|sunset)\.bin$/,
+    /^\/experiments\/flight\/data\/east\/(?:valley\.json|(?:cells|shorelines|lake-surface)\.bin)$/,
     /^\/studio\/dem-render\.js$/,
     /^\/examples\/plants\/[\w-]+\/model\.glb$/,
     /^\/experiments\/flight\/(?:DATA-SOURCES\.md|botanical\/plants\.js)$/,
-    /^\/experiments\/flight\/js\/(?:(?:taller-boulders|after-rain|terrain|vegetation|hydrology|montane)\/)?[\w-]+\.m?js$/,
+    /^\/experiments\/flight\/js\/(?:(?:taller-boulders|after-rain|terrain|vegetation|hydrology|montane|llaviucu|illincocha)\/)?[\w-]+\.m?js$/,
+    /^\/experiments\/flight\/vendor\/procedural-animals\/src\/core\/(?:[\w-]+\/)*[\w-]+\.js$/,
     /^\/experiments\/flight\/vendor\/(?:addons\/[\w-]+\/[\w-]+|three\.(?:core|module))\.js$/,
     /^\/experiments\/flight\/data\/(?:aerial|satellite|scenery|routes|terrain|land-cover|lake-surface|shorelines|shore-bank-grades|after-rain|night-sky)\.\w+$/,
     /^\/experiments\/flight\/data\/(?:(?:flora|polylepis|field-props)\/[\w-]+\.\w+|field\/(?:zones|sites)\.bin)$/,
   ];
   for (const path of files) {
+    if (/^\/experiments\/flight\/data\/field\/cuenca-photo-[a-f0-9]{12}\.webp$/.test(path)) {
+      route('/lab/outcrops/'+path.split('/').pop(),flight+path,'image/webp');
+    }
     if (!allow.some(pattern => pattern.test(path))) continue;
     const type = types[path.split('.').at(-1)];
     if (type) route('/lab/terrain/cajas' + path, flight + path, type);
@@ -52,6 +57,21 @@ try {
   if (error.code !== 'ENOENT') console.warn('Terrain Studio could not load the Cajas manifest.', error.message);
 }
 
+// Only expose named local review products. Never serve the raw survey or arbitrary files.
+const review = '/lab/outcrops/';
+const product = name => route(review+name,'output/outcrops/'+name,
+  name.endsWith('.json') ? 'application/json' : 'image/jpeg');
+for (const name of ['review.json','assessment.json','overview.jpg','relief.jpg']) product(name);
+for(let i=0;i<12;i++) for(let j=0;j<11;j++) product(i+'-'+j+'.jpg');
+for (const area of ['togllacocha','west','north','diablo']) {
+  for (const level of ['current','rugged','fractured','dramatic']) {
+    staticFile('/lab/mountains/views/'+area+'-'+level+'.jpg','image/jpeg');
+  }
+}
+route('/lab/wetlands/study.json','output/wetlands/study.json','application/json');
+route('/lab/wetlands/cover.bin','output/wetlands/cover.bin','application/octet-stream');
+route('/lab/groves/study.json','output/groves/study.json','application/json');
+route('/lab/groves/cover.bin','output/groves/cover.bin','application/octet-stream');
 for(const sky of ['morning','inversion','ridge','storm','sunset']){
   for(const view of ['shore','ridge','clouds']){
     staticFile('/lab/atmosphere/views/'+sky+'-'+view+'.webp','image/webp');
@@ -60,6 +80,10 @@ for(const sky of ['morning','inversion','ridge','storm','sunset']){
 route('/lab/atmosphere/recent.bin','output/atmosphere/recent.bin','application/octet-stream');
 const researchPages = {
   '/lab/atmosphere': ['studio.css','studio.mjs','viewer.mjs','observation.mjs','README.md'],
+  '/lab/wetlands': ['wetlands.mjs','README.md'],
+  '/lab/groves': ['groves.css','groves.mjs','README.md'],
+  '/lab/mountains': ['views/stats.json','studio.css','studio.mjs','relief.mjs','landscape.mjs','README.md'],
+  '/lab/outcrops': ['review.css','review.mjs','map.mjs','model.mjs','README.md'],
   '/lab/acoustic': ['studio.css', 'studio.mjs', 'sound.mjs', 'land.mjs', 'scene.mjs', 'README.md',
     'audio/field.wav', 'audio/wind.wav', 'audio/grass.wav', 'audio/brush.wav',
     'audio/water.wav', 'audio/lap.wav', 'audio/birds.wav', 'audio/reply.wav'],
@@ -70,7 +94,9 @@ const researchPages = {
     'surface.mjs', 'scene.mjs', 'tracer.mjs', 'flow.bin', 'README.md', 'ford.webp'],
   '/lab/puya-watch': ['watch.css', 'view.mjs', 'watch.mjs', 'scene.mjs', 'backdrop.mjs', 'bird.mjs',
     'README.md', 'sources.md', 'contact.webp', 'rig-check.webp'],
-  '/lab/togllacocha': ['bend.mjs', 'render.mjs', 'basin.json', 'channel.webp', 'margins.webp', 'condor.webp', 'walk.webp', 'comparison.webp'],
+  '/lab/togllacocha': ['compare.css', 'compare.mjs', 'stations.mjs', 'water.mjs', 'survey.json',
+    'channel-original.webp', 'channel-revised.webp', 'margins-original.webp', 'margins-revised.webp', 'margins-prior.webp', 'ridge.webp',
+    'bend.mjs', 'render.mjs', 'basin.json', 'channel.webp', 'margins.webp', 'condor.webp', 'walk.webp', 'comparison.webp'],
   '/lab/llaviucu-boulders': ['viewer.mjs', 'placement.mjs', 'terrain.mjs', 'growth.mjs', 'study.css', 'study.md', 'erratic.webp', 'streambed.webp', 'comparison.webp', 'before.webp', 'after.webp', 'cover-before.webp', 'cover-after.webp', 'cover-comparison.webp'],
   '/lab/research': ['waves.css', 'previews/field-marks.webp', 'previews/upper-crown.webp', 'previews/boulder.webp',
     'previews/stream.webp', 'previews/reeds.webp', 'previews/teal.webp', 'previews/woodland.webp', 'previews/alignment.webp'],

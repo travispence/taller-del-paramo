@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rock outcrops · Taller del Páramo</title>
+<link rel="stylesheet" href="../stream-reaches/reaches.css">
+<link rel="stylesheet" href="review.css"><link rel="icon" href="../togllacocha/margins.webp">
+</head><body>
+<header><a href="../">Taller del Páramo</a><span>Cajas Expedition · Landscape studies</span></header>
+<main>
+<div class="heading"><h1>Rock outcrops</h1>
+<div class="area"><label for="place">Review area</label><select id="place">
+<option value="pilot">Togllacocha · East ridge</option><option value="region">Entire region</option></select></div>
+<button id="region">All Cajas ↗</button></div>
+<p id="loading" role="status">Opening the local survey…</p>
+<div id="workspace" hidden>
+<div class="desk">
+<section aria-label="Map and layers">
+<div id="plate">
+<canvas id="map" tabindex="0" aria-label="Aerial review map. Arrow keys pan, plus and minus zoom. Use the review controls to step through detections."></canvas>
+<div class="bases"><button id="aerial" aria-pressed="true">Aerial</button><button id="relief" aria-pressed="false">Relief</button></div>
+<div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="fit" title="Fit area" aria-label="Fit review area">⛶</button></div>
+<span id="scale"></span><span id="credit">Cuenca · 2010</span>
+<span id="mapMsg" role="status" hidden></span>
+</div>
+<div class="layers">
+<label><input type="checkbox" id="auto" checked><i></i>Detected</label>
+<label><input type="checkbox" id="manual" checked><i class="dashed"></i>Manual</label>
+<label><input type="checkbox" id="routes">Trails</label>
+<label><input type="checkbox" id="photos">Photos</label>
+<button id="clean" aria-pressed="false">Hide overlays</button>
+</div>
+<p id="hint">Select a line to inspect it. Drag to pan and scroll or pinch to zoom.</p>
+</section>
+<aside>
+<section id="benchmark">
+<div class="row"><h2>Manual comparison</h2><a href="../togllacocha/?view=margins&compare=ridge">Game ↗</a></div>
+<p id="match"></p>
+<div id="marks" aria-label="Manual traces"></div>
+<p id="explain" class="micro" aria-live="polite"></p>
+</section>
+<section id="summary" hidden>
+<h2 id="areaName"></h2>
+<p id="areaCount"></p>
+<button id="view">Review this map extent</button>
+</section>
+<section class="queue">
+<div class="row"><h2>Review queue</h2><span id="reviewed"></span></div>
+<label class="sr" for="filter">Filter candidates</label>
+<select id="filter">
+<option value="all">All detections</option><option value="strong">Original score · 75+</option>
+<option value="top">Original shortlist · 90+</option><option value="game">In the game</option>
+<option value="added">New in the game</option><option value="held">Accepted · held back</option>
+<option value="recheck">Second look · 88</option><option value="fresh">Fresh ranking · 112</option><option value="trail">Within 100 m of trails</option>
+<option value="manual">Near a manual trace</option><option value="extra">Outside manual traces</option>
+<option value="pending">Unreviewed</option><option value="accepted">Accepted</option>
+<option value="unsure">Unsure</option><option value="rejected">Rejected</option>
+</select>
+<div class="row navigation">
+<button id="prev" aria-label="Previous candidate">←</button>
+<button id="focus" title="Zoom to this line"></button>
+<button id="next" aria-label="Next candidate">→</button>
+</div>
+<div id="inspector">
+<div id="details"></div>
+<div class="row"><span id="support" class="micro"></span><button id="edit">Adjust</button><button id="noteButton" aria-expanded="false">Add note</button></div>
+<div class="row" id="evidence" hidden><span class="micro" id="reason"></span><a id="gameLink" target="_blank" rel="noopener" hidden>Fly here ↗</a></div>
+<textarea rows="2" id="note" maxlength="400" aria-label="Notes saved with the decision" placeholder="Note for this decision" hidden></textarea>
+<div class="actions"><button id="accepted">Accept</button><button id="unsure">Unsure</button><button id="rejected">Reject</button></div>
+</div>
+<div id="editor" hidden>
+<p>Drag the white points to adjust this line. Optional dimensions are estimates in metres.</p>
+<div class="row"><label>Width <input type="number" min="1" max="80" id="width" placeholder="Unknown"></label>
+<label>Rise <input type="number" min="1" max="60" id="rise" placeholder="Unknown"></label></div>
+<div class="actions"><button id="apply">Accept adjustment</button><button id="cancel">Cancel</button></div>
+</div>
+<div class="row undo"><span id="saved" role="status"></span><button id="undo" disabled>Undo</button></div>
+</section>
+</aside>
+</div>
+<section class="handoff"><strong id="totals"></strong>
+<button id="acceptedFile">Export accepted</button><button id="save">Save review</button>
+<button id="load">Import review</button><input type="file" accept=".json,.geojson" id="file" hidden>
+</section>
+<p id="feedback" role="status" hidden></p>
+<details><summary>How to read the survey</summary>
+<p>Amber lines follow narrow shadows on slopes. A pale outline marks the selected detection. Dashed blue lines show the 20 manually interpreted ledges at Togllacocha. Click a numbered trace to see how much of it falls within 10 m of any detection. At least 50% counts as a match. The comparison always uses the complete scan.</p>
+<p id="metrics"></p>
+<p><span id="calibration"></span>The original score combines contrast, slope, length and straightness. It ranks what to inspect first. Tree shadows, paths and drainage cuts can resemble outcrops. Use Adjust to correct a line or estimate dimensions for the game. The original geometry stays in the export. The 30 m surface gives elevation and slope near each line’s centre. Actual cliff heights are unknown. Regional circles group detections by 2 km tile. Zoom in for individual traces. Photo pins show camera positions.</p>
+<p>Your decisions override the aerial review and stay in this browser. Decisions advance through the queue. Save a GeoJSON copy to move between browsers or restore later. Imports merge with the current review and can be undone. Export accepted includes only approved lines. Neither action changes the game.</p>
+<p><a href="README.md">Methods and data sources</a> · <a href="../togllacocha/?view=margins&compare=ridge">View the original field comparison</a></p>
+<p lang="es">Fuente: Portal de Datos Abiertos del Gobierno Autónomo Descentralizado Municipal del cantón Cuenca. Ortofoto 2010, CC BY-NC 2.0. Nuevas celdas obtenidas el 2026-10-09. Fecha de adquisición del mosaico anterior no registrada. Recurso del catálogo 2025-03-20. Actualización de metadatos 2026-01-26. Fecha de actualización del ráster no publicada. Producto derivado mediante recorte, reproyección, remuestreo bilineal y detección de sombras. El Gobierno Autónomo Descentralizado Municipal del cantón Cuenca no es responsable por la interpretación y aplicación de la información.</p>
+</details>
+<footer>© GAD Municipal del cantón Cuenca · <a href="https://cuencaendatos.cuenca.gob.ec/dataset/geoportal-catastro1">2010 orthophotography</a> · <a href="https://creativecommons.org/licenses/by-nc/2.0/">CC BY-NC 2.0</a> · Copernicus GLO-30 · ESA WorldCover 2021 · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Photos © Travis Pence</footer>
+</div>
+</main>
+<dialog id="photo"><form method="dialog"><button>Close</button></form><img alt=""><p></p></dialog>
+<script type="module" src="review.mjs"></script>
+</body></html>

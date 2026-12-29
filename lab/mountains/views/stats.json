@@ -1,0 +1,82 @@
+{
+  "togllacocha-current": {
+    "maxRise": 0,
+    "triangles": 0,
+    "length": 0
+  },
+  "togllacocha-rugged": {
+    "maxRise": 27.08765781768927,
+    "triangles": 123552,
+    "length": 1862.8361145020071
+  },
+  "togllacocha-fractured": {
+    "maxRise": 60.694351059321136,
+    "triangles": 123552,
+    "length": 1862.8361145020071
+  },
+  "togllacocha-dramatic": {
+    "maxRise": 109.03172752529109,
+    "triangles": 123552,
+    "length": 1862.8361145020071
+  },
+  "west-current": {
+    "maxRise": 0,
+    "triangles": 0,
+    "length": 0
+  },
+  "west-rugged": {
+    "maxRise": 29.26286456217901,
+    "triangles": 184624,
+    "length": 2816.341572051291
+  },
+  "west-fractured": {
+    "maxRise": 61.28368352245909,
+    "triangles": 184624,
+    "length": 2816.341572051291
+  },
+  "west-dramatic": {
+    "maxRise": 106.08255484940464,
+    "triangles": 184624,
+    "length": 2816.341572051291
+  },
+  "north-current": {
+    "maxRise": 0,
+    "triangles": 0,
+    "length": 0
+  },
+  "north-rugged": {
+    "maxRise": 22.450007079071465,
+    "triangles": 202752,
+    "length": 2839.7839092076133
+  },
+  "north-fractured": {
+    "maxRise": 51.35704642697561,
+    "triangles": 202752,
+    "length": 2839.7839092076133
+  },
+  "north-dramatic": {
+    "maxRise": 90.1209344150127,
+    "triangles": 202752,
+    "length": 2839.7839092076133
+  },
+  "diablo-current": {
+    "maxRise": 0,
+    "triangles": 0,
+    "length": 0
+  },
+  "diablo-rugged": {
+    "maxRise": 32.27730879021721,
+    "triangles": 201696,
+    "length": 3433.0490289446784
+  },
+  "diablo-fractured": {
+    "maxRise": 69.39401997003623,
+    "triangles": 201696,
+    "length": 3433.0490289446784
+  },
+  "diablo-dramatic": {
+    "maxRise": 120.6166770852799,
+    "triangles": 201696,
+    "length": 3433.0490289446784
+  }
+}
