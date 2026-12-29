@@ -288,4 +288,6 @@ body:has(.enlarged){overflow:hidden}
   .films #later{flex:1}
   #gallery.films #contact{grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr))}
 }
-
+#online{padding-block:32px 64px;max-width:760px;margin-inline:auto}
+#online>*{margin-block:0 18px}
+#online li{margin-bottom:8px}
